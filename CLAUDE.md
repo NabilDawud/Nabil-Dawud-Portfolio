@@ -2,18 +2,19 @@
 
 # Portfolio: notes for coding agents
 
-Bilingual (en / ar) Next.js 16 portfolio. Start with `README.md` for stack and structure, and `docs/content-guide.md` before touching anything in `src/data/`.
+Bilingual (en / ar) Next.js 16 portfolio. Start with `README.md` for stack and structure, and `docs/content-guide.md` before touching `content/` or `src/data/`.
 
 ## Commands
 
 - `npm run dev`, `npm run lint`, `npx tsc --noEmit`, `npm test`
-- 3 browser contract tests fail unless a dev server is running and the Windows `CHROME_PATH` in those tests resolves. Report them as environment failures, not regressions.
+- 3 browser contract tests need a running dev server (`TEST_BASE_URL`). Chrome is resolved by `tests/support/browser-env.mjs` (`CHROME_PATH` overrides).
 
 ## Conventions
 
 - **Next.js 16**: the request interceptor is `src/proxy.ts` (exported `proxy`), not `middleware.ts`. `params` is a Promise. Check `node_modules/next/dist/docs/` before using any framework API.
 - **Routing**: English pages are served at clean URLs and rewritten to `/en/*`; Arabic is `/ar/*`. A new top-level path that must not be localized (an admin page, a new API) has to be excluded in the `proxy.ts` matcher.
 - **Bilingual parity**: every user-facing string is `Localized` (`{ en, ar }`) in `src/data/`, or a dictionary key present in both `src/i18n/dictionaries/en.ts` and `ar.ts`. Check RTL layout for any UI change.
+- **Content**: projects, skills, journey and certifications are JSON in `content/`. `src/lib/content/projects.ts` and `src/data/projects.ts` use `fs` and are **server only**: client components get projects as props. `src/data/index.ts` must never re-export projects (client components import that barrel). Never hard-code a project ID in components; use the content fields (`homeOrder`, `team`, `diagram`, ...).
 - **Truthfulness**: content is audited, and tests in `tests/projects/data-integrity.contract.test.ts` enforce wording limits. Don't invent metrics, features or links. Use `status` and `disclaimers`.
 - **Privacy**: no plaintext email or `mailto:` in client code or data.
 - **Design tokens**: colors are in `src/app/globals.css` under `@theme` (obsidian, graphite, champagne, teal, ivory, sand). Reuse them; don't add raw hex values in components.

@@ -10,7 +10,7 @@ Live: <https://nabil-dawud.vercel.app>
 | --- | --- |
 | Framework | Next.js 16 (App Router, `src/proxy.ts` instead of `middleware.ts`) |
 | UI | React 19, Tailwind CSS v4 (via `@tailwindcss/turbopack`), `motion`, `lucide-react` |
-| Content | Typed TypeScript modules in `src/data/` (no CMS, no database) |
+| Content | Validated JSON in `content/`, typed by `src/data/types.ts` (no database) |
 | i18n | Custom: `[locale]` route segment + `LanguageProvider` context + dictionaries |
 | Email | Resend (contact form and CV requests) |
 | Rate limiting | Upstash Redis sliding window (fails closed in production) |
@@ -41,7 +41,7 @@ The site renders without any environment variables. Only the two email routes (`
 | `npm test` | All `tests/**/*.contract.test.ts` |
 | `npx tsc --noEmit` | Type check |
 
-Three contract tests launch a real browser: `tests/cv/cv-request-ui`, `tests/milestone-8/language-switcher-stability` and `tests/milestone-8/reduced-motion`. They need a running dev server (`TEST_BASE_URL`, default `http://localhost:3000`) and currently hard-code a Windows Chrome path, so they fail on Linux and macOS until that path is made configurable. The `tests/browser-qa*.mjs` scripts are manual QA runs with the same limitation.
+Three contract tests launch a real browser: `tests/cv/cv-request-ui`, `tests/milestone-8/language-switcher-stability` and `tests/milestone-8/reduced-motion`. They need a running dev server (`TEST_BASE_URL`, default `http://localhost:3000`). Chrome is found through `CHROME_PATH`, else the newest Playwright Chromium in `~/.cache/ms-playwright`, else a system install (`tests/support/browser-env.mjs`). The `tests/browser-qa*.mjs` scripts are manual QA runs that write screenshots to `QA_OUTPUT_DIR` (default `tests/.qa-output/`).
 
 ## Environment variables
 
@@ -59,6 +59,7 @@ All are server-side only. See `.env.example` for the full comments.
 ## Project structure
 
 ```text
+content/                 # Site content as JSON: projects/<slug>.json, skills, journey, certifications
 src/
   app/
     [locale]/            # en and ar pages: home, about, contact, projects, projects/[slug]
@@ -66,7 +67,8 @@ src/
     api/cv-request/      # CV request -> Resend email to the owner, who replies to the requester by hand
     robots.ts, sitemap.ts
   proxy.ts               # Locale routing: "/" is English (rewritten to /en), "/ar/*" is Arabic, "/en/*" redirects to clean URLs
-  data/                  # ALL site content: projects, skills, journey, education, certifications, personal
+  data/                  # Types, facades over content/, plus personal.ts and education.ts
+  lib/content/           # Content loader (server only) and validator
   i18n/                  # Locale config, LanguageProvider, UI dictionaries (en.ts / ar.ts)
   components/
     home/ about/ contact/ projects/ cv/   # Page sections
@@ -87,7 +89,7 @@ docs/                    # Handoff report, content guide, superpowers plans/spec
 
 ## Content
 
-All content is in `src/data/*.ts`. To add or change a project, follow [docs/content-guide.md](docs/content-guide.md): a new project currently touches several files besides `projects.ts`.
+Projects, skills, journey and certifications are JSON files in `content/`. Adding a project means adding one file, `content/projects/<slug>.json`; see [docs/content-guide.md](docs/content-guide.md).
 
 Content rules the tests enforce:
 
