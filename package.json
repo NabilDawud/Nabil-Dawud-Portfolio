@@ -10,6 +10,8 @@
     "test": "tsx --test tests/**/*.contract.test.ts"
   },
   "dependencies": {
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
     "@upstash/ratelimit": "^2.2.0",
     "@upstash/redis": "^1.41.0",
     "clsx": "^2.1.1",

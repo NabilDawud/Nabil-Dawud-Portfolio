@@ -1,12 +1,11 @@
 {
-  "id": "apartment-marketplace",
   "slug": "apartment-marketplace",
   "published": true,
   "order": 3,
   "homeOrder": 3,
   "team": false,
   "updatedAt": "2026-09-20",
-  "diagram": null,
+  "diagram": "none",
   "title": {
     "en": "Apartment Maintenance Marketplace",
     "ar": "سوق صيانة الشقق السكنية"

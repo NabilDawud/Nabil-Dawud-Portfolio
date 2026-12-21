@@ -1,12 +1,10 @@
 {
-  "id": "university-issues",
   "slug": "university-issues",
   "published": true,
   "order": 5,
-  "homeOrder": null,
   "team": false,
   "updatedAt": "2026-07-01",
-  "diagram": null,
+  "diagram": "none",
   "title": {
     "en": "University Issues Management",
     "ar": "نظام إدارة قضايا ومشكلات الطلبة الجامعيين"

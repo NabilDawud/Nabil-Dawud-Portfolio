@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Project } from "@/data/types";
+import { normalizeProject } from "./normalize";
 import {
   ContentValidationError,
   validateProject,
@@ -38,7 +39,7 @@ function readAll(dir: string): Project[] {
   const projects = files.map((name) => {
     const file = path.join("content", "projects", name);
     const raw: unknown = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
-    const project = validateProject(raw, file);
+    const project = validateProject(normalizeProject(raw), file);
     const expected = name.replace(/\.json$/, "");
     if (project.slug !== expected) {
       throw new ContentValidationError(file, [

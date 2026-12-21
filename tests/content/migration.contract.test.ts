@@ -7,6 +7,7 @@ import { skillGroups, aiWorkflowTools } from "@/data/skills";
 import { journeyEntries } from "@/data/journey";
 import { certifications } from "@/data/certifications";
 import skillsRaw from "../../content/skills.json";
+import { normalizeSkills } from "@/lib/content/normalize";
 
 const NEW_PROJECT_FIELDS = ["published", "order", "homeOrder", "team", "updatedAt", "diagram"];
 
@@ -47,5 +48,5 @@ test("Migration: skills, journey and certifications are unchanged", () => {
 
 test("Skills reference only projects that exist", () => {
   const ids = getAllProjects().map((p) => p.id);
-  assert.doesNotThrow(() => validateSkills(skillsRaw, ids, "content/skills.json"));
+  assert.doesNotThrow(() => validateSkills(normalizeSkills(skillsRaw), ids, "content/skills.json"));
 });

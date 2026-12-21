@@ -1,12 +1,10 @@
 {
-  "id": "orbit",
   "slug": "orbit",
   "published": true,
   "order": 4,
-  "homeOrder": null,
   "team": true,
   "updatedAt": "2026-08-10",
-  "diagram": null,
+  "diagram": "none",
   "title": {
     "en": "Orbit",
     "ar": "أوربت"

@@ -1,12 +1,11 @@
 {
-  "id": "masar",
   "slug": "masar",
   "published": true,
   "order": 2,
   "homeOrder": 2,
   "team": true,
   "updatedAt": "2026-10-15",
-  "diagram": null,
+  "diagram": "none",
   "title": {
     "en": "Masar",
     "ar": "مسار"
