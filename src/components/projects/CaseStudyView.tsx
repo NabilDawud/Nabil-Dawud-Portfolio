@@ -20,6 +20,8 @@ import { CaseStudyHeader } from "./CaseStudyHeader";
 import { CaseStudyNav } from "./CaseStudyNav";
 import { MishwarArchitectureDiagram } from "./MishwarArchitectureDiagram";
 import type { ProjectDiagram } from "@/data/types";
+import type { ProjectSignals } from "@/lib/github/signals";
+import { LanguageBar } from "./ProjectSignals";
 
 const diagrams: Record<ProjectDiagram, React.ComponentType> = {
   mishwar: MishwarArchitectureDiagram,
@@ -32,12 +34,14 @@ interface CaseStudyViewProps {
     next: Project | null;
   };
   fromParam?: string | null;
+  signals?: ProjectSignals | null;
 }
 
 export function CaseStudyView({
   project,
   adjacent,
   fromParam: propFromParam,
+  signals,
 }: CaseStudyViewProps) {
   const { t, l } = useLanguage();
   const searchParams = useSearchParams();
@@ -48,7 +52,7 @@ export function CaseStudyView({
   return (
     <article className="space-y-16 max-w-5xl mx-auto text-start">
       {/* 1. Header & Quick Meta */}
-      <CaseStudyHeader project={project} fromParam={fromParam} />
+      <CaseStudyHeader project={project} fromParam={fromParam} signals={signals} />
 
       {/* 2. Overview & Context */}
       <section className="space-y-4" aria-labelledby="section-overview">
@@ -248,6 +252,7 @@ export function CaseStudyView({
               </span>
             ))}
           </div>
+          <LanguageBar languages={signals?.repo?.languages} />
         </div>
       </section>
 

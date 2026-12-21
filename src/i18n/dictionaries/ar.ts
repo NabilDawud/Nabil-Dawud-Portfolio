@@ -84,6 +84,15 @@ export const arDictionary: Dictionary = {
     liveDemo: "المعاينة الحية",
     sourceCode: "مستودع GitHub",
     cicdPipeline: "مسار النشر الآلي (CI/CD)",
+    signals: {
+      lastCommit: "آخر تحديث للكود",
+      ciPassing: "الاختبارات الآلية ناجحة",
+      demoOnline: "النسخة التجريبية تعمل",
+      checked: "تم التحقق",
+      languagesTitle: "لغات المستودع",
+      languagesNote: "نسبة الشيفرة حسب حجم الملفات، من GitHub. تُحدَّث يومياً.",
+      liveNote: "بيانات حية من GitHub ورابط النسخة التجريبية، تُحدَّث يومياً.",
+    },
     demoUnavailable: "المعاينة غير متاحة حالياً",
     repoPrivate: "المستودع قيد تأكيد الإتاحة العامة",
     filters: {

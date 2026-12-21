@@ -10,15 +10,18 @@ import {
   isValidCategory,
 } from "@/data/projects-helpers";
 import type { Project } from "@/data/types";
+import type { ProjectSignals } from "@/lib/github/signals";
 import { useLanguage } from "@/i18n";
 import { ProjectsDirectoryCard } from "./ProjectsDirectoryCard";
 import { Layers } from "lucide-react";
 
 interface ProjectsDirectoryContentProps {
   projects: Project[];
+  /** Live signals keyed by slug (optional; missing entries render nothing). */
+  signals?: Record<string, ProjectSignals>;
 }
 
-export function ProjectsDirectoryContent({ projects }: ProjectsDirectoryContentProps) {
+export function ProjectsDirectoryContent({ projects, signals }: ProjectsDirectoryContentProps) {
   const { t } = useLanguage();
   const searchParams = useSearchParams();
 
@@ -118,6 +121,7 @@ export function ProjectsDirectoryContent({ projects }: ProjectsDirectoryContentP
             <ProjectsDirectoryCard
               key={project.id}
               project={project}
+              signals={signals?.[project.slug]}
               fromFilter={activeCategory}
             />
           ))}

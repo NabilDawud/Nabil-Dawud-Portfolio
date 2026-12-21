@@ -17,13 +17,16 @@ import { useLanguage } from "@/i18n";
 import { getSafeBackUrl, isTeamProject } from "@/data/projects-helpers";
 import { Badge } from "../ui/Badge";
 import { localizePath } from "@/lib/navigation";
+import type { ProjectSignals } from "@/lib/github/signals";
+import { SignalChips } from "./ProjectSignals";
 
 interface CaseStudyHeaderProps {
   project: Project;
   fromParam: string | null;
+  signals?: ProjectSignals | null;
 }
 
-export function CaseStudyHeader({ project, fromParam }: CaseStudyHeaderProps) {
+export function CaseStudyHeader({ project, fromParam, signals }: CaseStudyHeaderProps) {
   const { t, l, isRTL, locale } = useLanguage();
   const backUrl = localizePath(getSafeBackUrl(fromParam), locale);
 
@@ -161,6 +164,9 @@ export function CaseStudyHeader({ project, fromParam }: CaseStudyHeaderProps) {
           )}
         </div>
       </div>
+
+      {/* Live signals (GitHub + demo check), hidden when unavailable */}
+      <SignalChips signals={signals} />
     </header>
   );
 }
