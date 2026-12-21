@@ -9,10 +9,13 @@ import {
   ALLOWED_CATEGORIES,
   filterProjectsByCategory,
   getCategoryCount,
-  getProjectBySlug,
   getSafeBackUrl,
   isValidCategory,
 } from "@/data/projects-helpers";
+import { getAllProjects, getProjectBySlug } from "@/lib/content/projects";
+
+const AUDITED_SLUGS = ["meshwar", "masar", "apartment-marketplace", "orbit", "university-issues"];
+
 
 test("Task 2 (Step 2): Projects Directory contract and component exports", () => {
   // 1. Component exports exist
@@ -20,26 +23,30 @@ test("Task 2 (Step 2): Projects Directory contract and component exports", () =>
   assert.strictEqual(typeof ProjectsDirectorySkeleton, "function");
   assert.strictEqual(typeof ProjectsDirectoryCard, "function");
 
+  const all = getAllProjects();
+  const audited = all.filter((p) => AUDITED_SLUGS.includes(p.slug));
+  assert.strictEqual(audited.length, AUDITED_SLUGS.length);
+
   // 2. Canonical categories mapping
   assert.strictEqual(ALLOWED_CATEGORIES.length, 4);
   const categories = ["all", ...ALLOWED_CATEGORIES];
 
   categories.forEach((cat) => {
     assert.strictEqual(isValidCategory(cat), true);
-    const filtered = filterProjectsByCategory(cat);
+    const filtered = filterProjectsByCategory(all, cat);
     assert.ok(filtered.length > 0, `Category ${cat} must return at least 1 project`);
   });
 
   // 3. Fallback on invalid category
-  const fallback = filterProjectsByCategory("invalid-category-xyz");
-  assert.strictEqual(fallback.length, 5);
+  const fallback = filterProjectsByCategory(all, "invalid-category-xyz");
+  assert.strictEqual(fallback.length, all.length);
 
   // 4. Exact project counts per category
-  assert.strictEqual(getCategoryCount("all"), 5);
-  assert.strictEqual(getCategoryCount("flagship"), 2);
-  assert.strictEqual(getCategoryCount("backend-api"), 1);
-  assert.strictEqual(getCategoryCount("fullstack"), 1);
-  assert.strictEqual(getCategoryCount("academic"), 1);
+  assert.strictEqual(getCategoryCount(all, "all"), all.length);
+  assert.strictEqual(getCategoryCount(audited, "flagship"), 2);
+  assert.strictEqual(getCategoryCount(audited, "backend-api"), 1);
+  assert.strictEqual(getCategoryCount(audited, "fullstack"), 1);
+  assert.strictEqual(getCategoryCount(audited, "academic"), 1);
 
   // 5. Mishwar flagship prominence
   const mishwar = getProjectBySlug("meshwar");

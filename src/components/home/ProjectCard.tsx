@@ -63,10 +63,7 @@ export function ProjectCard({ project, className, isHero = false }: ProjectCardP
     y.set(0);
   };
 
-  const isTeamProject =
-    project.ownership.en.toLowerCase().includes("team") ||
-    project.id === "masar" ||
-    project.id === "orbit";
+  const isTeamProject = project.team;
 
   const cardContent = (
     <>

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllProjects } from "@/data/projects-helpers";
+import { getAllProjects } from "@/lib/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nabil-dawud.vercel.app";
@@ -28,18 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  const projectReleaseDates: Record<string, string> = {
-    meshwar: "2026-11-01",
-    masar: "2026-10-15",
-    "apartment-marketplace": "2026-09-20",
-    orbit: "2026-08-10",
-    "university-issues": "2026-07-01",
-  };
-
   const projectEntries: MetadataRoute.Sitemap = getAllProjects().map((project) => {
     const enUrl = `${baseUrl}/projects/${project.slug}`;
     const arUrl = `${baseUrl}/ar/projects/${project.slug}`;
-    const modDate = new Date(projectReleaseDates[project.slug] || "2026-11-01");
+    const modDate = new Date(project.updatedAt);
 
     return {
       url: enUrl,

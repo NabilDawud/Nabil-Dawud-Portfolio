@@ -3,22 +3,24 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n";
-import { projects } from "@/data/projects";
+import type { Project } from "@/data/types";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 import { MagneticButton, AmbientSpotlight } from "../ui";
 import { ProjectCard } from "./ProjectCard";
 import { cn } from "@/lib/utils";
 
-export function SelectedWorkSection() {
+interface SelectedWorkSectionProps {
+  /** Home projects in display order (see getHomeProjects). */
+  projects: Project[];
+}
+
+// Bento layout by position: wide hero, narrow companion, then full-width rows.
+const SLOT_SPANS = ["lg:col-span-8", "lg:col-span-4"];
+
+export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
   const { t, locale, isRTL } = useLanguage();
 
-  // Selected work on the Home page showcases the 3 audited primary projects
-  const featuredProjects = [
-    projects.find((p) => p.id === "meshwar"),
-    projects.find((p) => p.id === "masar"),
-    projects.find((p) => p.id === "apartment-marketplace"),
-  ].filter(Boolean) as typeof projects;
 
   return (
     <section
@@ -47,18 +49,12 @@ export function SelectedWorkSection() {
 
         {/* 3 Featured Projects Bento Showcase Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {featuredProjects.map((project) => {
-            const isMeshwar = project.id === "meshwar";
-            const isMasar = project.id === "masar";
-            const colSpan = isMeshwar
-              ? "lg:col-span-8"
-              : isMasar
-              ? "lg:col-span-4"
-              : "lg:col-span-12";
+          {projects.map((project, index) => {
+            const colSpan = SLOT_SPANS[index] ?? "lg:col-span-12";
 
             return (
               <div key={project.id} className={cn(colSpan, "h-full")}>
-                <ProjectCard project={project} isHero={isMeshwar} />
+                <ProjectCard project={project} isHero={index === 0} />
               </div>
             );
           })}

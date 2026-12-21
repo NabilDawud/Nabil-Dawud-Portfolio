@@ -11,10 +11,12 @@ test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
     "orbit",
     "university-issues",
   ];
-  assert.strictEqual(projects.length, 5);
+  // Content can grow; the audited projects must always be present and published.
+  assert.ok(projects.length >= expectedSlugs.length);
   expectedSlugs.forEach((slug) => {
     const proj = projects.find((p) => p.slug === slug);
     assert.ok(proj, `Project with slug '${slug}' must exist`);
+    assert.strictEqual(proj.published, true);
     assert.strictEqual(proj.id, slug);
     // Ensure slug is pure lowercase ASCII with standard hyphens
     assert.match(slug, /^[a-z0-9-]+$/);

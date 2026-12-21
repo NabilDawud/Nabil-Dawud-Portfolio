@@ -10,6 +10,7 @@ import {
   EducationPreviewSection,
   ContactCtaSection,
 } from "@/components/home";
+import { getHomeProjects } from "@/lib/content/projects";
 
 export async function generateMetadata({
   params,
@@ -48,7 +49,7 @@ export default function Home() {
       <TechnicalFocusSection />
 
       {/* 3. Selected Work Showcase (#selected-work) */}
-      <SelectedWorkSection />
+      <SelectedWorkSection projects={getHomeProjects()} />
 
       {/* 4. Professional Journey Stream (#journey) */}
       <JourneyPreviewSection />

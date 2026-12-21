@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Project content is read with fs at render time; ship it with every route.
+  outputFileTracingIncludes: {
+    "/*": ["./content/**/*"],
+  },
   turbopack: {
     rules: {
       "*.css": {

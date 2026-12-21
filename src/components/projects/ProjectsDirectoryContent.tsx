@@ -9,11 +9,16 @@ import {
   getCategoryCount,
   isValidCategory,
 } from "@/data/projects-helpers";
+import type { Project } from "@/data/types";
 import { useLanguage } from "@/i18n";
 import { ProjectsDirectoryCard } from "./ProjectsDirectoryCard";
 import { Layers } from "lucide-react";
 
-export function ProjectsDirectoryContent() {
+interface ProjectsDirectoryContentProps {
+  projects: Project[];
+}
+
+export function ProjectsDirectoryContent({ projects }: ProjectsDirectoryContentProps) {
   const { t } = useLanguage();
   const searchParams = useSearchParams();
 
@@ -35,7 +40,7 @@ export function ProjectsDirectoryContent() {
     }
   };
 
-  const filteredProjects = filterProjectsByCategory(activeCategory);
+  const filteredProjects = filterProjectsByCategory(projects, activeCategory);
 
   const getLabel = (cat: FilterCategory) => {
     switch (cat) {
@@ -77,7 +82,7 @@ export function ProjectsDirectoryContent() {
         >
           {categories.map((cat) => {
             const isSelected = activeCategory === cat;
-            const count = getCategoryCount(cat);
+            const count = getCategoryCount(projects, cat);
             return (
               <button
                 key={cat}
