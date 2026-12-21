@@ -4,17 +4,17 @@ import {
   getAllProjects,
   getProjectBySlug,
   getAdjacentProjects,
-} from "@/data/projects-helpers";
+} from "@/lib/content/projects";
 import {
   generateStaticParams,
   generateMetadata,
 } from "@/app/[locale]/projects/[slug]/page";
 
 test("Task 2 (Step 6): Dynamic Case Study Route contract and static params", async () => {
-  // 1. generateStaticParams pre-renders all 5 projects across locales (5 x 2 = 10)
+  // 1. generateStaticParams pre-renders every published project in both locales
   const params = await generateStaticParams();
   assert.strictEqual(Array.isArray(params), true);
-  assert.strictEqual(params.length, 10);
+  assert.strictEqual(params.length, getAllProjects().length * 2);
 
   const slugs = Array.from(new Set(params.map((p) => p.slug)));
   const expectedSlugs = [
@@ -24,7 +24,9 @@ test("Task 2 (Step 6): Dynamic Case Study Route contract and static params", asy
     "orbit",
     "university-issues",
   ];
-  assert.deepStrictEqual(slugs.sort(), expectedSlugs.sort());
+  for (const slug of expectedSlugs) {
+    assert.ok(slugs.includes(slug), `${slug} must be pre-rendered`);
+  }
 
   // 2. Each project is retrievable by slug and has title & category
   for (const slug of expectedSlugs) {

@@ -4,6 +4,8 @@ import {
   getAllProjects,
   getProjectBySlug,
   getAdjacentProjects,
+} from "@/lib/content/projects";
+import {
   filterProjectsByCategory,
   isValidCategory,
   getCategoryCount,
@@ -12,10 +14,15 @@ import {
   isTeamProject,
 } from "@/data/projects-helpers";
 
+const AUDITED_SLUGS = ["meshwar", "masar", "apartment-marketplace", "orbit", "university-issues"];
+
 test("Task 2 (Step 1): Data helpers and canonical category contracts", () => {
   // 1. getAllProjects
   const all = getAllProjects();
-  assert.strictEqual(all.length, 5);
+  // Content can grow; the 5 audited projects must always be present.
+  for (const slug of AUDITED_SLUGS) {
+    assert.ok(all.some((p) => p.slug === slug), `${slug} must be published`);
+  }
 
   // 2. getProjectBySlug
   const meshwar = getProjectBySlug("meshwar");
@@ -28,13 +35,14 @@ test("Task 2 (Step 1): Data helpers and canonical category contracts", () => {
   // 3. getAdjacentProjects (circular adjacent navigation)
   const adjacentMeshwar = getAdjacentProjects("meshwar");
   assert.ok(adjacentMeshwar);
-  assert.strictEqual(adjacentMeshwar.prev.slug, "university-issues");
+  assert.strictEqual(adjacentMeshwar.prev.slug, all[all.length - 1].slug);
   assert.strictEqual(adjacentMeshwar.next.slug, "masar");
 
-  const adjacentLast = getAdjacentProjects("university-issues");
+  const last = all[all.length - 1];
+  const adjacentLast = getAdjacentProjects(last.slug);
   assert.ok(adjacentLast);
-  assert.strictEqual(adjacentLast.prev.slug, "orbit");
-  assert.strictEqual(adjacentLast.next.slug, "meshwar");
+  assert.strictEqual(adjacentLast.prev.slug, all[all.length - 2].slug);
+  assert.strictEqual(adjacentLast.next.slug, all[0].slug);
 
   // Unknown slug adjacent returns undefined
   assert.strictEqual(getAdjacentProjects("unknown-slug"), undefined);
@@ -56,20 +64,21 @@ test("Task 2 (Step 1): Data helpers and canonical category contracts", () => {
   assert.strictEqual(isValidCategory(null), false);
   assert.strictEqual(isValidCategory(undefined), false);
 
-  // 5. filterProjectsByCategory
-  assert.strictEqual(filterProjectsByCategory("all").length, 5);
-  assert.strictEqual(filterProjectsByCategory("flagship").length, 2);
-  assert.strictEqual(filterProjectsByCategory("backend-api").length, 1);
-  assert.strictEqual(filterProjectsByCategory("fullstack").length, 1);
-  assert.strictEqual(filterProjectsByCategory("academic").length, 1);
-  assert.strictEqual(filterProjectsByCategory("invalid-cat").length, 5); // fallback to all
+  // 5. filterProjectsByCategory (exact counts are pinned to the audited set)
+  const audited = all.filter((p) => AUDITED_SLUGS.includes(p.slug));
+  assert.strictEqual(filterProjectsByCategory(all, "all").length, all.length);
+  assert.strictEqual(filterProjectsByCategory(audited, "flagship").length, 2);
+  assert.strictEqual(filterProjectsByCategory(audited, "backend-api").length, 1);
+  assert.strictEqual(filterProjectsByCategory(audited, "fullstack").length, 1);
+  assert.strictEqual(filterProjectsByCategory(audited, "academic").length, 1);
+  assert.strictEqual(filterProjectsByCategory(all, "invalid-cat").length, all.length); // fallback to all
 
   // 6. getCategoryCount
-  assert.strictEqual(getCategoryCount("all"), 5);
-  assert.strictEqual(getCategoryCount("flagship"), 2);
-  assert.strictEqual(getCategoryCount("backend-api"), 1);
-  assert.strictEqual(getCategoryCount("fullstack"), 1);
-  assert.strictEqual(getCategoryCount("academic"), 1);
+  assert.strictEqual(getCategoryCount(all, "all"), all.length);
+  assert.strictEqual(getCategoryCount(audited, "flagship"), 2);
+  assert.strictEqual(getCategoryCount(audited, "backend-api"), 1);
+  assert.strictEqual(getCategoryCount(audited, "fullstack"), 1);
+  assert.strictEqual(getCategoryCount(audited, "academic"), 1);
 
   // 7. getSafeBackUrl allowlisting security
   assert.strictEqual(getSafeBackUrl("flagship"), "/projects?category=flagship");

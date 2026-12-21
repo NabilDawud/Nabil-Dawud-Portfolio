@@ -1,0 +1,128 @@
+{
+  "slug": "masar",
+  "published": true,
+  "order": 2,
+  "homeOrder": 2,
+  "team": true,
+  "updatedAt": "2026-10-15",
+  "diagram": "none",
+  "title": {
+    "en": "Masar",
+    "ar": "مسار"
+  },
+  "tagline": {
+    "en": "ERP Platform for Humanitarian and Development Organizations.",
+    "ar": "منصة تخطيط موارد المؤسسات (ERP) للمنظمات الإنسانية والتنموية."
+  },
+  "category": "flagship",
+  "ownership": {
+    "en": "Backend Developer within a Project Team",
+    "ar": "مطور أنظمة خلفية ضمن فريق عمل هندسي"
+  },
+  "role": {
+    "en": "Backend Architecture & Data Modeling",
+    "ar": "تطوير الأنظمة الخلفية وتصميم نماذج قواعد البيانات والصلاحيات"
+  },
+  "period": {
+    "en": "Verified Team Build",
+    "ar": "مشروع عمل جماعي موثق"
+  },
+  "featured": true,
+  "status": "verified-demo",
+  "links": {
+    "liveDemo": "https://masar-v1.apps.taqat.academy"
+  },
+  "techStack": [
+    "PHP",
+    "Laravel",
+    "REST APIs",
+    "MySQL",
+    "Relational Data Modeling",
+    "Role-Based Access Control",
+    "Task & Workflow Automation"
+  ],
+  "keyFeatures": {
+    "en": [
+      "Human resources and volunteer lifecycle management",
+      "Field operations and on-the-ground activity tracking",
+      "TaskWorkflow module: multi-step operational task delegation, internal orders, polymorphic comments, attachments, and activity logs",
+      "ModuleManagement module: modular screen APIs and employee-module assignment relations",
+      "Supply chain, inventory tracking, and logistics allocation",
+      "Multi-tier organization management and role-based permissions"
+    ],
+    "ar": [
+      "إدارة دورة حياة الكوادر البشرية والمتطوعين في المنظمات",
+      "متابعة العمليات الميدانية والأنشطة الإغاثية والتنموية",
+      "وحدة سير المهام (TaskWorkflow): إسناد المهام، الطلبات الداخلية، التعليقات والمرفقات متعددة الأشكال، وسجل الأنشطة",
+      "وحدة إدارة الحزم (ModuleManagement): واجهات برمجية لإدارة الشاشات وربط صلاحيات الموظفين بالوحدات",
+      "إدارة سلاسل الإمداد والمخزون واللوجستيات الإغاثية",
+      "إدارة متعددة المستويات للمؤسسات والتحكم في صلاحيات الوصول"
+    ]
+  },
+  "verifiedHighlights": {
+    "en": [
+      "Engineered relational database models and modular backend APIs supporting complex non-profit organizational hierarchies",
+      "Individually developed the TaskWorkflow module (task delegation, internal orders, polymorphic comments/attachments, and activity logs)",
+      "Individually implemented ModuleManagement screen APIs and employee-module assignment relational mappings",
+      "Active demonstration deployed on the Taqat application cluster"
+    ],
+    "ar": [
+      "تصميم وبناء نماذج قواعد بيانات علائقية وواجهات برمجية تدعم الهياكل الإدارية المعقدة للمنظمات الإنسانية",
+      "التطوير الفردي لوحدة سير المهام TaskWorkflow (إسناد المهام، الطلبات الداخلية، المرفقات والتعليقات متعددة الأشكال، وسجلات النشاط)",
+      "التطوير الفردي لواجهات إدارة الحزم ModuleManagement وتعيين الوحدات للموظفين في النظام",
+      "نسخة استعراض حية ونشطة تعمل على منصة تطبيقات طاقات (Taqat)"
+    ]
+  },
+  "architectureHighlights": {
+    "en": [
+      "Relational Schema Normalization: Designed to handle diverse operational entities across logistics, staffing, and field task assignments",
+      "Scoped Organization Permissions: Enforces cross-organizational data isolation and role boundaries across administrative departments",
+      "Polymorphic Activity & Workflow Logging: Attaches structured audit trails, comments, and file attachments across diverse operational entities"
+    ],
+    "ar": [
+      "هيكلة علائقية معيارية: مصممة لإدارة كيانات تشغيلية متنوعة تشمل اللوجستيات والموظفين والمهام الميدانية",
+      "عزل بيانات المؤسسات: ضمان فصل بيانات المنظمات وصلاحيات الأدوار بشكل آمن ودقيق بين الأقسام",
+      "سجلات أنظمة سير العمل متعددة الأشكال: ربط سجلات التدقيق والتعليقات والمرفقات بمختلف الكيانات التشغيلية"
+    ]
+  },
+  "overview": {
+    "en": "Masar is an integrated ERP platform tailored specifically for the logistical, human, and operational needs of non-profit and humanitarian development organizations. Nabil contributed as a Backend Developer within a project team, designing relational data schemas, building core REST APIs, implementing organizational access controls, and developing the TaskWorkflow and ModuleManagement modules.",
+    "ar": "مسار هي منصة متكاملة لتخطيط الموارد مصممة خصيصاً لتلبية الاحتياجات التشغيلية واللوجستية للمنظمات الإنسانية والتنموية. شارك نبيل كمطور أنظمة خلفية ضمن فريق المشروع، وركز على تصميم قواعد البيانات وبناء واجهات الـ REST API وتطبيق صلاحيات الوصول الإداري، إلى جانب تطوير وحدتي سير المهام وإدارة الحزم البرمجية."
+  },
+  "problem": {
+    "en": "Humanitarian organizations face fragmented workflows across field volunteer management, supply logistics, and multi-department task coordination, often relying on insecure spreadsheets and disconnected communication channels.",
+    "ar": "تواجه المنظمات الإنسانية تشتتاً تشغيلياً بين إدارة المتطوعين وسلاسل الإمداد ومتابعة المهام الميدانية، مما يؤدي لضعف التنسيق والاعتماد على جداول بيانات غير مركزية."
+  },
+  "solution": {
+    "en": "A unified ERP backend consolidating staff management, logistical tracking, internal orders, and task coordination with strict organizational access boundaries, enabling transparent, coordinated relief operations.",
+    "ar": "نظام خلفي موحد يجمع إدارة الموارد البشرية واللوجستيات والطلبات الداخلية ومتابعة المهام مع تطبيق سياسات وصول دقيقة تضمن كفاءة التنسيق وسرعة الاستجابة."
+  },
+  "challenges": {
+    "en": [
+      "Modeling complex relational dependencies connecting volunteers, field supplies, and task assignments",
+      "Maintaining performant query access across nested organization divisions without data leakage"
+    ],
+    "ar": [
+      "نمذجة العلاقات المترابطة بين المتطوعين والمخزون والمهام الميدانية بدقة",
+      "الحفاظ على كفاءة الاستعلامات وقواعد البيانات مع تعدد أقسام المؤسسة دون تسريب بيانات"
+    ]
+  },
+  "lessonsLearned": {
+    "en": [
+      "Clear entity boundary definitions early in system modeling prevent severe migration overhead later in development",
+      "Modular decomposition (e.g. isolating TaskWorkflow and ModuleManagement) allows team members to implement independent features without code conflicts"
+    ],
+    "ar": [
+      "التحديد الدقيق لحدود الكيانات والعلاقات في بداية النمذجة يوفر جهداً كبيراً في التعديلات اللاحقة",
+      "التقسيم المعياري للحزم (مثل فصل TaskWorkflow وModuleManagement) يتيح لأعضاء الفريق تطوير ميزات مستقلة بسلاسة دون تعارضات برمجية"
+    ]
+  },
+  "disclaimers": {
+    "en": [
+      "The project repository is hosted under the MASAR-V-1 organization and is currently private pending public confirmation. Live demonstration is accessible on the Taqat cluster."
+    ],
+    "ar": [
+      "المستودع البرمجي للمشروع تابع لمؤسسة MASAR-V-1 وهو خاص حالياً قيد تأكيد الإتاحة العامة. النسخة التجريبية الحية متاحة على منصة طاقات."
+    ]
+  }
+}

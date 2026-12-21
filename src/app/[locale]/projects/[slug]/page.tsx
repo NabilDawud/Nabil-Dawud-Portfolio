@@ -6,7 +6,7 @@ import {
   getAllProjects,
   getProjectBySlug,
   getAdjacentProjects,
-} from "@/data/projects-helpers";
+} from "@/lib/content/projects";
 import { CaseStudyView } from "@/components/projects";
 
 interface PageProps {

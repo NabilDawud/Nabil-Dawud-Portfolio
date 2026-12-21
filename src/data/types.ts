@@ -19,6 +19,9 @@ export type ProjectVerificationStatus =
   | "pending-verification"
   | "provisional";
 
+/** Registered per-project visuals rendered on the case study page. */
+export type ProjectDiagram = "mishwar";
+
 export interface ProjectLinks {
   liveDemo?: string;
   github?: string;
@@ -47,6 +50,17 @@ export interface Project {
   challenges: Localized<string[]>;
   lessonsLearned: Localized<string[]>;
   disclaimers?: Localized<string[]>;
+  /** Drafts (false) are never rendered, listed, or included in the sitemap. */
+  published: boolean;
+  /** Directory order and prev/next navigation, ascending. */
+  order: number;
+  /** Slot in the home "Selected Work" grid, ascending; null keeps it off the home page. */
+  homeOrder: number | null;
+  /** Built within a team (shows the team badge). */
+  team: boolean;
+  /** Last content update, YYYY-MM-DD (sitemap lastModified). */
+  updatedAt: string;
+  diagram: ProjectDiagram | null;
 }
 
 export type SkillLevel = "core" | "familiar" | "workflow";
@@ -115,4 +129,20 @@ export interface AIWorkflowTool {
   category: Localized;
   description: Localized;
   tasks: Localized<string[]>;
+}
+
+/** Shape of content/skills.json */
+export interface SkillsContent {
+  groups: SkillGroup[];
+  aiWorkflowTools: AIWorkflowTool[];
+}
+
+/** Shape of content/journey.json */
+export interface JourneyContent {
+  entries: JourneyEntry[];
+}
+
+/** Shape of content/certifications.json */
+export interface CertificationsContent {
+  items: Certification[];
 }

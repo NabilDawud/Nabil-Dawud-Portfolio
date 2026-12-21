@@ -1,0 +1,253 @@
+/**
+ * Keystatic dashboard schema for content/ (open /keystatic in dev).
+ *
+ * Field order mirrors the JSON files so dashboard saves give minimal diffs.
+ * Empty optional values that Keystatic writes (null, empty en/ar pairs) are
+ * normalized away by src/lib/content/normalize.ts, and every file is
+ * validated by src/lib/content/validate.ts at build time.
+ */
+import { collection, config, fields, singleton } from "@keystatic/core";
+
+const SLUG_PATTERN = {
+  regex: /^[a-z0-9-]+$/,
+  message: "Lowercase letters, digits and hyphens only",
+};
+
+/** English and Arabic side by side. */
+function localized(label: string, opts: { multiline?: boolean; description?: string } = {}) {
+  return fields.object(
+    {
+      en: fields.text({ label: "English", multiline: opts.multiline }),
+      ar: fields.text({ label: "العربية", multiline: opts.multiline }),
+    },
+    { label, description: opts.description, layout: [6, 6] }
+  );
+}
+
+/** One list per language (they may differ in length). */
+function localizedList(label: string, description?: string) {
+  const list = (lang: string) =>
+    fields.array(fields.text({ label: "Item", multiline: true }), {
+      label: lang,
+      itemLabel: (props) => props.value || "(empty)",
+    });
+  return fields.object({ en: list("English"), ar: list("العربية") }, { label, description, layout: [6, 6] });
+}
+
+const OPTIONAL_HINT = "Leave both empty to hide.";
+
+const projects = collection({
+  label: "Projects",
+  slugField: "slug",
+  path: "content/projects/*",
+  format: { data: "json" },
+  columns: ["slug"],
+  schema: {
+    slug: fields.slug({
+      name: {
+        label: "Slug",
+        description: "URL name, e.g. meshwar → /projects/meshwar. Can't be changed later without breaking links.",
+        validation: { isRequired: true, pattern: SLUG_PATTERN },
+      },
+      slug: { generate: (name) => name },
+    }),
+    published: fields.checkbox({
+      label: "Published",
+      description: "Unchecked = draft: hidden from every page, the sitemap and the build.",
+      defaultValue: false,
+    }),
+    order: fields.integer({
+      label: "Order",
+      description: "Position in the project directory (ascending).",
+      validation: { isRequired: true },
+    }),
+    homeOrder: fields.integer({
+      label: "Home slot",
+      description: "1 = wide hero card, 2 = narrow card beside it, 3+ = full width. Empty = not on the home page.",
+    }),
+    team: fields.checkbox({ label: "Team project", description: "Shows the team badge." }),
+    updatedAt: fields.date({
+      label: "Updated",
+      description: "Last content update (sitemap).",
+      validation: { isRequired: true },
+    }),
+    diagram: fields.select({
+      label: "Architecture diagram",
+      options: [
+        { label: "None", value: "none" },
+        { label: "Mishwar", value: "mishwar" },
+      ],
+      defaultValue: "none",
+    }),
+    title: localized("Title"),
+    tagline: localized("Tagline", { multiline: true }),
+    category: fields.select({
+      label: "Category",
+      options: [
+        { label: "Flagship", value: "flagship" },
+        { label: "Backend & APIs", value: "backend-api" },
+        { label: "Full stack", value: "fullstack" },
+        { label: "Academic", value: "academic" },
+      ],
+      defaultValue: "fullstack",
+    }),
+    ownership: localized("Ownership", { description: 'Say "team" here for team projects.' }),
+    role: localized("Role"),
+    period: localized("Period", { description: OPTIONAL_HINT }),
+    featured: fields.checkbox({ label: "Flagship badge" }),
+    status: fields.select({
+      label: "Verification status",
+      options: [
+        { label: "Verified: in production", value: "verified-production" },
+        { label: "Verified: working demo", value: "verified-demo" },
+        { label: "Verified: code only", value: "verified-code" },
+        { label: "Pending verification", value: "pending-verification" },
+        { label: "Provisional", value: "provisional" },
+      ],
+      defaultValue: "pending-verification",
+    }),
+    links: fields.object(
+      {
+        liveDemo: fields.url({ label: "Live demo" }),
+        github: fields.url({ label: "GitHub repository", description: "Public repos only." }),
+        cicd: fields.url({ label: "CI/CD workflow" }),
+      },
+      { label: "Links", description: "https only. Leave empty to hide." }
+    ),
+    techStack: fields.array(fields.text({ label: "Technology" }), {
+      label: "Tech stack",
+      itemLabel: (props) => props.value || "(empty)",
+    }),
+    keyFeatures: localizedList("Key features"),
+    verifiedHighlights: localizedList("Verified highlights"),
+    architectureHighlights: localizedList("Architecture highlights"),
+    overview: localized("Overview", { multiline: true }),
+    problem: localized("Problem", { multiline: true }),
+    solution: localized("Solution", { multiline: true }),
+    challenges: localizedList("Challenges"),
+    lessonsLearned: localizedList("Lessons learned"),
+    disclaimers: localizedList("Disclaimers", OPTIONAL_HINT),
+  },
+});
+
+const skills = singleton({
+  label: "Skills",
+  path: "content/skills",
+  format: { data: "json" },
+  schema: {
+    groups: fields.array(
+      fields.object({
+        id: fields.text({ label: "ID", validation: { isRequired: true, pattern: SLUG_PATTERN } }),
+        title: localized("Title"),
+        description: localized("Description", { multiline: true }),
+        skills: fields.array(
+          fields.object({
+            name: fields.text({ label: "Skill", validation: { isRequired: true } }),
+            level: fields.select({
+              label: "Level",
+              options: [
+                { label: "Core", value: "core" },
+                { label: "Familiar", value: "familiar" },
+                { label: "Workflow", value: "workflow" },
+              ],
+              defaultValue: "core",
+            }),
+            verifiedInProjects: fields.array(
+              fields.relationship({ label: "Project", collection: "projects" }),
+              { label: "Proven in projects", itemLabel: (props) => props.value ?? "(none)" }
+            ),
+          }),
+          { label: "Skills", itemLabel: (props) => props.fields.name.value || "(new skill)" }
+        ),
+      }),
+      { label: "Skill groups", itemLabel: (props) => props.fields.title.fields.en.value || "(new group)" }
+    ),
+    aiWorkflowTools: fields.array(
+      fields.object({
+        name: fields.text({ label: "Tool", validation: { isRequired: true } }),
+        category: localized("Category"),
+        description: localized("Description", { multiline: true }),
+        tasks: localizedList("Tasks"),
+      }),
+      { label: "AI workflow tools", itemLabel: (props) => props.fields.name.value || "(new tool)" }
+    ),
+  },
+});
+
+const journey = singleton({
+  label: "Journey",
+  path: "content/journey",
+  format: { data: "json" },
+  schema: {
+    entries: fields.array(
+      fields.object({
+        id: fields.text({ label: "ID", validation: { isRequired: true, pattern: SLUG_PATTERN } }),
+        type: fields.select({
+          label: "Type",
+          options: [
+            { label: "Experience", value: "experience" },
+            { label: "Program", value: "program" },
+            { label: "Education", value: "education" },
+          ],
+          defaultValue: "experience",
+        }),
+        title: localized("Title"),
+        organization: localized("Organization"),
+        period: localized("Period"),
+        location: localized("Location"),
+        role: localized("Role", { description: OPTIONAL_HINT }),
+        description: localized("Description", { multiline: true }),
+        highlights: localizedList("Highlights"),
+        verified: fields.checkbox({ label: "Verified" }),
+        disclaimer: localized("Disclaimer", { multiline: true, description: OPTIONAL_HINT }),
+      }),
+      { label: "Entries", itemLabel: (props) => props.fields.title.fields.en.value || "(new entry)" }
+    ),
+  },
+});
+
+const certifications = singleton({
+  label: "Certifications",
+  path: "content/certifications",
+  format: { data: "json" },
+  schema: {
+    items: fields.array(
+      fields.object({
+        id: fields.text({ label: "ID", validation: { isRequired: true, pattern: SLUG_PATTERN } }),
+        title: localized("Title"),
+        issuer: localized("Issuer"),
+        trainingCenter: localized("Training center", { description: OPTIONAL_HINT }),
+        hours: fields.integer({ label: "Hours", description: "Leave empty to hide." }),
+        grade: localized("Grade", { description: OPTIONAL_HINT }),
+        dateRange: localized("Dates"),
+        imagePlaceholder: fields.text({ label: "Image placeholder key" }),
+        verified: fields.checkbox({ label: "Verified" }),
+      }),
+      { label: "Certifications", itemLabel: (props) => props.fields.title.fields.en.value || "(new)" }
+    ),
+  },
+});
+
+/**
+ * GitHub storage (each save is a commit on main) once the GitHub App is
+ * configured, or when forced with NEXT_PUBLIC_KEYSTATIC_STORAGE=github to run
+ * Keystatic's one-time GitHub App setup. Local files otherwise.
+ */
+export const isGitHubStorage =
+  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "github" ||
+  Boolean(process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG);
+
+export default config({
+  storage: isGitHubStorage
+    ? { kind: "github", repo: { owner: "NabilDawud", name: "Nabil-Dawud-Portfolio" } }
+    : { kind: "local" },
+  ui: {
+    brand: { name: "Nabil Dawud — Content" },
+    navigation: {
+      Work: ["projects"],
+      Profile: ["skills", "journey", "certifications"],
+    },
+  },
+  collections: { projects },
+  singletons: { skills, journey, certifications },
+});

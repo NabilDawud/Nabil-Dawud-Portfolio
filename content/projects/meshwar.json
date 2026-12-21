@@ -1,0 +1,133 @@
+{
+  "slug": "meshwar",
+  "published": true,
+  "order": 1,
+  "homeOrder": 1,
+  "team": false,
+  "updatedAt": "2026-11-01",
+  "diagram": "mishwar",
+  "title": {
+    "en": "Mishwar",
+    "ar": "مشوار"
+  },
+  "tagline": {
+    "en": "Offline-first transit network & private trip charter platform designed for Gaza's connectivity conditions.",
+    "ar": "شبكة مواصلات حية تعمل دون اتصال بالإنترنت ومنصة لطلب الرحلات الخاصة مصممة لتحديات الاتصال في غزة."
+  },
+  "category": "flagship",
+  "ownership": {
+    "en": "Independent Build (AI-assisted engineering workflow)",
+    "ar": "بناء مستقل (بالاستعانة بأدوات هندسة البرمجيات بالذكاء الاصطناعي)"
+  },
+  "role": {
+    "en": "Product Engineering & Backend Architecture",
+    "ar": "هندسة المنتج والأنظمة الخلفية وقواعد البيانات"
+  },
+  "period": {
+    "en": "2024 — Present",
+    "ar": "2024 — مستمر"
+  },
+  "featured": true,
+  "status": "verified-production",
+  "links": {
+    "liveDemo": "https://meshwar.apps.taqat.academy",
+    "github": "https://github.com/NabilDawud/meshwar",
+    "cicd": "https://github.com/NabilDawud/meshwar/actions/workflows/ci-cd.yml"
+  },
+  "techStack": [
+    "Laravel 13",
+    "PHP 8.4",
+    "FrankenPHP / Caddy",
+    "MySQL",
+    "SQLite (Testing)",
+    "Blade",
+    "Tailwind CSS",
+    "Alpine.js",
+    "MapLibre GL JS",
+    "Google OAuth / Socialite",
+    "GitHub Actions",
+    "Dokku"
+  ],
+  "keyFeatures": {
+    "en": [
+      "Offline-first multi-leg trip planning using client-cached transit route graph data without requiring active internet connectivity once cached",
+      "Live transit corridor and active vehicle tracking displaying last-known GPS coordinates with human-readable GPS Data Freshness Indicators (e.g. 'Last location: Kuwait Roundabout, 3 mins ago')",
+      "Live connectivity boundary: real-time corridor tracking, driver quote bidding, and messaging synchronize when cellular connection is available",
+      "Private point-to-point charter trip requests with driver bidding and quote acceptance",
+      "Privacy-gated messaging system between riders and verified drivers",
+      "Role-specific vehicle classification: private cars, microbuses, and passenger trailers/carts ('Ajala)",
+      "Automated CI/CD pipeline running SQLite test suites on push and deploying to Dokku"
+    ],
+    "ar": [
+      "تخطيط رحلات متعددة المراحل دون إنترنت بالاعتماد على التخزين المؤقت لشبكة المسارات دون الحاجة لاتصال بالشبكة بعد الحفظ الأولي",
+      "تتبع حي لمسارات ومركبات النقل مع عرض إحداثيات GPS الأخيرة ومؤشرات حداثة بيانات مقروءة (GPS Data Freshness Indicators مثل: 'آخر موقع: دوار الكويت، منذ 3 دقائق')",
+      "حدود الاتصال الحي: تتبع المركبات اللحظي، عروض أسعار الرحلات الخاصة، والمراسلة تعمل عند توفر الاتصال الخلوي",
+      "طلب رحلات خاصة مع نظام عروض أسعار تفاعلي ومزايدة فورية للسائقين",
+      "نظام مراسلة محمي الخصوصية بين الركاب والسائقين المعتمدين",
+      "تصنيف أنواع المركبات: سيارات خاصة، حافلات صغيرة، وعربات نقل ركاب (عجلة)",
+      "مسار نشر آلي (CI/CD) ينفذ اختبارات آلية عبر SQLite ويحدث النشر تلقائياً على Dokku"
+    ]
+  },
+  "verifiedHighlights": {
+    "en": [
+      "End-to-end product engineering with automated continuous integration and active deployment",
+      "Client-side route graph search algorithm enabling functional multi-leg itinerary planning under complete cellular data loss",
+      "Visual honesty in telemetry: explicit elapsed-age indicators on last-known positions rather than speculative algorithmic arrival estimates",
+      "Deployment & testing infrastructure: FrankenPHP / Caddy application server on PHP 8.4, automated SQLite CI test suite on GitHub Actions, and Dokku deployment"
+    ],
+    "ar": [
+      "ملكية وهندسة متكاملة للمنتج مع خط نشر آلي واختبارات برمجية مستمرة ونشر فعلي نشط",
+      "خوارزمية بحث مسارات محلية تمكن الراكب من حساب مسار رحلته حتى عند انقطاع الإنترنت الكامل",
+      "الشفافية في بيانات التتبع: إظهار عمر الإحداثية المنقضي بدقة بدلاً من التوقعات التقريبية المضللة",
+      "بيئة التشغيل والاختبار والنشر: خادم FrankenPHP / Caddy على PHP 8.4، واختبارات SQLite في GitHub Actions، ونشر آلي عبر Dokku"
+    ]
+  },
+  "architectureHighlights": {
+    "en": [
+      "Offline Route Planning: In-memory route graph of Gaza transit corridors (Salah al-Din, Coastal Road) cached locally on client devices for zero-network itinerary searches",
+      "Live Location Data Flow: Synchronizes active vehicle coordinates when connected, paired with explicit elapsed-age indicators and route drift detection",
+      "Deployment & Testing Infrastructure: FrankenPHP application runner with worker mode, automated SQLite testing harness for CI, and continuous Dokku deployment"
+    ],
+    "ar": [
+      "تخطيط المسارات دون إنترنت: شبكة مسارات مدمجة لمحاور قطاع غزة (صلاح الدين، الرشيد) تُحفظ محلياً على جهاز المستخدم للبحث دون اتصال",
+      "تدفق بيانات الموقع الحي: مزامنة إحداثيات المركبات عند توفر الاتصال، مع بيان عمر الإحداثية المنقضي والتنبيه عند الخروج عن المسار",
+      "بيئة التشغيل والاختبار والنشر: بيئة FrankenPHP بوضع العمال، واختبارات SQLite معزولة للـ CI، ونشر آلي على منصة Dokku"
+    ]
+  },
+  "overview": {
+    "en": "Mishwar is an offline-resilient transit and private charter platform designed to address the severe communication and mobility disruptions in the Gaza Strip. Built with Laravel 13, PHP 8.4, and FrankenPHP, it allows passengers to plan multi-leg transit routes even during complete mobile network outages using client-cached route graphs, while providing real-time corridor tracking, private charter bidding, and privacy-gated messaging whenever network connectivity is restored.",
+    "ar": "مشوار هي منصة نقل مقاومة لانقطاع الشبكة صُممت لمواجهة أزمة التنقل والتواصل المعقدة في قطاع غزة. بُنيت المنصة باستخدام Laravel 13 وPHP 8.4 وFrankenPHP لتمكين الركاب من تخطيط مسارات النقل حتى في ظل انقطاع الاتصال الخلوي عبر تخزين شبكة الخطوط محلياً، مع توفير تتبع لحظي للمركبات، طلب رحلات خاصة، ومراسلة آمنة عند توفر الاتصال."
+  },
+  "problem": {
+    "en": "In low-connectivity and post-conflict environments, mobile networks are frequently disrupted or congested. Traditional ride-hailing apps fail completely when servers cannot be continuously reached, leaving passengers unable to plan journeys and transit drivers unable to coordinate routes or vehicle availability.",
+    "ar": "في بيئات انقطاع وتذبذب الاتصالات، تعجز تطبيقات النقل التقليدية عن العمل تماماً بمجرد فقدان الاتصال بالخادم، مما يحرم المواطنين من معرفة مسارات النقل المتاحة أو طلب رحلات خاصة آمنة."
+  },
+  "solution": {
+    "en": "An offline-first architecture pre-compiling transit corridors into structured client storage, enabling zero-network multi-leg journey planning. When cellular connectivity is restored, the system synchronizes live vehicle positions with human-readable elapsed-age indicators, verifies driver corridor alignment via route drift detection, and routes private charter requests through a privacy-gated bidding flow.",
+    "ar": "معمارية قائمة على التخزين المحلي لشبكة النقل، تتيح احتساب مسارات الرحلات وتكاليفها دون الحاجة لاتصال لحظي بالإنترنت. وعند استعادة الاتصال، تقوم المنصة بمزامنة مواقع المركبات مع بيان عمر الإحداثية، واكتشاف الانحراف عن المسار، وفتح المراسلات المحمية لطلبات النقل الخاص."
+  },
+  "challenges": {
+    "en": [
+      "Designing deterministic graph search algorithms suitable for execution in lightweight client-side JavaScript under limited device specifications",
+      "Communicating GPS latency transparently to riders without displaying misleading vehicle positions or speculative arrival estimates",
+      "Maintaining strict user data privacy between charter requesters and prospective drivers prior to booking confirmation"
+    ],
+    "ar": [
+      "بناء خوارزمية بحث مسارات حتمية وخفيفة تعمل بسلاسة على أجهزة الهواتف المحدودة المواصفات",
+      "إظهار تأخر وصول إحداثيات GPS بوضوح للراكب دون تضليله ببيانات غير دقيقة أو تخمينات وصول غير مؤكدة",
+      "حماية خصوصية بيانات الاتصال بين الركاب والسائقين لحين تأكيد حجز الرحلة"
+    ]
+  },
+  "lessonsLearned": {
+    "en": [
+      "Offline resilience must be designed at the core data layer rather than retrofitted as an afterthought on top of standard REST endpoints",
+      "Visual honesty regarding data freshness (explicit elapsed age) establishes greater user trust than optimistic approximations in unstable network conditions",
+      "Separating offline route search from online features (bidding and messaging) establishes clear user expectations and system boundaries"
+    ],
+    "ar": [
+      "القدرة على العمل دون اتصال يجب أن تُصمم منذ البداية في بنية البيانات وليس كمجرد إضافة لاحقة للـ APIs التقليدية",
+      "الشفافية في بيان عمر بيانات الموقع (عمر إحداثية GPS المنقضي) تمنح المستخدم ثقة أعلى بكثير من التوقعات التقريبية غير المؤكدة",
+      "فصل وظائف العمل دون اتصال (البحث والتخطيط) عن الوظائف المتطلبة للشبكة (المزايدة والمراسلة) يوضح حدود النظام للمستخدم"
+    ]
+  }
+}

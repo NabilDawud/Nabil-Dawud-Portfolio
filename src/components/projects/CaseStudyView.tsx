@@ -19,6 +19,11 @@ import {
 import { CaseStudyHeader } from "./CaseStudyHeader";
 import { CaseStudyNav } from "./CaseStudyNav";
 import { MishwarArchitectureDiagram } from "./MishwarArchitectureDiagram";
+import type { ProjectDiagram } from "@/data/types";
+
+const diagrams: Record<ProjectDiagram, React.ComponentType> = {
+  mishwar: MishwarArchitectureDiagram,
+};
 
 interface CaseStudyViewProps {
   project: Project;
@@ -38,6 +43,7 @@ export function CaseStudyView({
   const searchParams = useSearchParams();
   const fromParam =
     propFromParam ?? (searchParams ? searchParams.get("from") : null);
+  const Diagram = project.diagram ? diagrams[project.diagram] : null;
 
   return (
     <article className="space-y-16 max-w-5xl mx-auto text-start">
@@ -152,7 +158,7 @@ export function CaseStudyView({
         </div>
 
         {/* Embedded Selective Mishwar Diagram (Mishwar Only) */}
-        {project.id === "meshwar" && <MishwarArchitectureDiagram />}
+        {Diagram && <Diagram />}
       </section>
 
       {/* 6. Key Verified Features Scope */}

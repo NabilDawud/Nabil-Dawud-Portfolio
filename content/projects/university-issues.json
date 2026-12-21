@@ -1,0 +1,129 @@
+{
+  "slug": "university-issues",
+  "published": true,
+  "order": 5,
+  "team": false,
+  "updatedAt": "2026-07-01",
+  "diagram": "none",
+  "title": {
+    "en": "University Issues Management",
+    "ar": "نظام إدارة قضايا ومشكلات الطلبة الجامعيين"
+  },
+  "tagline": {
+    "en": "Hierarchical university workflow and grievance management system designed to track and resolve student issues systematically.",
+    "ar": "نظام لإدارة ومتابعة قضايا وشكاوى الطلاب الجامعيين يعتمد على سير عمل إداري وتوجيه هرمي منظم."
+  },
+  "category": "academic",
+  "ownership": {
+    "en": "Academic Project (Individual Codebase)",
+    "ar": "مشروع أكاديمي (تطوير فردي)"
+  },
+  "role": {
+    "en": "Backend & System Developer",
+    "ar": "مطور النظام والأنظمة الخلفية"
+  },
+  "period": {
+    "en": "Academic Build",
+    "ar": "مشروع أكاديمي"
+  },
+  "featured": false,
+  "status": "verified-code",
+  "links": {
+    "github": "https://github.com/NabilDawud/University-Issues"
+  },
+  "techStack": [
+    "PHP 8.3+",
+    "Laravel 13",
+    "MySQL",
+    "Spatie Permission (Roles & Permissions)",
+    "Hierarchical Issue Routing & Status Workflow",
+    "Dynamic Category Forms",
+    "Blade"
+  ],
+  "keyFeatures": {
+    "en": [
+      "Student grievance submission with dynamic category-specific form fields (form_data)",
+      "Hierarchical routing assigning issues to Department Heads based on student major and academic department",
+      "Multi-tier issue reassignment workflow allowing escalation between Department Heads, Deans, and Administrators",
+      "Explicit status transition actions (approve, reject, close, reassign) executed in database transactions",
+      "Issue assignment tracking history logging chronological reviewer actions and status updates",
+      "Role-based authorization using Spatie Laravel-permission and Laravel policies/gates for Admins, Deans, Department Heads, Instructors, and Students",
+      "Collaborative issue comments and multipart file attachment management"
+    ],
+    "ar": [
+      "تقديم شكاوى وقضايا الطلاب إلكترونياً مع حقول نماذج متغيرة ديناميكياً حسب التصنيف (form_data)",
+      "توجيه هرمي يربط القضية تلقائياً برئيس القسم المختص بناءً على تخصص الطالب وقسمه الأكاديمي",
+      "سير عمل لإعادة توجيه القضايا يتيح التصعيد بين رؤساء الأقسام، العمداء، وإدارة النظام",
+      "إجراءات تغيير حالة صريحة (موافقة، رفض، إغلاق، إعادة توجيه) تُنفذ ضمن معاملات قواعد بيانات آمنة (Transactions)",
+      "سجل تاريخي لإسناد القضايا يوثق الإجراءات المتخذة وملاحظات المراجعين مرحلياً",
+      "نظام صلاحيات معتمد على Spatie Laravel-permission وسياسات Laravel للأدوار: الأدمن، العميد، رئيس القسم، المحاضر، والطالب",
+      "نظام تعليقات ومرفقات متعددة الأشكال لمتابعة تفاصيل القضية والمستندات الثبوتية"
+    ]
+  },
+  "verifiedHighlights": {
+    "en": [
+      "Engineered the Laravel backend with verified Git authorship on the public GitHub repository",
+      "Built automated hierarchical grievance routing connecting Students, Department Heads, Deans, and System Administrators",
+      "Engineered transactional status workflows (approve, reject, close, reassign) with comprehensive assignment audit logging",
+      "Implemented multi-role permission control with Spatie Laravel-permission and authorization policies"
+    ],
+    "ar": [
+      "تطوير النظام الخلفي في Laravel بتوثيق مساهمات برمجية مباشرة على مستودع GitHub",
+      "بناء مسار توجيه هرمي آلي يربط الطلاب برؤساء الأقسام والعمداء وإدارة النظام",
+      "تطبيق سير عمل الحالات (موافقة، رفض، إغلاق، إعادة توجيه) مع توثيق سجل الإسناد والمراجعة",
+      "تطبيق نظام صلاحيات متعدد الأدوار بالاعتماد على Spatie Laravel-permission وسياسات الوصول"
+    ]
+  },
+  "architectureHighlights": {
+    "en": [
+      "Hierarchical Issue Routing & Status Workflow: Routes grievances from students through department heads to deans or admins with transactional history logging",
+      "Dynamic Category Schema: Validates and stores custom form data fields per grievance category",
+      "Role-Based Access Control: Granular authorization policies separating student requests from departmental and administrative review actions"
+    ],
+    "ar": [
+      "مسار التوجيه الهرمي وسير العمل: توجيه الشكاوى من الطلاب إلى رؤساء الأقسام والعمداء مع توثيق تاريخ المعاملات",
+      "مخطط التصنيفات الديناميكي: التحقق وتخزين حقول النماذج المخصصة لكل تصنيف قضية",
+      "التحكم في الوصول حسب الدور: سياسات تحقق تفصل بين صلاحيات تقديم الطلبات وصلاحيات المراجعة والاعتماد"
+    ]
+  },
+  "overview": {
+    "en": "A structured university workflow and grievance management system built with Laravel 13, PHP 8.3, and MySQL. It enables academic institutions to record, route, and resolve student issues systematically through an automated hierarchical workflow connecting students with department heads, deans, and administrators.",
+    "ar": "نظام مهيكل لإدارة ومتابعة قضايا وشكاوى الطلاب الجامعيين بُني باستخدام Laravel 13 وPHP 8.3 وMySQL. يمكن المؤسسات الجامعية من تسجيل وفرز ومعالجة مشكلات الطلاب بصورة منظمة عبر سير عمل هرمي آلي يربط الطالب برؤساء الأقسام والعمداء والإدارة."
+  },
+  "problem": {
+    "en": "Universities frequently handle student grievances through informal, paper-based, or fragmented channels, making it difficult to maintain accountability, track resolution times, or assign complaints to the responsible academic departments.",
+    "ar": "غالباً ما تتعامل المؤسسات التعليمية مع مشكلات الطلاب بطرق ورقية أو غير مركزية، مما يصعب توثيق الشكاوى أو معرفة أوقات الاستجابة ومتابعة التوجيه للقسم الأكاديمي المختص."
+  },
+  "solution": {
+    "en": "A digital grievance workflow system that routes complaints to appropriate department heads based on major, supports multi-tier escalation to deans and administrators, and maintains transparent status transitions with complete assignment history.",
+    "ar": "نظام رقمي منظم يوجه الشكاوى لرئيس القسم المختص تلقائياً، ويدعم التصعيد للعمداء والإدارة، ويوثق مراحل المعالجة والحل مع سجل تاريخي كامل للإجراءات."
+  },
+  "challenges": {
+    "en": [
+      "Designing dynamic category form schemas that accommodate diverse academic inquiry types without requiring constant database migrations",
+      "Implementing hierarchical authorization rules that adapt issue visibility according to the reviewer's departmental scope"
+    ],
+    "ar": [
+      "تصميم نماذج إدخال متغيرة حسب نوع القضية دون الحاجة لتعديل جداول قاعدة البيانات عند إضافة تصنيف جديد",
+      "تطبيق قواعد صلاحيات هرمية تضبط ظهور القضايا حسب النطاق الأكاديمي لكل مراجع"
+    ]
+  },
+  "lessonsLearned": {
+    "en": [
+      "Explicit status transition actions encapsulated in database transactions guarantee data integrity across complex administrative workflows",
+      "Tracking full assignment history provides essential accountability in multi-tier grievance resolution systems"
+    ],
+    "ar": [
+      "حصر إجراءات تغيير الحالة في معاملات قواعد بيانات آمنة يضمن تكامل وصحة البيانات في سير العمل الإداري",
+      "توثيق سجل الإسناد الكامل يوفر الشفافية والمسؤولية اللازمة في أنظمة معالجة الشكاوى الأكاديمية"
+    ]
+  },
+  "disclaimers": {
+    "en": [
+      "Live demonstration is currently unavailable. Source code is publicly accessible on GitHub."
+    ],
+    "ar": [
+      "العرض الحي غير متاح حالياً. الشفرة المصدرية متاحة وموثقة على مستودع GitHub."
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert";
 import { projects } from "@/data/projects";
+import { getHomeProjects } from "@/lib/content/projects";
 import { ProjectCard } from "@/components/home/ProjectCard";
 import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
 
@@ -11,6 +12,11 @@ test("Task 3: Selected Work contract and flagship showcases", () => {
 
   // 2. Verified 3 featured projects
   const featuredIds = ["meshwar", "masar", "apartment-marketplace"];
+  // The home grid is driven by homeOrder, in this order
+  assert.deepStrictEqual(
+    getHomeProjects().map((p) => p.id),
+    featuredIds
+  );
   featuredIds.forEach((id) => {
     const proj = projects.find((p) => p.id === id);
     assert.ok(proj, `Project ${id} must exist in projects array`);

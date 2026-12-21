@@ -143,6 +143,18 @@ test("Task 1.3: Data model privacy — zero plaintext emails or mailto links in 
       `File 'src/data/${file}' must NOT contain any plaintext email addresses`
     );
   }
+
+  // Content files edited through the dashboard, drafts included
+  const contentFiles = fs
+    .readdirSync(path.resolve(process.cwd(), "content"), { recursive: true })
+    .map(String)
+    .filter((f) => f.endsWith(".json"));
+  assert.ok(contentFiles.length > 0, "content/ must contain JSON files");
+  for (const file of contentFiles) {
+    const content = fs.readFileSync(path.resolve(process.cwd(), "content", file), "utf-8");
+    assert.strictEqual(mailtoRegex.test(content), false, `content/${file} must NOT contain 'mailto:' links`);
+    assert.strictEqual(emailRegex.test(content), false, `content/${file} must NOT contain email addresses`);
+  }
 });
 
 test("Task 1.4: CV download gate and availability contract", () => {

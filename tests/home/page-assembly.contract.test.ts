@@ -22,7 +22,7 @@ test("Task 5 (Part B): Page Assembly and section anchors", () => {
   assert.match(pageSource, /<HeroSection\s*\/>/);
   assert.match(pageSource, /<SystemMetricsRibbon\s*\/>/);
   assert.match(pageSource, /<TechnicalFocusSection\s*\/>/);
-  assert.match(pageSource, /<SelectedWorkSection\s*\/>/);
+  assert.match(pageSource, /<SelectedWorkSection\s+projects=\{getHomeProjects\(\)\}\s*\/>/);
   assert.match(pageSource, /<JourneyPreviewSection\s*\/>/);
   assert.match(pageSource, /<EducationPreviewSection\s*\/>/);
   assert.match(pageSource, /<ContactCtaSection\s*\/>/);

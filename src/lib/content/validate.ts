@@ -1,0 +1,320 @@
+/**
+ * Runtime validation for content stored in `content/*.json`.
+ *
+ * Pure functions with no Node imports: the singleton facades in `src/data/`
+ * call these from client bundles too. A failure throws ContentValidationError
+ * naming the file and every broken field, so a bad dashboard save fails
+ * `next build` instead of shipping.
+ */
+import type {
+  CertificationsContent,
+  JourneyContent,
+  Project,
+  SkillsContent,
+} from "@/data/types";
+
+export class ContentValidationError extends Error {
+  constructor(
+    public readonly file: string,
+    public readonly issues: string[]
+  ) {
+    super(`Invalid content in ${file}: ${issues.join("; ")}`);
+    this.name = "ContentValidationError";
+  }
+}
+
+const PROJECT_STATUSES = [
+  "verified-production",
+  "verified-demo",
+  "verified-code",
+  "pending-verification",
+  "provisional",
+] as const;
+const PROJECT_CATEGORIES = ["flagship", "backend-api", "fullstack", "academic"] as const;
+const PROJECT_DIAGRAMS = ["mishwar"] as const;
+const SKILL_LEVELS = ["core", "familiar", "workflow"] as const;
+const JOURNEY_TYPES = ["experience", "program", "education"] as const;
+
+const SLUG_RE = /^[a-z0-9-]+$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+const MAILTO_RE = /mailto:/i;
+
+const PROJECT_KEYS = new Set([
+  "id", "slug", "title", "tagline", "category", "ownership", "role", "period",
+  "featured", "status", "links", "techStack", "keyFeatures", "verifiedHighlights",
+  "architectureHighlights", "overview", "problem", "solution", "challenges",
+  "lessonsLearned", "disclaimers", "published", "order", "homeOrder", "team",
+  "updatedAt", "diagram",
+]);
+const LINK_KEYS = ["liveDemo", "github", "cicd"] as const;
+
+type Rec = Record<string, unknown>;
+
+const isRecord = (v: unknown): v is Rec =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** Collects issues for one file; `strict` means text must be non-empty. */
+class Checker {
+  issues: string[] = [];
+  constructor(private strict: boolean) {}
+
+  add(issue: string) {
+    this.issues.push(issue);
+  }
+
+  string(obj: Rec, key: string, path: string, { optional = false } = {}) {
+    const v = obj[key];
+    if (v === undefined && optional) return;
+    if (typeof v !== "string") return this.add(`${path} must be a string`);
+    if (this.strict && v.trim() === "") this.add(`${path} must not be empty`);
+  }
+
+  boolean(obj: Rec, key: string, path: string, { optional = false } = {}) {
+    const v = obj[key];
+    if (v === undefined && optional) return;
+    if (typeof v !== "boolean") this.add(`${path} must be true or false`);
+  }
+
+  number(obj: Rec, key: string, path: string, { optional = false } = {}) {
+    const v = obj[key];
+    if (v === undefined && optional) return;
+    if (typeof v !== "number" || !Number.isFinite(v)) this.add(`${path} must be a number`);
+  }
+
+  oneOf(obj: Rec, key: string, path: string, allowed: readonly string[]) {
+    const v = obj[key];
+    if (typeof v !== "string" || !allowed.includes(v)) {
+      this.add(`${path} must be one of ${allowed.join(", ")}`);
+    }
+  }
+
+  stringList(v: unknown, path: string) {
+    if (!Array.isArray(v)) return this.add(`${path} must be a list`);
+    v.forEach((item, i) => {
+      if (typeof item !== "string") this.add(`${path}[${i}] must be a string`);
+      else if (this.strict && item.trim() === "") this.add(`${path}[${i}] must not be empty`);
+    });
+  }
+
+  localized(obj: Rec, key: string, path: string, { optional = false } = {}) {
+    const v = obj[key];
+    if (v === undefined && optional) return;
+    if (!isRecord(v)) return this.add(`${path} must be an object with en and ar`);
+    this.string(v, "en", `${path}.en`);
+    this.string(v, "ar", `${path}.ar`);
+  }
+
+  localizedList(obj: Rec, key: string, path: string, { optional = false } = {}) {
+    const v = obj[key];
+    if (v === undefined && optional) return;
+    if (!isRecord(v)) return this.add(`${path} must be an object with en and ar lists`);
+    this.stringList(v.en, `${path}.en`);
+    this.stringList(v.ar, `${path}.ar`);
+  }
+
+  noEmails(value: unknown, path: string) {
+    const text = JSON.stringify(value);
+    if (EMAIL_RE.test(text)) this.add(`${path} must not contain an email address`);
+    if (MAILTO_RE.test(text)) this.add(`${path} must not contain a mailto: link`);
+  }
+
+  done<T>(file: string, value: unknown): T {
+    if (this.issues.length > 0) throw new ContentValidationError(file, this.issues);
+    return value as T;
+  }
+}
+
+export function validateProject(raw: unknown, file: string): Project {
+  if (!isRecord(raw)) throw new ContentValidationError(file, ["project must be an object"]);
+
+  const published = raw.published;
+  const c = new Checker(published === true);
+  c.boolean(raw, "published", "published");
+
+  for (const key of Object.keys(raw)) {
+    if (!PROJECT_KEYS.has(key)) c.add(`unknown field "${key}"`);
+  }
+
+  c.string(raw, "slug", "slug");
+  if (typeof raw.slug === "string" && !SLUG_RE.test(raw.slug)) {
+    c.add("slug must be lowercase letters, digits and hyphens");
+  }
+  if (raw.id !== raw.slug) c.add("id must equal slug");
+
+  c.localized(raw, "title", "title");
+  c.localized(raw, "tagline", "tagline");
+  c.oneOf(raw, "category", "category", PROJECT_CATEGORIES);
+  c.localized(raw, "ownership", "ownership");
+  c.localized(raw, "role", "role");
+  c.localized(raw, "period", "period", { optional: true });
+  c.boolean(raw, "featured", "featured");
+  c.oneOf(raw, "status", "status", PROJECT_STATUSES);
+
+  if (!isRecord(raw.links)) {
+    c.add("links must be an object");
+  } else {
+    for (const key of Object.keys(raw.links)) {
+      if (!(LINK_KEYS as readonly string[]).includes(key)) c.add(`unknown field "links.${key}"`);
+    }
+    for (const key of LINK_KEYS) {
+      const url = raw.links[key];
+      if (url === undefined) continue;
+      if (typeof url !== "string" || !/^https:\/\/[^\s]+$/.test(url)) {
+        c.add(`links.${key} must be an https URL`);
+      }
+    }
+  }
+
+  c.stringList(raw.techStack, "techStack");
+  c.localizedList(raw, "keyFeatures", "keyFeatures");
+  c.localizedList(raw, "verifiedHighlights", "verifiedHighlights");
+  c.localizedList(raw, "architectureHighlights", "architectureHighlights");
+  c.localized(raw, "overview", "overview");
+  c.localized(raw, "problem", "problem");
+  c.localized(raw, "solution", "solution");
+  c.localizedList(raw, "challenges", "challenges");
+  c.localizedList(raw, "lessonsLearned", "lessonsLearned");
+  c.localizedList(raw, "disclaimers", "disclaimers", { optional: true });
+
+  c.number(raw, "order", "order");
+  if (raw.homeOrder !== null) c.number(raw, "homeOrder", "homeOrder (number or null)");
+  c.boolean(raw, "team", "team");
+  if (typeof raw.updatedAt !== "string" || !DATE_RE.test(raw.updatedAt)) {
+    c.add("updatedAt must be a YYYY-MM-DD date");
+  }
+  if (raw.diagram !== null && !(PROJECT_DIAGRAMS as readonly unknown[]).includes(raw.diagram)) {
+    c.add(`diagram must be null or one of ${PROJECT_DIAGRAMS.join(", ")}`);
+  }
+
+  // Drafts are committed to a public repo too, so the privacy rule always applies.
+  c.noEmails(raw, "project");
+
+  return c.done<Project>(file, raw);
+}
+
+export function validateProjectSet(projects: Project[], file = "content/projects"): void {
+  const issues: string[] = [];
+  const seen = new Set<string>();
+  const homeSlots = new Map<number, string>();
+
+  for (const p of projects) {
+    if (seen.has(p.id)) issues.push(`duplicate project id "${p.id}"`);
+    seen.add(p.id);
+
+    if (p.published && p.homeOrder !== null) {
+      const other = homeSlots.get(p.homeOrder);
+      if (other) issues.push(`homeOrder ${p.homeOrder} is used by both "${other}" and "${p.id}"`);
+      homeSlots.set(p.homeOrder, p.id);
+    }
+  }
+
+  if (issues.length > 0) throw new ContentValidationError(file, issues);
+}
+
+function checkUniqueIds(c: Checker, items: unknown[], path: string) {
+  const seen = new Set<unknown>();
+  items.forEach((item, i) => {
+    const id = isRecord(item) ? item.id : undefined;
+    if (typeof id !== "string" || id === "") c.add(`${path}[${i}].id must be a non-empty string`);
+    else if (seen.has(id)) c.add(`duplicate id "${id}" in ${path}`);
+    seen.add(id);
+  });
+}
+
+export function validateSkills(
+  raw: unknown,
+  projectIds: string[] | null,
+  file: string
+): SkillsContent {
+  const c = new Checker(true);
+  if (!isRecord(raw) || !Array.isArray(raw.groups) || !Array.isArray(raw.aiWorkflowTools)) {
+    throw new ContentValidationError(file, ["must have groups and aiWorkflowTools lists"]);
+  }
+
+  checkUniqueIds(c, raw.groups, "groups");
+  raw.groups.forEach((g, gi) => {
+    const path = `groups[${gi}]`;
+    if (!isRecord(g)) return c.add(`${path} must be an object`);
+    c.localized(g, "title", `${path}.title`);
+    c.localized(g, "description", `${path}.description`);
+    if (!Array.isArray(g.skills)) return c.add(`${path}.skills must be a list`);
+    g.skills.forEach((s, si) => {
+      const sp = `${path}.skills[${si}]`;
+      if (!isRecord(s)) return c.add(`${sp} must be an object`);
+      c.string(s, "name", `${sp}.name`);
+      c.oneOf(s, "level", `${sp}.level`, SKILL_LEVELS);
+      if (s.verifiedInProjects === undefined) return;
+      c.stringList(s.verifiedInProjects, `${sp}.verifiedInProjects`);
+      if (projectIds && Array.isArray(s.verifiedInProjects)) {
+        for (const ref of s.verifiedInProjects) {
+          if (!projectIds.includes(ref as string)) {
+            c.add(`${sp}.verifiedInProjects references unknown project "${ref}"`);
+          }
+        }
+      }
+    });
+  });
+
+  raw.aiWorkflowTools.forEach((t, ti) => {
+    const path = `aiWorkflowTools[${ti}]`;
+    if (!isRecord(t)) return c.add(`${path} must be an object`);
+    c.string(t, "name", `${path}.name`);
+    c.localized(t, "category", `${path}.category`);
+    c.localized(t, "description", `${path}.description`);
+    c.localizedList(t, "tasks", `${path}.tasks`);
+  });
+
+  c.noEmails(raw, "skills");
+  return c.done<SkillsContent>(file, raw);
+}
+
+export function validateJourney(raw: unknown, file: string): JourneyContent {
+  const c = new Checker(true);
+  if (!isRecord(raw) || !Array.isArray(raw.entries)) {
+    throw new ContentValidationError(file, ["must have an entries list"]);
+  }
+
+  checkUniqueIds(c, raw.entries, "entries");
+  raw.entries.forEach((e, i) => {
+    const path = `entries[${i}]`;
+    if (!isRecord(e)) return c.add(`${path} must be an object`);
+    c.oneOf(e, "type", `${path}.type`, JOURNEY_TYPES);
+    c.localized(e, "title", `${path}.title`);
+    c.localized(e, "organization", `${path}.organization`);
+    c.localized(e, "period", `${path}.period`);
+    c.localized(e, "location", `${path}.location`);
+    c.localized(e, "role", `${path}.role`, { optional: true });
+    c.localized(e, "description", `${path}.description`);
+    c.localizedList(e, "highlights", `${path}.highlights`);
+    c.boolean(e, "verified", `${path}.verified`);
+    c.localized(e, "disclaimer", `${path}.disclaimer`, { optional: true });
+  });
+
+  c.noEmails(raw, "journey");
+  return c.done<JourneyContent>(file, raw);
+}
+
+export function validateCertifications(raw: unknown, file: string): CertificationsContent {
+  const c = new Checker(true);
+  if (!isRecord(raw) || !Array.isArray(raw.items)) {
+    throw new ContentValidationError(file, ["must have an items list"]);
+  }
+
+  checkUniqueIds(c, raw.items, "items");
+  raw.items.forEach((item, i) => {
+    const path = `items[${i}]`;
+    if (!isRecord(item)) return c.add(`${path} must be an object`);
+    c.localized(item, "title", `${path}.title`);
+    c.localized(item, "issuer", `${path}.issuer`);
+    c.localized(item, "trainingCenter", `${path}.trainingCenter`, { optional: true });
+    c.number(item, "hours", `${path}.hours`, { optional: true });
+    c.localized(item, "grade", `${path}.grade`, { optional: true });
+    c.localized(item, "dateRange", `${path}.dateRange`);
+    c.string(item, "imagePlaceholder", `${path}.imagePlaceholder`);
+    c.boolean(item, "verified", `${path}.verified`);
+  });
+
+  c.noEmails(raw, "certifications");
+  return c.done<CertificationsContent>(file, raw);
+}

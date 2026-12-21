@@ -6,8 +6,9 @@ import puppeteer from "puppeteer-core";
 import { cvConfig } from "@/data/personal";
 import { enDictionary } from "@/i18n/dictionaries/en";
 import { arDictionary } from "@/i18n/dictionaries/ar";
+import { resolveChromePath } from "../support/browser-env.mjs";
 
-const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const CHROME_PATH = resolveChromePath();
 const BASE_URL = process.env.TEST_BASE_URL || "http://localhost:3000";
 
 test("CV Request UI Contract: Availability disabled & Public Asset Removed", async () => {
