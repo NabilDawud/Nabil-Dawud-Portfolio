@@ -1,10 +1,11 @@
 import puppeteer from "puppeteer-core";
 import path from "node:path";
 import fs from "node:fs";
+import { resolveChromePath, qaOutputDir } from "./support/browser-env.mjs";
 
-const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const CHROME_PATH = resolveChromePath();
 const BASE_URL = "http://localhost:3000";
-const OUTPUT_DIR = "C:\\Users\\NabilDawud\\.gemini\\antigravity-cli\\brain\\618aa22c-1e10-423b-81ed-064543920f42\\screenshots\\projects";
+const OUTPUT_DIR = qaOutputDir("projects");
 
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });

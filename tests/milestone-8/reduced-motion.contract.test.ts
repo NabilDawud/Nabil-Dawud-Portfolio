@@ -3,8 +3,9 @@ import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
+import { resolveChromePath } from "../support/browser-env.mjs";
 
-const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const CHROME_PATH = resolveChromePath();
 const BASE_URL = process.env.TEST_BASE_URL || "http://localhost:3000";
 
 test("Task 1 (Reduced Motion Contract): globals.css respects prefers-reduced-motion: reduce", () => {
