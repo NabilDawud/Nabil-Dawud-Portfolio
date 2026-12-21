@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { useSearchParams } from "next/navigation";
 import { Project } from "@/data/types";
 import { useLanguage } from "@/i18n";
 import {
@@ -20,6 +19,8 @@ import { CaseStudyHeader } from "./CaseStudyHeader";
 import { CaseStudyNav } from "./CaseStudyNav";
 import { MishwarArchitectureDiagram } from "./MishwarArchitectureDiagram";
 import type { ProjectDiagram } from "@/data/types";
+import type { ProjectSignals } from "@/lib/github/signals";
+import { LanguageBar } from "./ProjectSignals";
 
 const diagrams: Record<ProjectDiagram, React.ComponentType> = {
   mishwar: MishwarArchitectureDiagram,
@@ -31,24 +32,24 @@ interface CaseStudyViewProps {
     prev: Project | null;
     next: Project | null;
   };
-  fromParam?: string | null;
+  /** `?from=` category for back links; null when server-rendering (see CaseStudyFromUrl). */
+  fromParam: string | null;
+  signals?: ProjectSignals | null;
 }
 
 export function CaseStudyView({
   project,
   adjacent,
-  fromParam: propFromParam,
+  fromParam,
+  signals,
 }: CaseStudyViewProps) {
   const { t, l } = useLanguage();
-  const searchParams = useSearchParams();
-  const fromParam =
-    propFromParam ?? (searchParams ? searchParams.get("from") : null);
   const Diagram = project.diagram ? diagrams[project.diagram] : null;
 
   return (
     <article className="space-y-16 max-w-5xl mx-auto text-start">
       {/* 1. Header & Quick Meta */}
-      <CaseStudyHeader project={project} fromParam={fromParam} />
+      <CaseStudyHeader project={project} fromParam={fromParam} signals={signals} />
 
       {/* 2. Overview & Context */}
       <section className="space-y-4" aria-labelledby="section-overview">
@@ -248,6 +249,7 @@ export function CaseStudyView({
               </span>
             ))}
           </div>
+          <LanguageBar languages={signals?.repo?.languages} />
         </div>
       </section>
 

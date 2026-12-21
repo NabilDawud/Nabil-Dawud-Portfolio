@@ -7,7 +7,11 @@ import {
   getProjectBySlug,
   getAdjacentProjects,
 } from "@/lib/content/projects";
-import { CaseStudyView } from "@/components/projects";
+import { CaseStudyView, CaseStudyFromUrl } from "@/components/projects";
+import { getProjectSignals } from "@/lib/github/signals";
+
+// Re-render at most once a day so live GitHub/demo signals stay fresh.
+export const revalidate = 86400;
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>;
@@ -77,11 +81,18 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
   }
 
   const adjacent = getAdjacentProjects(slug) || { prev: null, next: null };
+  const signals = await getProjectSignals(project);
 
   return (
     <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center text-champagne/40">...</div>}>
-        <CaseStudyView project={project} adjacent={adjacent} />
+      {/* The fallback is the full case study, so it is in the server HTML;
+          the browser swaps in the version that reads ?from= for back links. */}
+      <Suspense
+        fallback={
+          <CaseStudyView project={project} adjacent={adjacent} signals={signals} fromParam={null} />
+        }
+      >
+        <CaseStudyFromUrl project={project} adjacent={adjacent} signals={signals} />
       </Suspense>
     </main>
   );

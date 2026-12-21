@@ -55,6 +55,7 @@ All are server-side only. See `.env.example` for the full comments.
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Distributed rate limiter |
 | `TRUSTED_PROXY_STRATEGY` | `vercel` \| `cloudflare` \| `standard`. Required in production; the API routes refuse requests if it is unset |
 | `NEXT_PUBLIC_SITE_URL` | Optional, overrides the base URL in `sitemap.xml` |
+| `GITHUB_TOKEN` | Optional, read-only token for live project signals (higher GitHub API limit) |
 | `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | Production dashboard (GitHub mode). Without them `/keystatic` returns 404 in production |
 
 ## Project structure
@@ -80,6 +81,7 @@ src/
     ui/                  # Button, Badge, SpotlightCard, MagneticButton, CustomCursor, AmbientSpotlight
     brand/ seo/          # Monogram, social icons, JSON-LD structured data
   lib/                   # seo, navigation, validators, rate limiter, client IP extraction
+  lib/github/            # Live project signals: last commit, CI, languages, demo check (daily ISR)
 tests/                   # Contract tests grouped by area, plus browser QA scripts
 docs/                    # Handoff report, content guide, superpowers plans/specs
 ```

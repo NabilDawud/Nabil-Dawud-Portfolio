@@ -17,15 +17,19 @@ import { isTeamProject } from "@/data/projects-helpers";
 import { useLanguage } from "@/i18n";
 import { Badge } from "../ui/Badge";
 import { localizePath } from "@/lib/navigation";
+import type { ProjectSignals } from "@/lib/github/signals";
+import { SignalChips } from "./ProjectSignals";
 
 interface ProjectsDirectoryCardProps {
   project: Project;
   fromFilter?: string;
+  signals?: ProjectSignals | null;
 }
 
 export function ProjectsDirectoryCard({
   project,
   fromFilter,
+  signals,
 }: ProjectsDirectoryCardProps) {
   const { t, l, isRTL, locale } = useLanguage();
 
@@ -154,6 +158,8 @@ export function ProjectsDirectoryCard({
             {statusLabel}
           </span>
         </div>
+
+        <SignalChips signals={signals} variant="compact" />
 
         {/* Tech tags */}
         <div className="flex flex-wrap gap-1.5" dir="ltr">

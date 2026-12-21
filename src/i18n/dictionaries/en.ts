@@ -82,6 +82,15 @@ export const enDictionary = {
     liveDemo: "Live Demo",
     sourceCode: "GitHub Repository",
     cicdPipeline: "CI/CD Pipeline",
+    signals: {
+      lastCommit: "Last commit",
+      ciPassing: "CI passing",
+      demoOnline: "Demo online",
+      checked: "checked",
+      languagesTitle: "Repository languages",
+      languagesNote: "Share of code by file size, from GitHub. Refreshed daily.",
+      liveNote: "Live from GitHub and the demo URL, refreshed daily.",
+    },
     demoUnavailable: "Demo Currently Unavailable",
     repoPrivate: "Repository Pending Confirmation",
     filters: {
