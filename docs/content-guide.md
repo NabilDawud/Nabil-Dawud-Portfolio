@@ -86,7 +86,21 @@ The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so
 
 Keystatic leaves empty values out of the files (an empty text pair is saved as `{}`, an empty number is omitted, and `diagram` is `"none"` rather than `null`). `src/lib/content/normalize.ts` converts this into the site's types before `src/lib/content/validate.ts` checks it. `tests/content/keystatic-schema.contract.test.ts` reads every file through Keystatic's own reader and checks the result matches what the site renders; `tests/fixtures/keystatic-saved-draft.json` is a real dashboard save kept as a regression fixture.
 
+## Live signals (automatic)
+
+Project pages show facts read from public sources. They need no editing:
+
+| Signal | Source | Shown when |
+| --- | --- | --- |
+| Demo online · checked <date> | The project's `links.liveDemo` answers with a success status | The demo is reachable |
+| CI passing | Latest completed GitHub Actions run on the default branch | That run succeeded |
+| Last commit <date> | GitHub `pushed_at` | `links.github` is a public repo |
+| Repository languages | GitHub's language byte counts (top 4 + Other) | `links.github` is a public repo |
+
+They appear on the case study (chips under the header, language bar in the tech stack section) and as a compact line on directory cards. Project pages re-render at most once a day (`revalidate = 86400`) and API responses are cached for the same period. Any failure (rate limit, timeout, repo gone) hides the signal instead of breaking the page. Code: `src/lib/github/signals.ts`, UI: `src/components/projects/ProjectSignals.tsx`. `GITHUB_TOKEN` is optional.
+
+The language bar reports GitHub's byte counts as they are. Vendored or generated files (compiled CSS, for example) can make a backend project look frontend-heavy; fix that in the repository with a `.gitattributes` entry such as `public/css/* linguist-vendored`.
+
 ## Still to come
 
-- Automatic GitHub signals (last update, CI status, demo reachable): phase 3.
 - `npm run project:new -- <repo-url>` to turn a repository into a draft: phase 4.
