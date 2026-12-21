@@ -14,6 +14,27 @@ Site content lives in JSON files under `content/`. They are validated every time
 
 Validation rules are in `src/lib/content/validate.ts`. Interface text (button labels, section headings, form copy) is in `src/i18n/dictionaries/en.ts` and `ar.ts`, typed by `src/i18n/types.ts`. Both files must have the same keys.
 
+## Editing in the dashboard
+
+Run `npm run dev` and open <http://localhost:3000/keystatic>.
+
+- **Work → Projects:** one entry per project. **Create** adds a new project as a draft (`Published` unchecked). Fields are laid out with English and Arabic side by side.
+- **Profile → Skills / Journey / Certifications:** lists you can add to, reorder by dragging, and edit.
+- In development, **Save** writes straight to the files in `content/`. Refresh the site to see the change, then commit the files like any other change.
+- The dashboard can't enforce "both languages filled in" only for published projects. That rule is checked when content loads: if you publish a project with an empty Arabic field, the dev server and `next build` stop with a message such as `content/projects/x.json: title.ar must not be empty`. On Vercel the previous deploy stays live.
+- Leaving an optional field empty (period, disclaimers, journey role, certificate hours or grade) hides it on the site.
+
+### Turning on the dashboard in production (one-time)
+
+On a deploy, the dashboard saves by committing to GitHub. Until this is set up, `/keystatic` returns 404 in production.
+
+1. Locally, add `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` to `.env.local` and run `npm run dev`.
+2. Open `/keystatic` and follow Keystatic's setup. It creates a GitHub App for `NabilDawud/Nabil-Dawud-Portfolio` and writes `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` and `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` to your local env file.
+3. Install the GitHub App on the repository when GitHub asks.
+4. In the GitHub App settings, add the production callback URL `https://<your-domain>/api/keystatic/github/oauth/callback`.
+5. Add the four `KEYSTATIC_*` values to Vercel (Project Settings → Environment Variables) and redeploy.
+6. Open `https://<your-domain>/keystatic` and sign in with GitHub. Only accounts with write access to the repository can save. Each save is a commit on `main`, which triggers a new Vercel deploy.
+
 ## Rules
 
 1. **Both languages, always.** Every `Localized` field needs `en` and `ar`. The Arabic should be a real translation, not a copy of the English.
@@ -34,7 +55,7 @@ Validation rules are in `src/lib/content/validate.ts`. Interface text (button la
 
 ## Adding a project
 
-1. Copy an existing file in `content/projects/` to `content/projects/<new-slug>.json`. The filename must equal `slug`, and `id` must equal `slug`.
+1. Easiest: **Create** in the dashboard (`/keystatic` → Projects). By hand: copy an existing file in `content/projects/` to `content/projects/<new-slug>.json`; the filename must equal `slug`.
 2. Fill in every field in both languages. While `published` is `false`, empty text is allowed, so you can save a half-written draft.
 3. Set the placement fields:
 
@@ -42,11 +63,11 @@ Validation rules are in `src/lib/content/validate.ts`. Interface text (button la
    | --- | --- |
    | `published` | `false` keeps it out of every page, the directory, the sitemap and the static build (the URL returns 404) |
    | `order` | Position in the directory and in prev/next navigation (ascending) |
-   | `homeOrder` | Slot on the home "Selected Work" grid: `1` is the wide hero card, `2` the narrow card beside it, `3` and up are full width. `null` keeps it off the home page. No two published projects may share a number |
+   | `homeOrder` | Slot on the home "Selected Work" grid: `1` is the wide hero card, `2` the narrow card beside it, `3` and up are full width. Leave it out (or empty in the dashboard) to keep it off the home page. No two published projects may share a number |
    | `featured` | Shows the "Flagship" badge |
    | `team` | Shows the team badge. Set it when you built the project within a team |
    | `updatedAt` | `YYYY-MM-DD`, used as the sitemap's `lastModified` |
-   | `diagram` | `"mishwar"` renders `MishwarArchitectureDiagram`; `null` for none. For a new diagram, add a component and register it in `diagrams` in `src/components/projects/CaseStudyView.tsx` and in `ProjectDiagram` in `types.ts` |
+   | `diagram` | `"mishwar"` renders `MishwarArchitectureDiagram`; `"none"` for none. For a new diagram, add a component and register it in `diagrams` in `src/components/projects/CaseStudyView.tsx` and in `ProjectDiagram` in `types.ts` |
 
 4. Add the project's ID to `verifiedInProjects` on each skill it proves in `content/skills.json` (a test checks that these references exist).
 5. Category: one of `flagship`, `backend-api`, `fullstack`, `academic`. A new category needs `ProjectCategory` in `types.ts`, `ALLOWED_CATEGORIES` in `src/data/projects-helpers.ts`, the validator list, and filter labels in both dictionaries.
@@ -61,8 +82,11 @@ The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so
 - **CV**: once the PDF is ready, put it at `public/assets/cv/nabil-dawud-cv.pdf` and set `cvConfig.isAvailable` in `personal.ts`. CV requests currently go to you by email (`/api/cv-request`), and you reply to the requester yourself.
 - **Portrait and OG image**: `public/assets/images/`. The site URL is set in three places: `SITE_URL` in `src/lib/seo.ts`, `metadataBase` in `src/app/[locale]/layout.tsx`, and the fallback in `sitemap.ts`.
 
+## How dashboard files are read
+
+Keystatic leaves empty values out of the files (an empty text pair is saved as `{}`, an empty number is omitted, and `diagram` is `"none"` rather than `null`). `src/lib/content/normalize.ts` converts this into the site's types before `src/lib/content/validate.ts` checks it. `tests/content/keystatic-schema.contract.test.ts` reads every file through Keystatic's own reader and checks the result matches what the site renders; `tests/fixtures/keystatic-saved-draft.json` is a real dashboard save kept as a regression fixture.
+
 ## Still to come
 
-- A web dashboard (Keystatic) for editing these files: phase 2 of `docs/superpowers/specs/2026-12-21-content-dashboard-and-automation-design.md`.
 - Automatic GitHub signals (last update, CI status, demo reachable): phase 3.
 - `npm run project:new -- <repo-url>` to turn a repository into a draft: phase 4.

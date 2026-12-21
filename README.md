@@ -10,7 +10,7 @@ Live: <https://nabil-dawud.vercel.app>
 | --- | --- |
 | Framework | Next.js 16 (App Router, `src/proxy.ts` instead of `middleware.ts`) |
 | UI | React 19, Tailwind CSS v4 (via `@tailwindcss/turbopack`), `motion`, `lucide-react` |
-| Content | Validated JSON in `content/`, typed by `src/data/types.ts` (no database) |
+| Content | Validated JSON in `content/`, edited in a Keystatic dashboard at `/keystatic` (no database) |
 | i18n | Custom: `[locale]` route segment + `LanguageProvider` context + dictionaries |
 | Email | Resend (contact form and CV requests) |
 | Rate limiting | Upstash Redis sliding window (fails closed in production) |
@@ -55,20 +55,24 @@ All are server-side only. See `.env.example` for the full comments.
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Distributed rate limiter |
 | `TRUSTED_PROXY_STRATEGY` | `vercel` \| `cloudflare` \| `standard`. Required in production; the API routes refuse requests if it is unset |
 | `NEXT_PUBLIC_SITE_URL` | Optional, overrides the base URL in `sitemap.xml` |
+| `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | Production dashboard (GitHub mode). Without them `/keystatic` returns 404 in production |
 
 ## Project structure
 
 ```text
 content/                 # Site content as JSON: projects/<slug>.json, skills, journey, certifications
+keystatic.config.ts      # Dashboard schema for content/
 src/
   app/
     [locale]/            # en and ar pages: home, about, contact, projects, projects/[slug]
+    keystatic/           # Content dashboard (own root layout, noindex, 404 in production without GitHub mode)
+    api/keystatic/       # Dashboard API
     api/contact/         # Contact form -> Resend (honeypot, size guard, rate limit)
     api/cv-request/      # CV request -> Resend email to the owner, who replies to the requester by hand
     robots.ts, sitemap.ts
   proxy.ts               # Locale routing: "/" is English (rewritten to /en), "/ar/*" is Arabic, "/en/*" redirects to clean URLs
   data/                  # Types, facades over content/, plus personal.ts and education.ts
-  lib/content/           # Content loader (server only) and validator
+  lib/content/           # Content loader (server only), normalizer, validator, dashboard guard
   i18n/                  # Locale config, LanguageProvider, UI dictionaries (en.ts / ar.ts)
   components/
     home/ about/ contact/ projects/ cv/   # Page sections
@@ -89,7 +93,7 @@ docs/                    # Handoff report, content guide, superpowers plans/spec
 
 ## Content
 
-Projects, skills, journey and certifications are JSON files in `content/`. Adding a project means adding one file, `content/projects/<slug>.json`; see [docs/content-guide.md](docs/content-guide.md).
+Projects, skills, journey and certifications are JSON files in `content/`. Edit them in the dashboard at <http://localhost:3000/keystatic> while `npm run dev` is running, or by hand. Adding a project means adding one file, `content/projects/<slug>.json`. See [docs/content-guide.md](docs/content-guide.md), which also covers turning on the dashboard in production.
 
 Content rules the tests enforce:
 
