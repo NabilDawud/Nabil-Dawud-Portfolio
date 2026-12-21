@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { useSearchParams } from "next/navigation";
 import { Project } from "@/data/types";
 import { useLanguage } from "@/i18n";
 import {
@@ -33,20 +32,18 @@ interface CaseStudyViewProps {
     prev: Project | null;
     next: Project | null;
   };
-  fromParam?: string | null;
+  /** `?from=` category for back links; null when server-rendering (see CaseStudyFromUrl). */
+  fromParam: string | null;
   signals?: ProjectSignals | null;
 }
 
 export function CaseStudyView({
   project,
   adjacent,
-  fromParam: propFromParam,
+  fromParam,
   signals,
 }: CaseStudyViewProps) {
   const { t, l } = useLanguage();
-  const searchParams = useSearchParams();
-  const fromParam =
-    propFromParam ?? (searchParams ? searchParams.get("from") : null);
   const Diagram = project.diagram ? diagrams[project.diagram] : null;
 
   return (

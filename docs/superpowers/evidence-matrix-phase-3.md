@@ -13,7 +13,20 @@
 | 7 | Production render | `next start`: `/ar/projects/meshwar` shows the Arabic signals and language bar; 0 console errors or warnings (no hydration mismatch; dates are formatted without Intl) | Pass |
 | 8 | Full suite, lint, types | `npm test` (dev server running), `npm run lint`, `tsc` | 113 of 113, clean |
 
-## Found, not fixed (pre-existing)
+## Fixed after phase 3: case studies and the directory now render on the server
 
-- **Case-study content is not in the server HTML.** `CaseStudyView` calls `useSearchParams()` inside the page's `<Suspense>`, so the whole case study (overview, problem, solution, and now the signals) renders only in the browser. The text is in the page payload and Google renders JavaScript, but crawlers that don't run JS and link previews see an empty case study. Fix: read `from` in a small client component around the back link only, so the rest renders on the server.
+**Problem (pre-existing):** `CaseStudyView` and `ProjectsDirectoryContent` called `useSearchParams()` inside the page's `<Suspense>`, so in the static build everything inside rendered only in the browser. Case-study text, project cards and signals were missing from the server HTML (link previews and non-JS crawlers saw empty pages).
+
+**Fix:** the views are pure (`CaseStudyView` takes `fromParam`, `ProjectsDirectoryView` takes `activeCategory`). Thin wrappers (`CaseStudyFromUrl`, `ProjectsDirectoryContent`) read the URL. The pages pass the pure view with defaults (`fromParam={null}`, `activeCategory="all"`) as the Suspense fallback, so the server HTML has the full content and the browser swaps in the URL-aware version.
+
+| Check | Result |
+| --- | --- |
+| `tests/projects/server-rendering.contract.test.ts`: views don't call `useSearchParams`; pages use them as fallbacks; `renderToString` of the views contains the EN and AR overview/problem and every directory card | 3 of 3 (failed before the fix) |
+| Built HTML (scripts stripped): `/en/projects/meshwar` contains the overview, problem, "CI passing" and the language bar; `/ar/projects/meshwar` the Arabic overview and signals; `/en/projects` and `/ar/projects` every project title | All present |
+| Production interaction script (`next start`): Flagship filter click updates the URL and shows 2 cards; cards link with `?from=flagship`; a direct `?category=academic` load shows 1 card; back links honor `?from=` in EN and AR and fall back to `/projects`; no console errors or warnings on any page | 15 of 15 |
+| Full suite with a dev server | 116 of 116 |
+
+## Still open
+
 - University Issues reports 53% CSS on GitHub, probably vendored stylesheets. That's a repository fix (`linguist-vendored`), not a site fix.
+- `ProjectsDirectorySkeleton` is no longer used by any page (still exported and tested). It can be deleted later.
