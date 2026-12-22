@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { defaultOgImages, SITE_URL } from "@/lib/seo";
+import { shareImages, SITE_URL } from "@/lib/seo";
 import {
   AboutHeroSection,
   AcademicCredentialsSection,
@@ -42,7 +42,7 @@ export async function generateMetadata({
       url: isAr
         ? `${SITE_URL}/ar/about`
         : `${SITE_URL}/about`,
-      images: defaultOgImages,
+      images: shareImages(isAr ? "ar" : "en"),
     },
   };
 }

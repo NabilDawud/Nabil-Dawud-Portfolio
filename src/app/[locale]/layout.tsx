@@ -14,6 +14,7 @@ import {
 } from "@/i18n";
 import { Navbar, Footer } from "@/components/layout";
 import { StructuredData } from "@/components/seo/StructuredData";
+import { shareImages } from "@/lib/seo";
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -69,23 +70,10 @@ export const metadata: Metadata = {
     title: "Nabil Dawud — Software Engineer | Backend & Scalable Systems",
     description:
       "Personal portfolio of Nabil Dawud, Software Engineer focused on Laravel, APIs, and scalable systems. Gaza, Palestine.",
-    images: [
-      {
-        url: "https://nabil-dawud.vercel.app/assets/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Nabil Dawud — Software Engineer | Backend & Full-Stack Developer",
-        type: "image/png",
-      },
-    ],
+    images: shareImages("en"),
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nabil Dawud — Software Engineer | Backend & Scalable Systems",
-    description:
-      "Personal portfolio of Nabil Dawud, Software Engineer focused on Laravel, APIs, and scalable systems. Gaza, Palestine.",
-    images: ["https://nabil-dawud.vercel.app/assets/images/og-image.png"],
-  },
+  // Title, text and picture come from each page's openGraph, in its own language.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { defaultOgImages, SITE_URL } from "@/lib/seo";
+import { shareImages, SITE_URL } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   getAllProjects,
@@ -67,7 +67,7 @@ export async function generateMetadata({
       description: projectTagline,
       url: `${SITE_URL}${activeCanonical}`,
       type: "article",
-      images: defaultOgImages,
+      images: shareImages(isAr ? "ar" : "en"),
     },
   };
 }
