@@ -88,3 +88,18 @@ test("Task 3: Rate Limiter - Production fails closed when Redis connection throw
   assert.strictEqual(res.reason, "service_unavailable");
   assert.strictEqual(res.resetSeconds, 60);
 });
+
+test("Redis failures are logged with their cause, without the visitor's IP or the token", async (t) => {
+  const log = t.mock.method(console, "error", () => {});
+  const down = { isProduction: true, redisUrl: "https://gone.invalid", redisToken: "secret-token" };
+  const missing = { isProduction: true, redisUrl: "", redisToken: "" };
+
+  for (const [options, expected] of [[down, /ENOTFOUND|EAI_AGAIN/], [missing, /not configured/]] as const) {
+    log.mock.resetCalls();
+    const res = await getRateLimiter(options).check("203.0.113.7");
+    assert.strictEqual(res.reason, "service_unavailable");
+    const line = log.mock.calls.map((c) => c.arguments.join(" ")).join("\n");
+    assert.match(line, expected);
+    assert.doesNotMatch(line, /203\.0\.113\.7|secret-token/);
+  }
+});

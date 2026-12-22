@@ -83,6 +83,8 @@ class UpstashRateLimiter implements IRateLimiter {
       const redis = new Redis({
         url,
         token,
+        // The default 5 retries outlast the 3 s timeout below and hide the real error.
+        retry: { retries: 1 },
       });
 
       const windowDuration = `${Math.ceil(windowMs / 1000)} s` as `${number} s`;
@@ -100,6 +102,7 @@ class UpstashRateLimiter implements IRateLimiter {
 
   async check(identifier: string): Promise<RateLimitCheckResult> {
     if (this.isUnconfigured || !this.ratelimit) {
+      console.error("Rate limiter: Redis is not configured, so form requests are refused");
       return {
         allowed: false,
         remaining: 0,
@@ -137,8 +140,10 @@ class UpstashRateLimiter implements IRateLimiter {
         remaining: res.remaining,
         resetSeconds,
       };
-    } catch {
+    } catch (err) {
       // Fail closed when Redis service is unreachable, times out, or errors out
+      const { message, cause } = err as Error & { cause?: { code?: string } };
+      console.error("Rate limiter: Redis failed, so form requests are refused:", cause?.code ?? message);
       return {
         allowed: false,
         remaining: 0,
