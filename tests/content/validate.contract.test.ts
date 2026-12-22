@@ -8,6 +8,7 @@ import {
   validateSkills,
   validateJourney,
   validateCertifications,
+  validateProfile,
 } from "@/lib/content/validate";
 
 type AnyRecord = Record<string, unknown>;
@@ -126,4 +127,17 @@ test("validateJourney and validateCertifications: duplicate ids and missing lang
   assert.deepStrictEqual(validateCertifications(certs, "content/certifications.json"), certs);
   const dupCerts = { items: [certs.items[0], certs.items[0]] };
   assert.throws(() => validateCertifications(dupCerts, "content/certifications.json"), /duplicate/i);
+});
+
+test("Pictures need an address under /assets and a description in both languages", () => {
+  const alt = { en: "A screen", ar: "شاشة" };
+  const image = "/assets/projects/x/cover/image.webp";
+  assert.doesNotThrow(() => validateProject(validProject({ cover: { image, alt } }), "a.json"));
+  expectInvalid(validProject({ cover: { image, alt: { en: "A screen", ar: "" } } }), /cover\.alt\.ar/);
+  expectInvalid(validProject({ cover: { image: "https://example.com/a.png", alt } }), /cover\.image/);
+  expectInvalid(validProject({ phone: { image: "/assets/../secret.png", alt } }), /phone\.image/);
+  expectInvalid(validProject({ phone: { image, imageAr: "/assets/a.pdf", alt } }), /phone\.imageAr/);
+
+  assert.throws(() => validateProfile({ portrait: { image, alt: { en: "", ar: "x" } } }, "profile.json"), /portrait\.alt\.en/);
+  assert.throws(() => validateProfile({}, "profile.json"), /portrait/);
 });

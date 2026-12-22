@@ -54,7 +54,7 @@ test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
   );
   assert.doesNotMatch(masar.tagline.en, /Enterprise SaaS/i);
   assert.strictEqual(masar.links.github, undefined);
-  assert.ok(masar.links.liveDemo?.includes("masar-v1.apps.taqat.academy"));
+  assert.strictEqual(masar.links.liveDemo, "https://masar.apps.taqat.academy/");
   // Verifies TaskWorkflow and ModuleManagement contributions
   const masarHighlights = JSON.stringify(masar.verifiedHighlights);
   assert.match(masarHighlights, /TaskWorkflow|task|module/i);

@@ -143,7 +143,7 @@ export function CertificateLightbox({
   }
 
   const cert = certification;
-  const showFallback = erroredCertIds[cert.id] || !cert.imagePlaceholder;
+  const showFallback = erroredCertIds[cert.id] || !cert.image;
 
   return (
     <div
@@ -211,7 +211,7 @@ export function CertificateLightbox({
             {!showFallback ? (
               <div className="relative w-full h-[320px] sm:h-[400px]">
                 <Image
-                  src={cert.imagePlaceholder!}
+                  src={cert.image!}
                   alt={l(cert.title)}
                   fill
                   className="object-contain rounded-lg"

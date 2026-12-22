@@ -9,6 +9,7 @@
 import type {
   CertificationsContent,
   JourneyContent,
+  ProfileContent,
   Project,
   SkillsContent,
 } from "@/data/types";
@@ -39,13 +40,14 @@ const SLUG_RE = /^[a-z0-9-]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
 const MAILTO_RE = /mailto:/i;
+const PICTURE_RE = /^\/assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|avif)$/i;
 
 const PROJECT_KEYS = new Set([
   "id", "slug", "title", "tagline", "category", "ownership", "role", "period",
   "featured", "status", "links", "techStack", "keyFeatures", "verifiedHighlights",
   "architectureHighlights", "overview", "problem", "solution", "challenges",
   "lessonsLearned", "disclaimers", "published", "order", "homeOrder", "team",
-  "updatedAt", "diagram",
+  "updatedAt", "diagram", "cover", "phone",
 ]);
 const LINK_KEYS = ["liveDemo", "github", "cicd"] as const;
 
@@ -111,6 +113,14 @@ class Checker {
     if (!isRecord(v)) return this.add(`${path} must be an object with en and ar lists`);
     this.stringList(v.en, `${path}.en`);
     this.stringList(v.ar, `${path}.ar`);
+  }
+
+  picture(obj: Rec, key: string, path: string, { optional = false } = {}) {
+    const v = obj[key];
+    if (v === undefined && optional) return;
+    if (typeof v !== "string" || !PICTURE_RE.test(v)) {
+      this.add(`${path} must be a PNG, JPG, WebP or AVIF under /assets`);
+    }
   }
 
   /** Published content can't keep the "TODO:" prompts `project:new` writes. */
@@ -195,6 +205,18 @@ export function validateProject(raw: unknown, file: string): Project {
   }
   if (raw.diagram !== null && !(PROJECT_DIAGRAMS as readonly unknown[]).includes(raw.diagram)) {
     c.add(`diagram must be null or one of ${PROJECT_DIAGRAMS.join(", ")}`);
+  }
+
+  for (const key of ["cover", "phone"] as const) {
+    const picture = raw[key];
+    if (picture === undefined) continue;
+    if (!isRecord(picture)) {
+      c.add(`${key} must be an object with image and alt`);
+      continue;
+    }
+    c.picture(picture, "image", `${key}.image`);
+    c.picture(picture, "imageAr", `${key}.imageAr`, { optional: true });
+    c.localized(picture, "alt", `${key}.alt`);
   }
 
   c.noTodos(raw, "");
@@ -323,10 +345,21 @@ export function validateCertifications(raw: unknown, file: string): Certificatio
     c.number(item, "hours", `${path}.hours`, { optional: true });
     c.localized(item, "grade", `${path}.grade`, { optional: true });
     c.localized(item, "dateRange", `${path}.dateRange`);
-    c.string(item, "imagePlaceholder", `${path}.imagePlaceholder`);
+    c.picture(item, "image", `${path}.image`, { optional: true });
     c.boolean(item, "verified", `${path}.verified`);
   });
 
   c.noEmails(raw, "certifications");
   return c.done<CertificationsContent>(file, raw);
+}
+
+export function validateProfile(raw: unknown, file: string): ProfileContent {
+  const c = new Checker(true);
+  if (!isRecord(raw) || !isRecord(raw.portrait)) {
+    throw new ContentValidationError(file, ["must have a portrait"]);
+  }
+  c.picture(raw.portrait, "image", "portrait.image");
+  c.localized(raw.portrait, "alt", "portrait.alt");
+  c.noEmails(raw, "profile");
+  return c.done<ProfileContent>(file, raw);
 }

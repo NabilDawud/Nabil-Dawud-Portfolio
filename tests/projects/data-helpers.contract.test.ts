@@ -35,8 +35,9 @@ test("Task 2 (Step 1): Data helpers and canonical category contracts", () => {
   // 3. getAdjacentProjects (circular adjacent navigation)
   const adjacentMeshwar = getAdjacentProjects("meshwar");
   assert.ok(adjacentMeshwar);
-  assert.strictEqual(adjacentMeshwar.prev.slug, all[all.length - 1].slug);
-  assert.strictEqual(adjacentMeshwar.next.slug, "masar");
+  const at = all.findIndex((p) => p.slug === "meshwar");
+  assert.strictEqual(adjacentMeshwar.prev.slug, all[(at - 1 + all.length) % all.length].slug);
+  assert.strictEqual(adjacentMeshwar.next.slug, all[(at + 1) % all.length].slug);
 
   const last = all[all.length - 1];
   const adjacentLast = getAdjacentProjects(last.slug);

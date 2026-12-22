@@ -1,9 +1,10 @@
 {
   "slug": "university-issues",
   "published": true,
-  "order": 5,
+  "order": 6,
+  "homeOrder": 6,
   "team": false,
-  "updatedAt": "2026-07-01",
+  "updatedAt": "2026-12-22",
   "diagram": "none",
   "title": {
     "en": "University Issues Management",

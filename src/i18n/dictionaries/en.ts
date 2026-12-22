@@ -25,7 +25,6 @@ export const enDictionary = {
     requestCv: "Request CV",
     letsConnect: "Let's Connect",
     location: "Gaza, Palestine",
-    portraitAlt: "Portrait of Nabil Dawud, Software Engineer",
     floatingBadges: {
       latency: "<120ms p95 API",
       security: "Multi-Tenant RBAC",
@@ -92,7 +91,7 @@ export const enDictionary = {
       liveNote: "Live from GitHub and the demo URL, refreshed daily.",
     },
     demoUnavailable: "Demo Currently Unavailable",
-    repoPrivate: "Repository Pending Confirmation",
+    repoPrivate: "No Public Repository",
     filters: {
       all: "All Projects",
       flagship: "Flagship Systems",

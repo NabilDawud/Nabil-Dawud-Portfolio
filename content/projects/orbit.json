@@ -1,10 +1,18 @@
 {
   "slug": "orbit",
   "published": true,
-  "order": 4,
+  "order": 5,
+  "homeOrder": 5,
   "team": true,
-  "updatedAt": "2026-08-10",
+  "updatedAt": "2026-12-22",
   "diagram": "none",
+  "cover": {
+    "image": "/assets/projects/orbit/cover/image.webp",
+    "alt": {
+      "en": "Orbit screens on phones: the AI planning helper, the focus timer and the welcome screen",
+      "ar": "شاشات أوربت على الهواتف: مساعد التخطيط الذكي ومؤقت التركيز وشاشة الترحيب"
+    }
+  },
   "title": {
     "en": "Orbit",
     "ar": "أوربت"

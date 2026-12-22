@@ -36,6 +36,28 @@ function localizedList(label: string, description?: string) {
 
 const OPTIONAL_HINT = "Leave both empty to hide.";
 
+const PUBLIC_HINT =
+  "Uploads are saved in a public repository: cover ID numbers, phone numbers and other private details first. PNG, JPG or WebP, 4 MB at most.";
+
+/** A project screenshot, with an optional Arabic version of the same screen. */
+function screenshot(label: string, description: string) {
+  const file = (name: string, hint?: string) =>
+    fields.image({
+      label: name,
+      description: hint,
+      directory: "public/assets/projects",
+      publicPath: "/assets/projects/",
+    });
+  return fields.object(
+    {
+      image: file("Picture", PUBLIC_HINT),
+      imageAr: file("Picture for the Arabic site", "Only if the app itself has an Arabic screen."),
+      alt: localized("Description", { description: "One sentence for people who can't see the picture." }),
+    },
+    { label, description }
+  );
+}
+
 const projects = collection({
   label: "Projects",
   slugField: "slug",
@@ -79,6 +101,8 @@ const projects = collection({
       ],
       defaultValue: "none",
     }),
+    cover: screenshot("Wide picture", "A real screen of the project, about 1240 × 730. The gold version is made for you."),
+    phone: screenshot("Phone picture", "A real phone screen of the project, about 780 × 1690."),
     title: localized("Title"),
     tagline: localized("Tagline", { multiline: true }),
     category: fields.select({
@@ -220,10 +244,38 @@ const certifications = singleton({
         hours: fields.integer({ label: "Hours", description: "Leave empty to hide." }),
         grade: localized("Grade", { description: OPTIONAL_HINT }),
         dateRange: localized("Dates"),
-        imagePlaceholder: fields.text({ label: "Image placeholder key" }),
+        image: fields.image({
+          label: "Scan of the certificate",
+          description: PUBLIC_HINT,
+          directory: "public/assets/certificates",
+          publicPath: "/assets/certificates/",
+        }),
         verified: fields.checkbox({ label: "Verified" }),
       }),
       { label: "Certifications", itemLabel: (props) => props.fields.title.fields.en.value || "(new)" }
+    ),
+  },
+});
+
+const profile = singleton({
+  label: "Portrait",
+  path: "content/profile",
+  format: { data: "json" },
+  schema: {
+    portrait: fields.object(
+      {
+        image: fields.image({
+          label: "Photo",
+          description:
+            "PNG or WebP with a transparent background, about 1150 × 1050, face in the upper middle. The version drawn with words is made for you. " +
+            PUBLIC_HINT,
+          validation: { isRequired: true },
+          directory: "public/assets/profile",
+          publicPath: "/assets/profile/",
+        }),
+        alt: localized("Description", { description: "One sentence for people who can't see the photo." }),
+      },
+      { label: "Portrait" }
     ),
   },
 });
@@ -245,9 +297,9 @@ export default config({
     brand: { name: "Nabil Dawud — Content" },
     navigation: {
       Work: ["projects"],
-      Profile: ["skills", "journey", "certifications"],
+      Profile: ["profile", "skills", "journey", "certifications"],
     },
   },
   collections: { projects },
-  singletons: { skills, journey, certifications },
+  singletons: { profile, skills, journey, certifications },
 });
