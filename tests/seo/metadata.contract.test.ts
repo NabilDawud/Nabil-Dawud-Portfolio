@@ -9,6 +9,7 @@ import { generateMetadata as generateAboutMetadata } from "@/app/[locale]/about/
 import { generateMetadata as generateProjectsMetadata } from "@/app/[locale]/projects/page";
 import { generateMetadata as generateContactMetadata } from "@/app/[locale]/contact/page";
 import { generateMetadata as generateCaseStudyMetadata } from "@/app/[locale]/projects/[slug]/page";
+import { getAllProjects } from "@/lib/content/projects";
 import { proxy } from "@/proxy";
 import { NextRequest } from "next/server";
 import sharp from "sharp";
@@ -77,9 +78,13 @@ test("SEO Contract Gate 5: Inner page titles do not duplicate brand template", a
   assert.strictEqual(String(contactMeta.title).includes("| Nabil Dawud"), false);
 });
 
-test("SEO Contract Gate 6: Valid, indexable sitemap with 9 routes and localized alternates", () => {
+test("SEO Contract Gate 6: Valid, indexable sitemap with every public route and localized alternates", () => {
   const entries = sitemap();
-  assert.strictEqual(entries.length, 9, "Sitemap must contain exactly 9 verified public routes");
+  assert.strictEqual(
+    entries.length,
+    4 + getAllProjects().length,
+    "Sitemap must contain the 4 core pages and every published project, nothing else"
+  );
 
   const expectedPaths = [
     "https://nabil-dawud.vercel.app",

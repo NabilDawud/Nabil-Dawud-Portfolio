@@ -94,13 +94,10 @@ test("an invalid published project fails with its filename", () => {
   assert.throws(() => loadProjects({ dir: bad }), /broken\.json.*status/);
 });
 
-test("the real content directory loads the 5 audited projects", () => {
-  assert.deepStrictEqual(
-    getAllProjects().map((p) => p.slug),
-    ["meshwar", "masar", "apartment-marketplace", "orbit", "university-issues"]
-  );
-  assert.deepStrictEqual(
-    getHomeProjects().map((p) => p.slug),
-    ["meshwar", "masar", "apartment-marketplace"]
-  );
+test("the real content directory loads, with all 5 audited projects published", () => {
+  // Later projects, reordering and home placement are the owner's to change.
+  const slugs = getAllProjects().map((p) => p.slug);
+  for (const slug of ["meshwar", "masar", "apartment-marketplace", "orbit", "university-issues"]) {
+    assert.ok(slugs.includes(slug), `${slug} must be published`);
+  }
 });

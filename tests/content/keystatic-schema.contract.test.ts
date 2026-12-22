@@ -10,7 +10,7 @@ import {
   normalizeJourney,
   normalizeCertifications,
 } from "@/lib/content/normalize";
-import { getAllProjects } from "@/lib/content/projects";
+import { getAllProjects, loadProjects } from "@/lib/content/projects";
 import { skillGroups, aiWorkflowTools } from "@/data/skills";
 import { journeyEntries } from "@/data/journey";
 import { certifications } from "@/data/certifications";
@@ -34,7 +34,7 @@ test("Keystatic opens every project file, and it loads the same as on the site",
   const files = fs.readdirSync(path.join("content", "projects")).filter((f) => f.endsWith(".json"));
   assert.strictEqual(entries.length, files.length);
 
-  const site = getAllProjects();
+  const site = loadProjects({ includeDrafts: true });
   for (const { slug, entry } of entries) {
     const fromDashboard = plain(normalizeProject(entry));
     const onSite = plain(site.find((p) => p.slug === slug));

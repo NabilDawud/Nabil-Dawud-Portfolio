@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
+import { getAllProjects } from "@/lib/content/projects";
 import fs from "node:fs";
 import path from "node:path";
 import { projects } from "@/data/projects";
@@ -17,7 +18,7 @@ import {
 test("Task 1.1: Static parameter resolution and case-study route parity", async () => {
   const staticParams = await generateStaticParams();
   assert.strictEqual(Array.isArray(staticParams), true);
-  assert.strictEqual(staticParams.length, 10, "Must generate exactly 10 static project routes across locales");
+  assert.strictEqual(staticParams.length, getAllProjects().length * 2, "Must generate one static route per published project and locale");
 
   const resolvedSlugs = Array.from(new Set(staticParams.map((p) => p.slug))).sort();
   const expectedSlugs = [
@@ -29,8 +30,8 @@ test("Task 1.1: Static parameter resolution and case-study route parity", async 
   ];
   assert.deepStrictEqual(
     resolvedSlugs,
-    expectedSlugs,
-    "Static slugs must match the 5 canonical projects"
+    projects.map((p) => p.slug).sort(),
+    "Static slugs must match the published projects"
   );
 
   for (const slug of expectedSlugs) {
