@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NotFoundView } from "@/components/layout/NotFoundView";
 import { arDictionary, enDictionary } from "@/i18n";
 
-/** Next reads this for every answer with the 404 status, [...missing] included. */
+/** The title of the 404 answer. The [...missing] page uses it too. */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   return {
@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** For pages that call notFound(), such as a project that does not exist. */
+/** For wrong addresses and for projects that do not exist. */
 export default function NotFound() {
   return <NotFoundView />;
 }

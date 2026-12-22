@@ -67,14 +67,6 @@ export function getEquivalentPath(currentPath: string, targetLocale: Locale): st
 }
 
 /**
- * Can this address, without its language, belong to a page of the site? The
- * others get the 404 status. A new page must be added here (a test checks it).
- */
-export function isKnownPath(pathname: string): boolean {
-  return /^\/(about|contact|projects(\/[^/]+)?)?\/?$/.test(pathname);
-}
-
-/**
  * Is `href` the page (or the parent of the page) being shown?
  * English pages are built under "/en/..." and served without it, so both forms match.
  */
