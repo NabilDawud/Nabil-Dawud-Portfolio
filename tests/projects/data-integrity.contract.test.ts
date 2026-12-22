@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert";
+import fs from "node:fs";
 import { projects } from "@/data/projects";
+import { education } from "@/data/education";
 
 test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
   // 1. All 5 verified projects present with exact canonical slugs
@@ -89,4 +91,11 @@ test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
   assert.match(issuesText, /Hierarchical Issue Routing & Status Workflow/i);
   assert.doesNotMatch(issuesText, /Hierarchical State Machine/i);
   assert.match(issuesText, /Spatie/i);
+});
+
+test("The degree is a Bachelor of Engineering everywhere, as on the certificate", () => {
+  assert.strictEqual(education.degree.en, "Bachelor of Engineering in Computer Systems Engineering");
+  for (const file of ["content/journey.json", "src/data/education.ts", "src/i18n/dictionaries/en.ts"]) {
+    assert.doesNotMatch(fs.readFileSync(file, "utf8"), /B\.\s?Sc|Bachelor of Science/, file);
+  }
 });

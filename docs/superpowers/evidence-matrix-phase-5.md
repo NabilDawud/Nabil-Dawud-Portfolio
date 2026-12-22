@@ -12,7 +12,7 @@
 | 6 | Incomplete setup changes nothing | Missing or short secret, missing or http PDF link, missing Redis: the request email arrives without a link | Pass |
 | 7 | Visitor data stays off caches, search and referrers | Response headers checked in tests and on `next start` | Pass |
 | 8 | The PDF can stay in a private Vercel Blob store | Tests: the store token is sent to private Blob hosts only, never to public Blob, look-alike or other hosts; without the token the request email has no button | Pass |
-| 9 | Full suite, types, lint, build | 125 tests without a browser and 6 with one | 131 of 131, clean |
+| 9 | Full suite, types, lint, build | 126 tests without a browser and 6 with one | 132 of 132, clean. Two browser tests hit page-load timeouts in earlier runs and passed when repeated |
 
 The browser rehearsal ran the dev server against local stand-ins for Resend, Upstash and the PDF host, so no real email was sent.
 

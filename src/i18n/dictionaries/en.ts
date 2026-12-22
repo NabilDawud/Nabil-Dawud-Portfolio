@@ -50,7 +50,7 @@ export const enDictionary = {
       description: "Strict RBAC & token security",
     },
     education: {
-      value: "B.Sc.",
+      value: "B.Eng.",
       label: "Systems Engineering",
       description: "Al-Azhar University, Gaza",
     },
