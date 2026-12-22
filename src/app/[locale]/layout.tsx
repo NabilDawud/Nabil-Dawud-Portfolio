@@ -14,7 +14,8 @@ import {
 } from "@/i18n";
 import { Navbar, Footer } from "@/components/layout";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { shareImages } from "@/lib/seo";
+import { personalBrand } from "@/data/personal";
+import { shareImages, siteText } from "@/lib/seo";
 import "../globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -50,42 +51,48 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://nabil-dawud.vercel.app"),
-  title: {
-    template: "%s | Nabil Dawud",
-    default: "Nabil Dawud — Software Engineer | Backend & Scalable Systems",
-  },
-  description:
-    "Personal portfolio of Nabil Dawud, Software Engineer focused on Laravel, APIs, and scalable systems. Gaza, Palestine.",
-  authors: [{ name: "Nabil Dawud", url: "https://nabil-dawud.vercel.app" }],
-  creator: "Nabil Dawud",
-  publisher: "Nabil Dawud",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    alternateLocale: ["ar_AR"],
-    url: "https://nabil-dawud.vercel.app",
-    siteName: "Nabil Dawud Portfolio",
-    title: "Nabil Dawud — Software Engineer | Backend & Scalable Systems",
-    description:
-      "Personal portfolio of Nabil Dawud, Software Engineer focused on Laravel, APIs, and scalable systems. Gaza, Palestine.",
-    images: shareImages("en"),
-  },
-  // Title, text and picture come from each page's openGraph, in its own language.
-  twitter: { card: "summary_large_image" },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const lang: Locale = (await params).locale === "ar" ? "ar" : "en";
+
+  return {
+    metadataBase: new URL("https://nabil-dawud.vercel.app"),
+    title: {
+      template: `%s | ${personalBrand.name[lang]}`,
+      default: siteText.title[lang],
+    },
+    description: siteText.description[lang],
+    authors: [{ name: "Nabil Dawud", url: "https://nabil-dawud.vercel.app" }],
+    creator: "Nabil Dawud",
+    publisher: "Nabil Dawud",
+    openGraph: {
+      type: "website",
+      locale: lang === "ar" ? "ar_AR" : "en_US",
+      alternateLocale: [lang === "ar" ? "en_US" : "ar_AR"],
+      url: "https://nabil-dawud.vercel.app",
+      siteName: "Nabil Dawud Portfolio",
+      title: siteText.title[lang],
+      description: siteText.description[lang],
+      images: shareImages(lang),
+    },
+    // Title, text and picture come from each page's openGraph, in its own language.
+    twitter: { card: "summary_large_image" },
+    robots: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-  },
-};
+  };
+}
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "ar" }];

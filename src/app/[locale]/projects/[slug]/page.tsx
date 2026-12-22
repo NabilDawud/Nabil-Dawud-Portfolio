@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { personalBrand } from "@/data/personal";
 import { shareImages, SITE_URL } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
@@ -63,7 +64,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${projectTitle} — ${caseStudyLabel} | Nabil Dawud`,
+      title: `${projectTitle} — ${caseStudyLabel} | ${isAr ? personalBrand.name.ar : personalBrand.name.en}`,
       description: projectTagline,
       url: `${SITE_URL}${activeCanonical}`,
       type: "article",
