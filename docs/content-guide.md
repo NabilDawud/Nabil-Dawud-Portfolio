@@ -156,7 +156,7 @@ The language bar reports GitHub's byte counts as they are. Vendored or generated
 2. The button opens a page showing who asked. Opening it sends nothing.
 3. **Approve and send** emails the PDF to them, in the language they used on the site. To decline, ignore the email.
 
-Each link works once and expires after 14 days. If sending fails, the page says so and the link keeps working. The requester sees `CONTACT_RECEIVING_EMAIL` as the reply address, so their replies reach you.
+Each link sends the CV once and expires after 14 days. Clicking the button again is safe: the page shows when the CV was sent, and sends nothing. If sending fails, the page says so and the link keeps working. The requester sees `CONTACT_RECEIVING_EMAIL` as the reply address, so their replies reach you.
 
 ### Turning it on (one-time)
 
