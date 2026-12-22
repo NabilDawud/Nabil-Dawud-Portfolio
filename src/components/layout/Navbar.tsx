@@ -3,15 +3,15 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, FileText } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useLanguage } from "@/i18n";
-import { BrandMark } from "../brand/BrandMark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
 import { CVRequestModal } from "../cv/CVRequestModal";
 import { Button } from "../ui/Button";
+import { Container } from "../ui/Container";
 import { cn } from "@/lib/utils";
-import { localizePath } from "@/lib/navigation";
+import { isCurrentPath, localizePath } from "@/lib/navigation";
 
 export function Navbar() {
   const { t, locale } = useLanguage();
@@ -44,82 +44,60 @@ export function Navbar() {
     { href: "/contact", label: t.nav.contact, isAnchor: false },
   ];
 
-  const isActive = (href: string) => {
-    if (href.startsWith("/#")) return false;
-    const localized = localizePath(href, locale);
-    if ((href === "/" || localized === "/ar") && (pathname === "/" || pathname === "/ar")) return true;
-    return pathname.startsWith(localized);
-  };
-
   return (
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 w-full transition-all duration-300 border-b",
-          scrolled
-            ? "bg-obsidian/90 backdrop-blur-md border-border-subtle shadow-lg shadow-black/40 py-2.5"
-            : "bg-obsidian/70 backdrop-blur-sm border-transparent py-4"
+          "sticky top-0 z-40 h-(--header-h) w-full border-b transition-colors duration-300",
+          scrolled ? "border-border-subtle bg-obsidian" : "border-transparent"
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Start: Brand Identity */}
-          <div className="flex items-center gap-6">
-            <BrandMark size="sm" />
-          </div>
-
-          {/* Center: Desktop Navigation */}
-          <nav
-            className="hidden md:flex items-center gap-1 lg:gap-2 px-3 py-1.5 rounded-full border border-border-subtle/70 bg-graphite/40 backdrop-blur-md"
-            aria-label="Main Navigation"
+        <Container className="flex h-full items-center gap-5">
+          <Link
+            href={localizePath("/", locale)}
+            className="inline-flex min-h-11 items-center font-display text-xl font-bold text-ivory hover:text-champagne-bright"
           >
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-              const localizedHref = localizePath(item.href, locale);
-              return (
-                <Link
-                  key={item.href}
-                  href={localizedHref}
-                  className={cn(
-                    "px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne",
-                    active
-                      ? "bg-champagne/15 text-champagne-bright border border-champagne/30 shadow-[0_0_12px_rgba(183,164,119,0.15)]"
-                      : "text-sand hover:text-ivory hover:bg-graphite-elevated/70"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+            {t.nav.brandName}
+          </Link>
+
+          <nav className="hidden items-center gap-7 ps-5 lg:flex" aria-label={t.nav.main}>
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={localizePath(item.href, locale)}
+                aria-current={isCurrentPath(pathname, item.href, locale) ? "page" : undefined}
+                className="inline-flex min-h-11 items-center text-[15px] text-ivory/80 transition-colors hover:text-ivory aria-[current=page]:text-champagne-bright"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          {/* End: Language Switcher, Action Button & Mobile Toggle */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="ms-auto flex items-center gap-2.5">
             <LanguageSwitcher />
 
             {/* Centralized CV Action */}
             <Button
               onClick={() => setCvModalOpen(true)}
               variant="outline"
-              size="sm"
-              className="hidden lg:inline-flex text-xs font-semibold gap-1.5"
+              className="hidden min-h-11 rounded-xl bg-obsidian/80 px-5 text-[15px] lg:inline-flex"
             >
-              <FileText className="w-3.5 h-3.5 text-champagne" />
-              <span>{t.nav.requestCv || t.nav.downloadCv}</span>
+              {t.nav.requestCv}
             </Button>
 
-            {/* Mobile Menu Hamburger with Ref for Focus Restoration */}
+            {/* Mobile menu; the ref restores focus when it closes */}
             <button
               ref={triggerRef}
               onClick={() => setMobileMenuOpen(true)}
               type="button"
-              className="inline-flex md:hidden p-2 rounded-lg border border-border-subtle bg-graphite/70 text-sand hover:text-ivory hover:bg-graphite-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne transition-colors"
+              className="-me-2.5 inline-flex size-11 cursor-pointer items-center justify-center text-ivory lg:hidden"
               aria-label={t.nav.openMenu}
               aria-expanded={mobileMenuOpen}
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="size-6" strokeWidth={1.75} />
             </button>
           </div>
-        </div>
+        </Container>
       </header>
 
       {/* Responsive Mobile Drawer with Focus Trap & Restoration */}

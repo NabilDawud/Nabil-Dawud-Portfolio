@@ -3,14 +3,12 @@ import type { Metadata } from "next";
 import { defaultOgImages, SITE_URL } from "@/lib/seo";
 import {
   HeroSection,
-  SystemMetricsRibbon,
-  TechnicalFocusSection,
   SelectedWorkSection,
+  TechnicalFocusSection,
   JourneyPreviewSection,
-  EducationPreviewSection,
   ContactCtaSection,
 } from "@/components/home";
-import { getHomeProjects } from "@/lib/content/projects";
+import { getAllProjects, getHomeProjects } from "@/lib/content/projects";
 
 export async function generateMetadata({
   params,
@@ -37,27 +35,15 @@ export async function generateMetadata({
 }
 
 export default function Home() {
+  // Only what the focus list shows: names, not whole projects.
+  const names = getAllProjects().map(({ slug, title }) => ({ slug, title }));
+
   return (
-    <main className="flex-1 flex flex-col w-full">
-      {/* 1. Hero Section with Live Status & Modular Portrait Slot */}
+    <main className="flex w-full flex-1 flex-col">
       <HeroSection />
-
-      {/* 1.5. System Performance & Impact Proof Ribbon */}
-      <SystemMetricsRibbon />
-
-      {/* 2. Technical Focus Section (#focus) */}
-      <TechnicalFocusSection />
-
-      {/* 3. Selected Work Showcase (#selected-work) */}
       <SelectedWorkSection projects={getHomeProjects()} />
-
-      {/* 4. Professional Journey Stream (#journey) */}
+      <TechnicalFocusSection projects={names} />
       <JourneyPreviewSection />
-
-      {/* 5. Academic & Accredited Education Preview */}
-      <EducationPreviewSection />
-
-      {/* 6. Privacy-Compliant Conversion CTA Section */}
       <ContactCtaSection />
     </main>
   );

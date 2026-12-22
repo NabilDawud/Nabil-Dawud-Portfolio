@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
+import { focusAreas, projectsForArea } from "@/data/focus";
 import { skillGroups } from "@/data/skills";
 import { projects } from "@/data/projects";
 import { TechnicalFocusSection } from "@/components/home/TechnicalFocusSection";
@@ -32,4 +33,14 @@ test("Task 2: Technical Focus contract and verified competencies", () => {
   const mishwarContent = JSON.stringify(mishwarProject);
   assert.match(mishwarContent, /GPS Data Freshness Indicators/i);
   assert.doesNotMatch(mishwarContent, /Staleness Telemetry/i);
+});
+
+test("Every focus area names real skills, and its projects come from the data", () => {
+  const skills = new Set(skillGroups.flatMap((group) => group.skills.map((skill) => skill.name)));
+  const slugs = projects.map((project) => project.slug);
+  for (const area of focusAreas) {
+    for (const name of area.skills) assert.ok(skills.has(name), `${area.id}: "${name}" is in content/skills.json`);
+    for (const slug of area.projects ?? []) assert.ok(slugs.includes(slug), `${area.id}: "${slug}" is published`);
+    if (!area.tools) assert.ok(projectsForArea(area, skillGroups, slugs).length > 0, `${area.id} is proven by a project`);
+  }
 });

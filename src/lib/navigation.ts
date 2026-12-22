@@ -65,3 +65,14 @@ export function getEquivalentPath(currentPath: string, targetLocale: Locale): st
   // Target locale is Arabic
   return localizePath(path, "ar");
 }
+
+/**
+ * Is `href` the page (or the parent of the page) being shown?
+ * English pages are built under "/en/..." and served without it, so both forms match.
+ */
+export function isCurrentPath(pathname: string, href: string, locale: Locale): boolean {
+  if (href.includes("#")) return false;
+  const current = localizePath(pathname, locale);
+  const target = localizePath(href, locale);
+  return current === target || (href !== "/" && current.startsWith(`${target}/`));
+}

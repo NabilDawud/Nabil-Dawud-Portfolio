@@ -32,7 +32,7 @@ const PROJECT_STATUSES = [
   "provisional",
 ] as const;
 const PROJECT_CATEGORIES = ["flagship", "backend-api", "fullstack", "academic"] as const;
-const PROJECT_DIAGRAMS = ["mishwar"] as const;
+const PROJECT_DIAGRAMS = ["mishwar", "storefront", "approvals"] as const;
 const SKILL_LEVELS = ["core", "familiar", "workflow"] as const;
 const JOURNEY_TYPES = ["experience", "program", "education"] as const;
 
@@ -217,6 +217,15 @@ export function validateProject(raw: unknown, file: string): Project {
     c.picture(picture, "image", `${key}.image`);
     c.picture(picture, "imageAr", `${key}.imageAr`, { optional: true });
     c.localized(picture, "alt", `${key}.alt`);
+    const light = picture.light;
+    const percent = (v: unknown) => typeof v === "number" && v >= 0 && v <= 100;
+    if (light !== undefined && !(isRecord(light) && percent(light.x) && percent(light.y))) {
+      c.add(`${key}.light must have x and y between 0 and 100`);
+    }
+  }
+
+  if (raw.diagram === "storefront" && !(raw.cover && raw.phone)) {
+    c.add('diagram "storefront" needs a wide picture and a phone picture');
   }
 
   c.noTodos(raw, "");

@@ -28,7 +28,7 @@ test("Case study and directory views do not read the URL themselves", () => {
     "src/components/projects/ProjectsDirectoryView.tsx",
     "src/components/projects/CaseStudyHeader.tsx",
     "src/components/projects/CaseStudyNav.tsx",
-    "src/components/projects/ProjectsDirectoryCard.tsx",
+    "src/components/projects/ProjectTile.tsx",
   ]) {
     assert.doesNotMatch(read(file), /useSearchParams/, `${file} must not call useSearchParams`);
   }

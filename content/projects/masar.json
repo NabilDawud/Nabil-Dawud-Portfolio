@@ -11,6 +11,10 @@
     "alt": {
       "en": "The Masar workspace with demo data, showing active staff, requests and the menu",
       "ar": "مساحة عمل مسار ببيانات تجريبية تعرض الموظفين النشطين والطلبات والقائمة"
+    },
+    "light": {
+      "x": 52,
+      "y": 45
     }
   },
   "title": {

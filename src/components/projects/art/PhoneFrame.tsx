@@ -1,0 +1,32 @@
+import React from "react";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+
+interface PhoneFrameProps {
+  src: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+}
+
+/** A phone screenshot inside a thin phone body. Width and height come from `className`. */
+export function PhoneFrame({ src, alt, sizes, className }: PhoneFrameProps) {
+  return (
+    <div
+      className={cn(
+        "overflow-hidden rounded-[38px] border-8 border-black bg-black shadow-[0_0_0_1px_var(--color-edge),0_30px_60px_rgb(0_0_0/0.55)]",
+        className
+      )}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        width={780}
+        height={1688}
+        sizes={sizes}
+        draggable={false}
+        className="block h-full w-full rounded-[30px] object-cover object-top"
+      />
+    </div>
+  );
+}

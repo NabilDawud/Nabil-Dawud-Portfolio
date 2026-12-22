@@ -184,3 +184,12 @@ test("A picture nobody uploaded is dropped; an uploaded one keeps its descriptio
   const certs = normalizeCertifications({ items: [{ id: "c", image: null }] }) as { items: Record<string, unknown>[] };
   assert.ok(!("image" in certs.items[0]));
 });
+
+test("A light position that was left empty is dropped", () => {
+  const image = "/assets/projects/p/cover/image.png";
+  const light = (value: unknown) =>
+    (normalizeProject({ slug: "p", cover: { image, alt: {}, light: value } }) as { cover: { light?: unknown } }).cover.light;
+  assert.strictEqual(light({ x: null, y: null }), undefined);
+  assert.strictEqual(light({ x: 20 }), undefined);
+  assert.deepStrictEqual(light({ x: 20, y: 0 }), { x: 20, y: 0 });
+});

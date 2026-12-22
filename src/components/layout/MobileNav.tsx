@@ -2,12 +2,12 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { X, FileText } from "lucide-react";
+import { X } from "lucide-react";
 import { useLanguage } from "@/i18n";
 import { personalBrand } from "@/data";
-import { NDMonogram, GithubIcon, LinkedinIcon } from "../brand";
+import { Button } from "../ui/Button";
+import { TextLink } from "../ui/TextLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { cn } from "@/lib/utils";
 import { localizePath } from "@/lib/navigation";
 
 interface MobileNavProps {
@@ -99,70 +99,46 @@ export function MobileNav({
       aria-modal="true"
       aria-label={t.nav.openMenu}
     >
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-obsidian/80 backdrop-blur-md transition-opacity duration-300"
-        onClick={onClose}
-        aria-hidden="true"
-      />
+      <div className="fixed inset-0 bg-obsidian/85" onClick={onClose} aria-hidden="true" />
 
-      {/* Drawer Container with Focus Trap */}
+      {/* Drawer with focus trap */}
       <div
         ref={drawerRef}
         onKeyDown={handleDrawerKeyDown}
-        className="fixed inset-y-0 end-0 w-full max-w-xs sm:max-w-sm bg-graphite border-s border-border-subtle p-6 flex flex-col justify-between shadow-2xl overflow-y-auto animate-in slide-in-from-right duration-300 focus:outline-none"
+        className="fixed inset-y-0 end-0 flex w-full max-w-sm flex-col justify-between overflow-y-auto border-s border-border-subtle bg-graphite-card px-5 pb-8 focus:outline-none"
         tabIndex={-1}
       >
-        <div className="space-y-6">
-          {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
-            <div className="flex items-center gap-3">
-              <NDMonogram size="sm" />
-              <div>
-                <span className="font-display font-bold text-sm text-ivory">
-                  {l(personalBrand.name)}
-                </span>
-                <p className="text-[10px] text-sand">{l(personalBrand.location)}</p>
-              </div>
-            </div>
-
+        <div>
+          <div className="flex h-(--header-h) items-center justify-between">
+            <span className="font-display text-xl font-bold text-ivory">{l(personalBrand.name)}</span>
             <button
               ref={closeButtonRef}
               onClick={onClose}
               type="button"
-              className="p-2 rounded-lg text-sand hover:text-ivory hover:bg-graphite-elevated border border-transparent hover:border-border-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+              className="-me-2.5 inline-flex size-11 cursor-pointer items-center justify-center text-ivory"
               aria-label={t.nav.closeMenu}
             >
-              <X className="w-5 h-5" />
+              <X className="size-6" strokeWidth={1.75} />
             </button>
           </div>
 
-          {/* Navigation Links */}
-          <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
+          <nav className="mt-4 flex flex-col" aria-label={t.nav.main}>
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={localizePath(item.href, locale)}
                 onClick={onClose}
-                className={cn(
-                  "px-4 py-3 rounded-xl text-base font-medium text-ivory hover:text-champagne hover:bg-graphite-elevated border border-transparent hover:border-border-subtle/50 transition-all flex items-center"
-                )}
+                className="border-t border-border-subtle py-4 font-display text-2xl font-semibold text-ivory hover:text-champagne-bright"
               >
-                <span>{item.label}</span>
+                {item.label}
               </Link>
             ))}
           </nav>
         </div>
 
-        {/* Footer Actions */}
-        <div className="pt-6 border-t border-border-subtle space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-sand">{t.nav.language}</span>
-            <LanguageSwitcher />
-          </div>
-
+        <div className="space-y-4 pt-8">
           {/* Centralized CV Action */}
-          <button
+          <Button
             onClick={() => {
               onClose();
               if (onRequestCV) {
@@ -171,34 +147,16 @@ export function MobileNav({
                 window.dispatchEvent(new CustomEvent("open-cv-request"));
               }
             }}
-            type="button"
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-champagne/40 bg-champagne/10 text-champagne text-sm font-semibold hover:bg-champagne/20 transition-colors"
+            variant="primary"
+            size="lg"
+            className="w-full"
           >
-            <FileText className="w-4 h-4" />
-            <span>{t.nav.requestCv || t.nav.downloadCv}</span>
-          </button>
-
-          {/* Social Profiles */}
-          <div className="flex items-center justify-center gap-5 pt-2 text-xs text-sand">
-            <a
-              href={personalBrand.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-champagne transition-colors"
-            >
-              <GithubIcon className="w-4 h-4 text-champagne/80" />
-              <span>GitHub</span>
-            </a>
-            <span className="text-border-subtle">&bull;</span>
-            <a
-              href={personalBrand.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-champagne transition-colors"
-            >
-              <LinkedinIcon className="w-4 h-4 text-champagne/80" />
-              <span>LinkedIn</span>
-            </a>
+            {t.nav.requestCv}
+          </Button>
+          <div className="flex items-center gap-6">
+            <TextLink href={personalBrand.socials.github}>GitHub</TextLink>
+            <TextLink href={personalBrand.socials.linkedin}>LinkedIn</TextLink>
+            <LanguageSwitcher className="-me-3 ms-auto" />
           </div>
         </div>
       </div>

@@ -12,6 +12,10 @@
     "alt": {
       "en": "The Apartment Maintenance Marketplace home page",
       "ar": "الصفحة الرئيسية لسوق صيانة الشقق"
+    },
+    "light": {
+      "x": 74,
+      "y": 52
     }
   },
   "title": {

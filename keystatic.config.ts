@@ -53,6 +53,13 @@ function screenshot(label: string, description: string) {
       image: file("Picture", PUBLIC_HINT),
       imageAr: file("Picture for the Arabic site", "Only if the app itself has an Arabic screen."),
       alt: localized("Description", { description: "One sentence for people who can't see the picture." }),
+      light: fields.object(
+        {
+          x: fields.integer({ label: "From the left, in percent", validation: { min: 0, max: 100 } }),
+          y: fields.integer({ label: "From the top, in percent", validation: { min: 0, max: 100 } }),
+        },
+        { label: "Where the light falls first", description: "Leave empty for the middle.", layout: [6, 6] }
+      ),
     },
     { label, description }
   );
@@ -94,10 +101,13 @@ const projects = collection({
       validation: { isRequired: true },
     }),
     diagram: fields.select({
-      label: "Architecture diagram",
+      label: "Special drawing or demo",
+      description: "Drawings made in code for one kind of project. Choose None to show the pictures below.",
       options: [
         { label: "None", value: "none" },
-        { label: "Mishwar", value: "mishwar" },
+        { label: "Transit map with a network switch (Mishwar)", value: "mishwar" },
+        { label: "Shop front with an order to run (needs both pictures)", value: "storefront" },
+        { label: "Approval route with a stamp", value: "approvals" },
       ],
       defaultValue: "none",
     }),
@@ -118,7 +128,7 @@ const projects = collection({
     ownership: localized("Ownership", { description: 'Say "team" here for team projects.' }),
     role: localized("Role"),
     period: localized("Period", { description: OPTIONAL_HINT }),
-    featured: fields.checkbox({ label: "Flagship badge" }),
+    featured: fields.checkbox({ label: "Flagship", description: "The current design does not show this." }),
     status: fields.select({
       label: "Verification status",
       options: [

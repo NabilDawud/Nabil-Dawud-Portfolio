@@ -1,3 +1,4 @@
+import { Container } from "@/components/ui/Container";
 import React from "react";
 import type { Metadata } from "next";
 import { defaultOgImages, SITE_URL } from "@/lib/seo";
@@ -50,9 +51,9 @@ export default function ContactPage() {
       {/* 2. Form & Verified Context Grid */}
       <section
         aria-label="Contact Details and Submission Form"
-        className="w-full py-12 md:py-16"
+        className="w-full pb-20 pt-4 lg:pb-32"
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Contact Form: 7 columns on desktop */}
             <div className="lg:col-span-7">
@@ -64,7 +65,7 @@ export default function ContactPage() {
               <ContactSidebar />
             </div>
           </div>
-        </div>
+        </Container>
       </section>
     </main>
   );

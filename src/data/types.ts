@@ -19,8 +19,11 @@ export type ProjectVerificationStatus =
   | "pending-verification"
   | "provisional";
 
-/** Registered per-project visuals rendered on the case study page. */
-export type ProjectDiagram = "mishwar";
+/**
+ * Special drawings and demos (see src/components/projects/art/registry.tsx).
+ * A project without one shows its pictures.
+ */
+export type ProjectDiagram = "mishwar" | "storefront" | "approvals";
 
 export interface ProjectLinks {
   liveDemo?: string;
@@ -35,6 +38,8 @@ export interface ProjectPicture {
   /** The same screen in Arabic; the Arabic site falls back to `image`. */
   imageAr?: string;
   alt: Localized;
+  /** Where the light falls first, in percent from the left and from the top. */
+  light?: { x: number; y: number };
 }
 
 export interface Project {
