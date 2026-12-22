@@ -20,7 +20,7 @@ Content is hard-coded in TypeScript. Adding one project means editing six or mor
 ## 3. Non-goals
 
 - Visit analytics, a contact-message inbox, multiple editors or roles.
-- Changing the design, layout or copy of existing pages. The site should look the same after the migration.
+- Changing the design, layout or copy of existing pages. The site should look the same after the migration. Style changes and dashboard-editable images are proposed separately in `2026-12-22-style-refinement.md`.
 - Moving personal brand text (`personal.ts`) or UI dictionaries into the CMS. They change rarely, so they stay in code.
 
 ## 4. Architecture
@@ -124,7 +124,7 @@ The repo is public, so the CV PDF can't live in it.
 2. `/api/cv-request` emails you as it does now, plus a **"Review and approve"** link: `/api/cv-request/approve?token=<t>`. The token is an HMAC-SHA256 signature (`CV_APPROVAL_SECRET`) over `{ requestId, name, email, organization, exp }`, valid for 14 days.
 3. `GET` on that link returns a small confirmation page showing the request and an **Approve and send** button. A `GET` never sends anything, because email security scanners open links automatically.
 4. `POST` (the button) verifies the signature and expiry, then marks the token used with `SET cv:approved:<requestId> NX EX 1209600` in the Upstash Redis instance the site already has, so it can only be approved once. It then fetches the PDF from `CV_PDF_URL` (a private, server-only URL, such as a Vercel Blob object with an unguessable path) and sends it to the requester through Resend as an attachment.
-5. Responses are deliberately vague ("Request processed"), with no details about whether a token was valid.
+5. Invalid, expired and used links all get the same answer. Success and sending failures are stated plainly, because only the owner reaches them (changed 2026-12-22: "Request processed" would have looked like success for an expired link).
 6. There's no reject button. Ignoring the email is the rejection.
 
 New environment variables: `CV_APPROVAL_SECRET` and `CV_PDF_URL`. `cvConfig.isAvailable` keeps its current meaning: it controls the direct-download UI, which stays off.
