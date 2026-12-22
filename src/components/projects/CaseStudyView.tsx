@@ -45,6 +45,8 @@ export function CaseStudyView({
 }: CaseStudyViewProps) {
   const { t, l } = useLanguage();
   const Diagram = project.diagram ? diagrams[project.diagram] : null;
+  const challenges = l(project.challenges);
+  const lessons = l(project.lessonsLearned);
 
   return (
     <article className="space-y-16 max-w-5xl mx-auto text-start">
@@ -187,45 +189,49 @@ export function CaseStudyView({
       </section>
 
       {/* 7. Key Technical Challenges & Lessons Learned */}
-      <section className="space-y-6" aria-labelledby="section-challenges-lessons">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Challenges */}
-          <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-            <div className="flex items-center gap-2 text-amber-400">
-              <AlertTriangle className="w-5 h-5 text-amber-400" />
-              <h3 className="font-display font-bold text-xl text-ivory">
-                {t.projects.caseStudy.challengesTitle}
-              </h3>
+      {(challenges.length > 0 || lessons.length > 0) && (
+        <section
+          className={`grid grid-cols-1 gap-6 ${challenges.length > 0 && lessons.length > 0 ? "md:grid-cols-2" : ""}`}
+        >
+          {challenges.length > 0 && (
+            <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
+              <div className="flex items-center gap-2 text-amber-400">
+                <AlertTriangle className="w-5 h-5 text-amber-400" />
+                <h3 className="font-display font-bold text-xl text-ivory">
+                  {t.projects.caseStudy.challengesTitle}
+                </h3>
+              </div>
+              <ul className="space-y-3">
+                {challenges.map((item, idx) => (
+                  <li key={idx} className="text-sm sm:text-base text-sand flex items-start gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-3">
-              {l(project.challenges).map((item, idx) => (
-                <li key={idx} className="text-sm sm:text-base text-sand flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          )}
 
-          {/* Lessons Learned */}
-          <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-            <div className="flex items-center gap-2 text-teal">
-              <Lightbulb className="w-5 h-5 text-teal" />
-              <h3 className="font-display font-bold text-xl text-ivory">
-                {t.projects.caseStudy.lessonsTitle}
-              </h3>
+          {lessons.length > 0 && (
+            <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
+              <div className="flex items-center gap-2 text-teal">
+                <Lightbulb className="w-5 h-5 text-teal" />
+                <h3 className="font-display font-bold text-xl text-ivory">
+                  {t.projects.caseStudy.lessonsTitle}
+                </h3>
+              </div>
+              <ul className="space-y-3">
+                {lessons.map((item, idx) => (
+                  <li key={idx} className="text-sm sm:text-base text-sand flex items-start gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal shrink-0 mt-2" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-3">
-              {l(project.lessonsLearned).map((item, idx) => (
-                <li key={idx} className="text-sm sm:text-base text-sand flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-teal shrink-0 mt-2" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+          )}
+        </section>
+      )}
 
       {/* 8. Technology Stack */}
       <section className="space-y-6" aria-labelledby="section-tech-stack">

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { LanguageProvider } from "@/i18n";
+import { enDictionary } from "@/i18n/dictionaries/en";
 import { getAllProjects, getProjectBySlug, getAdjacentProjects } from "@/lib/content/projects";
 import { CaseStudyView, ProjectsDirectoryView } from "@/components/projects";
 
@@ -58,4 +59,19 @@ test("The fallback views server-render the real content in both languages", () =
   for (const p of projects) {
     assert.ok(html.includes(p.title.en), `directory HTML lists ${p.slug}`);
   }
+});
+
+test("A project without challenges or lessons shows no empty box for them", () => {
+  const full = getProjectBySlug("meshwar")!;
+  const adjacent = getAdjacentProjects("meshwar")!;
+  const none = { en: [], ar: [] };
+  const render = (project: typeof full) =>
+    renderToString(withLocale("en", React.createElement(CaseStudyView, { project, adjacent, fromParam: null, signals: null })));
+  const { challengesTitle, lessonsTitle } = enDictionary.projects.caseStudy;
+
+  assert.ok(render(full).includes(lessonsTitle));
+  const noLessons = render({ ...full, lessonsLearned: none });
+  assert.ok(noLessons.includes(challengesTitle));
+  assert.ok(!noLessons.includes(lessonsTitle));
+  assert.ok(!render({ ...full, lessonsLearned: none, challenges: none }).includes(challengesTitle));
 });
