@@ -10,7 +10,8 @@ import { generateMetadata as generateProjectsMetadata } from "@/app/[locale]/pro
 import { generateMetadata as generateContactMetadata } from "@/app/[locale]/contact/page";
 import { generateMetadata as generateCaseStudyMetadata } from "@/app/[locale]/projects/[slug]/page";
 import { getAllProjects } from "@/lib/content/projects";
-import { proxy } from "@/proxy";
+import { config, proxy } from "@/proxy";
+import { shareImages } from "@/lib/seo";
 import { NextRequest } from "next/server";
 import sharp from "sharp";
 
@@ -123,18 +124,42 @@ test("SEO Contract Gate 7: Robots exclusion standard and crawl directives", () =
   assert.ok(disallows.includes("/api/"), "Robots must disallow /api/");
 });
 
-test("SEO Contract Gate 8 & 9: Social sharing image dimensions, format, and size", async () => {
-  const ogPath = path.resolve(process.cwd(), "public/assets/images/og-image.png");
-  assert.strictEqual(fs.existsSync(ogPath), true, "og-image.png must exist in public/assets/images/");
+test("SEO Contract Gate 8 & 9: each language has a sharing picture of the right size", async () => {
+  for (const locale of ["en", "ar"] as const) {
+    const [image] = shareImages(locale);
+    const file = path.resolve(process.cwd(), `public${new URL(image.url).pathname}`);
+    assert.strictEqual(fs.existsSync(file), true, `${file} must exist`);
 
-  const stats = fs.statSync(ogPath);
-  assert.ok(stats.size > 10000, "OG image must not be empty");
-  assert.ok(stats.size < 250000, `OG image size (${stats.size} bytes) should be under 250 KB target`);
+    const { size } = fs.statSync(file);
+    assert.ok(size > 10000, "Sharing picture must not be empty");
+    assert.ok(size < 250000, `Sharing picture (${size} bytes) should be under 250 KB`);
 
-  const metadata = await sharp(ogPath).metadata();
-  assert.strictEqual(metadata.format, "png", "OG image must be PNG format");
-  assert.strictEqual(metadata.width, 1200, "OG image width must be exactly 1200 px");
-  assert.strictEqual(metadata.height, 630, "OG image height must be exactly 630 px");
+    const metadata = await sharp(file).metadata();
+    assert.strictEqual(`image/${metadata.format}`, image.type);
+    assert.strictEqual(metadata.width, image.width);
+    assert.strictEqual(metadata.height, image.height);
+  }
+});
+
+test("the ND icon: one drawing, made into every size browsers and phones ask for", async () => {
+  const icon = fs.readFileSync("src/app/icon.svg", "utf8");
+  const tokens = fs.readFileSync("src/app/globals.css", "utf8").toUpperCase();
+  for (const [hex] of icon.matchAll(/#[0-9A-F]{6}/gi)) {
+    assert.ok(tokens.includes(hex.toUpperCase()), `${hex} must be a color of the site`);
+  }
+
+  const ico = fs.readFileSync("src/app/favicon.ico");
+  const sizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico.readUInt8(6 + 16 * i));
+  assert.deepStrictEqual(sizes, [16, 32, 48]);
+
+  const apple = await sharp("src/app/apple-icon.png").metadata();
+  assert.deepStrictEqual([apple.width, apple.height, apple.hasAlpha], [180, 180, false]);
+});
+
+test("the proxy leaves the icons alone, so they are not looked up as English pages", () => {
+  const pattern = new RegExp(`^${config.matcher[0]}$`);
+  for (const file of ["/favicon.ico", "/icon.svg", "/apple-icon.png"]) assert.doesNotMatch(file, pattern);
+  for (const page of ["/", "/projects", "/icons"]) assert.match(page, pattern);
 });
 
 test("SEO Contract Gate 10: Next.js 16 proxy rewrite, redirect, and header sanitization", () => {

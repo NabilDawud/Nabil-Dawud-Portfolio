@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Nabil Dawud</title>
+  <defs>
+    <linearGradient id="post" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B7A477"/>
+      <stop offset="1" stop-color="#94845C"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="12" y1="12" x2="28" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B7A477"/>
+      <stop offset="1" stop-color="#F1E9D2"/>
+    </linearGradient>
+    <radialGradient id="wall" cx="36" cy="46" r="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF7EA"/>
+      <stop offset=".5" stop-color="#EEDFB8"/>
+      <stop offset="1" stop-color="#B7A477"/>
+    </radialGradient>
+  </defs>
+  <rect id="tile" width="64" height="64" rx="14" fill="#090B0A"/>
+  <!-- N is a post and a beam of light; D is the wall it lights. On a 4-unit grid, so 16, 32 and 48 px stay sharp. -->
+  <g id="mark">
+    <path fill="url(#post)" d="M8 12h8v40H8z"/>
+    <path fill="url(#beam)" d="M8 12h8l20 40H23z"/>
+    <path fill="url(#wall)" d="M36 12a20 20 0 0 1 0 40z"/>
+  </g>
+</svg>

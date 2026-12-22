@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { defaultOgImages, SITE_URL } from "@/lib/seo";
+import { shareImages, SITE_URL } from "@/lib/seo";
 import {
   HeroSection,
   SelectedWorkSection,
@@ -29,7 +29,7 @@ export async function generateMetadata({
     },
     openGraph: {
       url: isAr ? `${SITE_URL}/ar` : SITE_URL,
-      images: defaultOgImages,
+      images: shareImages(isAr ? "ar" : "en"),
     },
   };
 }

@@ -126,7 +126,8 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 - **Skills, journey, certifications**: edit the JSON in `content/`. IDs must be unique. Some tests under `tests/about/` and `tests/home/` check specific entries.
 - **"What I work on"** on the home page: `src/data/focus.ts`. The projects under each item are not typed in; they come from `verifiedInProjects` in `content/skills.json`.
 - **CV**: requests arrive by email, and you approve them from there (see "CV requests" below). The PDF must not be in this repository, because it is public. `cvConfig.isAvailable` in `personal.ts` controls a public download button and stays `false`.
-- **OG image**: `public/assets/images/og-image.png`. The site URL is set in three places: `SITE_URL` in `src/lib/seo.ts`, `metadataBase` in `src/app/[locale]/layout.tsx`, and the fallback in `sitemap.ts`.
+- **ND mark, tab icon and share pictures**: the mark is drawn once, in `src/app/icon.svg`. After a change to it, the portrait or the light, run the site and then `npm run brand:pictures`; it remakes `favicon.ico`, `apple-icon.png` and `public/assets/images/share-{en,ar}.jpg`. Do not edit those by hand.
+- **Site address**: the site URL is set in three places: `SITE_URL` in `src/lib/seo.ts`, `metadataBase` in `src/app/[locale]/layout.tsx`, and the fallback in `sitemap.ts`.
 
 ## How dashboard files are read
 

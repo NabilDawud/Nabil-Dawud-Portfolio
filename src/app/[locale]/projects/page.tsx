@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { defaultOgImages, SITE_URL } from "@/lib/seo";
+import { shareImages, SITE_URL } from "@/lib/seo";
 import {
   ProjectsDirectoryContent,
   ProjectsDirectoryView,
@@ -44,7 +44,7 @@ export async function generateMetadata({
       url: isAr
         ? `${SITE_URL}/ar/projects`
         : `${SITE_URL}/projects`,
-      images: defaultOgImages,
+      images: shareImages(isAr ? "ar" : "en"),
     },
   };
 }

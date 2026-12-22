@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import React from "react";
 import type { Metadata } from "next";
-import { defaultOgImages, SITE_URL } from "@/lib/seo";
+import { shareImages, SITE_URL } from "@/lib/seo";
 import { ContactHero, ContactForm, ContactSidebar } from "@/components/contact";
 
 export async function generateMetadata({
@@ -37,7 +37,7 @@ export async function generateMetadata({
       url: isAr
         ? `${SITE_URL}/ar/contact`
         : `${SITE_URL}/contact`,
-      images: defaultOgImages,
+      images: shareImages(isAr ? "ar" : "en"),
     },
   };
 }
