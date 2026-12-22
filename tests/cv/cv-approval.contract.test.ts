@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import { createApprovalToken, verifyApprovalToken } from "@/lib/cv-approval/token";
 import {
   handleApprovalGet,
@@ -91,7 +93,7 @@ test("Token: round-trips, expires after 14 days, and rejects tampering or anothe
 test("GET shows the request and never sends, claims or fetches anything", async () => {
   const { options, sent, fetched } = setup();
   let claims = 0;
-  options.store = { claim: async () => (claims++, true), release: async () => {} };
+  options.store = { ...createMemoryStore(), claim: async () => (claims++, { state: "claimed" }) };
   const res = await get(token({ name: `<script>alert("x")</script>` }), options);
   const html = await res.text();
 
@@ -129,14 +131,100 @@ test("POST sends the PDF to the requester once", async () => {
   assert.ok(!JSON.stringify([payload.text, payload.html]).includes("files.example.com"), "PDF address stays private");
 
   const again = await post(t, options);
-  assert.strictEqual(again.status, 400);
+  assert.strictEqual(again.status, 200);
+  assert.match(await again.text(), /CV sent[\s\S]*marcus@example\.com on 22 December 2026/);
   assert.strictEqual(sent.length, 1, "second approval sends nothing");
 });
 
-test("Two simultaneous approvals send one email", async () => {
+test("A double click sends one email, and both clicks end on \"CV sent\"", async () => {
   const { options, sent } = setup();
-  await Promise.all([post(token(), options), post(token(), options)]);
+  const pages = await Promise.all([post(token(), options), post(token(), options)]);
   assert.strictEqual(sent.length, 1);
+  for (const res of pages) assert.match(await res.text(), /<h1>CV sent/);
+});
+
+test("A click during a very slow send says so, and never claims the link is dead", async () => {
+  const { options, sent } = setup({ waitMs: 0 });
+  await options.store!.claim("req-1");
+  const res = await post(token(), options);
+  assert.strictEqual(res.status, 202);
+  assert.match(await res.text(), /Still sending[\s\S]*<form method="post"/);
+  assert.strictEqual(sent.length, 0);
+});
+
+test("A CV that was sent is never reported as failed", async () => {
+  const { options, sent } = setup();
+  options.store = { ...options.store!, markSent: async () => { throw new Error("down"); } };
+  const res = await post(token(), options);
+  assert.strictEqual(res.status, 200);
+  assert.match(await res.text(), /CV sent/);
+  assert.strictEqual(sent.length, 1);
+});
+
+/** A tiny Upstash: runs SET (with NX), GET and DEL, and can lose an answer. */
+async function fakeRedis(loseFirstAnswer: boolean) {
+  const db = new Map<string, string>();
+  const ttl = new Map<string, number>();
+  let calls = 0;
+  const run = ([name, key, value, ...flags]: (string | number)[]) => {
+    const k = String(key);
+    if (/^get$/i.test(String(name))) return db.get(k) ?? null;
+    if (/^del$/i.test(String(name))) return Number(db.delete(k));
+    if (flags.some((f) => /^nx$/i.test(String(f))) && db.has(k)) return null;
+    db.set(k, String(value));
+    ttl.set(k, Number(flags.at(-1)));
+    return "OK";
+  };
+  const server = http.createServer((req, res) => {
+    let body = "";
+    req.on("data", (chunk) => (body += chunk));
+    req.on("end", () => {
+      const input = JSON.parse(body);
+      const many = req.url!.endsWith("pipeline");
+      const out = (many ? input : [input]).map((command: string[]) => ({ result: run(command) }));
+      if (loseFirstAnswer && calls++ === 0) return void req.socket.destroy();
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify(many ? out : out[0]));
+    });
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const store = getApprovalStore(
+    { UPSTASH_REDIS_REST_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, UPSTASH_REDIS_REST_TOKEN: "t" },
+    true
+  )!;
+  const close = () => {
+    server.close();
+    server.closeAllConnections();
+  };
+  return { store, ttl, close };
+}
+
+for (const lost of [false, true]) {
+  test(`Redis: sends once and remembers it${lost ? ", even when the first answer gets lost" : ""}`, async () => {
+    const { store, ttl, close } = await fakeRedis(lost);
+    try {
+      const { options, sent } = setup({ store, waitMs: 0 });
+      assert.match(await (await post(token(), options)).text(), /<h1>CV sent/);
+      assert.match(await (await post(token(), options)).text(), /on 22 December 2026/);
+      assert.strictEqual(sent.length, 1);
+      assert.deepStrictEqual([...ttl.values()], [(14 * DAY) / 1000], "remembered as long as the link works");
+    } finally {
+      close();
+    }
+  });
+}
+
+test("Redis: a send that stopped halfway frees the link after two minutes", async () => {
+  const { store, ttl, close } = await fakeRedis(false);
+  try {
+    assert.deepStrictEqual(await store.claim("req-1"), { state: "claimed" });
+    assert.deepStrictEqual(await store.claim("req-1"), { state: "sending" });
+    assert.deepStrictEqual([...ttl.values()], [120]);
+    await store.release("req-1");
+    assert.deepStrictEqual(await store.claim("req-1"), { state: "claimed" });
+  } finally {
+    close();
+  }
 });
 
 test("Arabic requests get an Arabic email", async () => {
@@ -147,18 +235,16 @@ test("Arabic requests get an Arabic email", async () => {
   assert.match(sent[0].payload.html, /dir="rtl"/);
 });
 
-test("Invalid, expired and used links get the same answer", async () => {
+test("Invalid and expired links get the same answer", async () => {
   const { options, sent } = setup();
-  const used = token();
-  await post(used, options);
   const bodies = await Promise.all([
-    post(used, options),
     post("nonsense", options),
     get("nonsense", options),
     post(token(), { ...options, now: new Date(NOW.getTime() + 15 * DAY) }),
   ].map(async (r) => { const res = await r; return [res.status, await res.text()]; }));
   for (const b of bodies) assert.deepStrictEqual(b, bodies[0]);
-  assert.strictEqual(sent.length, 1);
+  assert.strictEqual(bodies[0][0], 400);
+  assert.strictEqual(sent.length, 0);
 });
 
 test("A failure sends nothing, says so, and leaves the link usable", async () => {
@@ -178,11 +264,11 @@ test("A failure sends nothing, says so, and leaves the link usable", async () =>
     const b = setup({ pdf });
     assert.strictEqual((await post(t, b.options)).status, 502);
     assert.strictEqual(b.sent.length, 0);
-    assert.strictEqual(await b.options.store!.claim("req-1"), true, "link not used up");
+    assert.deepStrictEqual(await b.options.store!.claim("req-1"), { state: "claimed" }, "link not used up");
   }
 
   // Redis down: single use can't be guaranteed, so don't send
-  const down: ApprovalStore = { claim: async () => { throw new Error("down"); }, release: async () => {} };
+  const down: ApprovalStore = { ...createMemoryStore(), claim: async () => { throw new Error("down"); } };
   const c = setup({ store: down });
   assert.strictEqual((await post(t, c.options)).status, 502);
   assert.strictEqual(c.sent.length, 0);

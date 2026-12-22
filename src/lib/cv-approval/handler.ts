@@ -2,7 +2,8 @@
  * The page behind the "Review and approve" link in a CV request email.
  *
  * GET only shows the request: mail scanners open links on their own. The CV
- * is sent by the POST from the page's button, at most once per request.
+ * is sent by the POST from the page's button, once per request. Clicking the
+ * button again shows what happened to the first click.
  */
 import { Resend } from "resend";
 import { personalBrand } from "@/data/personal";
@@ -37,6 +38,8 @@ export interface ApprovalOptions {
   store?: ApprovalStore;
   fetch?: (url: string, init?: RequestInit) => Promise<Response>;
   resendClient?: CvEmailClient;
+  /** How long a second click waits for the first one, in milliseconds. */
+  waitMs?: number;
 }
 
 const MAX_PDF_BYTES = 10 * 1024 * 1024;
@@ -73,12 +76,12 @@ ${body}
   });
 }
 
-/** One answer for invalid, expired and used links, so it reveals nothing. */
+/** One answer for invalid and expired links, so it reveals nothing. */
 const unusableLink = () =>
   page(
     400,
     "This link can't be used",
-    "<p>It may have expired or already been approved. Nothing was sent just now. You can still reply to the request email yourself.</p>"
+    "<p>It has expired (links work for 14 days) or part of it is missing. Nothing was sent. You can still reply to the request email yourself.</p>"
   );
 
 const approveForm = (token: string, label: string) =>
@@ -86,6 +89,22 @@ const approveForm = (token: string, label: string) =>
 <input type="hidden" name="token" value="${escapeHtml(token)}">
 <button type="submit">${label}</button>
 </form>`;
+
+const sentPage = (email: string, at: Date) =>
+  page(
+    200,
+    "CV sent",
+    `<p>Your CV was sent to ${escapeHtml(email)} on ${sentAt.format(at)} (UTC). Each request gets it once, so clicking again sends nothing.</p>`
+  );
+
+const sentAt = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" });
+
+const stillSending = (token: string) =>
+  page(
+    202,
+    "Still sending",
+    `<p>An earlier click is still sending your CV. Wait two minutes, then check again. It is safe: the CV won't be sent twice.</p>${approveForm(token, "Check again")}`
+  );
 
 const sendFailed = (token: string) =>
   page(
@@ -190,8 +209,20 @@ export async function handleApprovalPost(req: Request, options: ApprovalOptions 
     store.release(claims.requestId).catch(() => console.error("CV approval: could not release the claim"));
 
   try {
-    if (!(await store.claim(claims.requestId))) return unusableLink();
+    const giveUpAt = Date.now() + (options.waitMs ?? 20000);
+    let claim = await store.claim(claims.requestId);
+    while (claim.state === "sending" && Date.now() < giveUpAt) {
+      await new Promise((done) => setTimeout(done, 500));
+      claim = await store.claim(claims.requestId);
+    }
+    if (claim.state === "sending") return stillSending(token);
+    if (claim.state === "sent") return sentPage(claims.email, claim.at);
+  } catch (err) {
+    // Without the store, sending only once can't be guaranteed.
+    return failed(err);
+  }
 
+  try {
     const resend: CvEmailClient = options.resendClient ?? new Resend(apiKey);
     const { error } = await resend.emails.send(
       {
@@ -210,5 +241,9 @@ export async function handleApprovalPost(req: Request, options: ApprovalOptions 
     return failed(err);
   }
 
-  return page(200, "CV sent", `<p>Your CV is on its way to ${escapeHtml(claims.email)}.</p>`);
+  // The CV is out, so a failure here must not look like a failed send.
+  await store
+    .markSent(claims.requestId, now)
+    .catch(() => console.error("CV approval: could not record that the CV was sent"));
+  return sentPage(claims.email, now);
 }
