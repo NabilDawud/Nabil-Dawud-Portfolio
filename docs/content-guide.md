@@ -55,6 +55,24 @@ On a deploy, the dashboard saves by committing to GitHub. Until this is set up, 
 
 ## Adding a project
 
+### From a GitHub repository
+
+```bash
+npm run project:new -- https://github.com/NabilDawud/my-repo
+```
+
+This writes an unpublished `content/projects/my-repo.json`. Add `--slug other-name` to choose the URL.
+
+- **Filled in from GitHub:** title, tagline (from the description; Arabic text goes to the Arabic field), tech stack (languages at 5% or more, plus topics it recognizes), repository link, and demo link (from the repo's website field, https only).
+- **Left for you:** everything else starts with `TODO:`, and Arabic is empty. A project can't be published while any `TODO:` is left. Check `category`, `team` and `status` too, since those are defaults.
+- **Refused:** private repositories (drafts are committed to a public repo), repositories already in the portfolio under any slug, and slugs already in use.
+
+It makes three GitHub API requests. If you hit the hourly limit, set `GITHUB_TOKEN` in your shell first.
+
+To have the case study drafted as well, ask Claude Code to "add this project: <repo-url>". The `add-project` skill (`.claude/skills/add-project/`) runs the command, reads the code, and writes both languages, leaving the project unpublished for your review.
+
+### In the dashboard or by hand
+
 1. Easiest: **Create** in the dashboard (`/keystatic` → Projects). By hand: copy an existing file in `content/projects/` to `content/projects/<new-slug>.json`; the filename must equal `slug`.
 2. Fill in every field in both languages. While `published` is `false`, empty text is allowed, so you can save a half-written draft.
 3. Set the placement fields:
@@ -100,7 +118,3 @@ Project pages show facts read from public sources. They need no editing:
 They appear on the case study (chips under the header, language bar in the tech stack section) and as a compact line on directory cards. Project pages re-render at most once a day (`revalidate = 86400`) and API responses are cached for the same period. Any failure (rate limit, timeout, repo gone) hides the signal instead of breaking the page. Code: `src/lib/github/signals.ts`, UI: `src/components/projects/ProjectSignals.tsx`. `GITHUB_TOKEN` is optional.
 
 The language bar reports GitHub's byte counts as they are. Vendored or generated files (compiled CSS, for example) can make a backend project look frontend-heavy; fix that in the repository with a `.gitattributes` entry such as `public/css/* linguist-vendored`.
-
-## Still to come
-
-- `npm run project:new -- <repo-url>` to turn a repository into a draft: phase 4.

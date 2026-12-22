@@ -111,7 +111,8 @@ The existing truth constraints in `tests/projects/data-integrity.contract.test.t
 
 1. Reads repo metadata, languages, topics, homepage and README from the GitHub API.
 2. Writes `content/projects/<slug>.json` with `published: false` and `status: "pending-verification"`. It fills in the title, the English tagline (from the description), `techStack` (from languages and topics), `links.github`, `links.liveDemo` (from the homepage) and `updatedAt`. Arabic fields stay empty, and the remaining narrative fields get `TODO` text.
-3. Refuses to overwrite an existing slug.
+3. Refuses to overwrite an existing slug, to import a repository that is already in the portfolio under another slug, and to import a private repository.
+4. The validator rejects published projects that still contain `TODO:` text.
 
 A project-level Claude skill, `.claude/skills/add-project/SKILL.md`, wraps it: run the script, read the README and code, draft the case study and the Arabic translation following `docs/content-guide.md`, and leave `published: false` so you review it in the dashboard before it goes live. Facts it can't verify become `disclaimers` or are left out.
 

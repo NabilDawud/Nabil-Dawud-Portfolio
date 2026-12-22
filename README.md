@@ -38,6 +38,7 @@ The site renders without any environment variables. Only the two email routes (`
 | `npm run dev` | Dev server |
 | `npm run build` / `npm start` | Production build / serve |
 | `npm run lint` | ESLint (`eslint-config-next`) |
+| `npm run project:new -- <repo-url>` | Create a draft project from a public GitHub repository |
 | `npm test` | All `tests/**/*.contract.test.ts` |
 | `npx tsc --noEmit` | Type check |
 
@@ -82,6 +83,7 @@ src/
     brand/ seo/          # Monogram, social icons, JSON-LD structured data
   lib/                   # seo, navigation, validators, rate limiter, client IP extraction
   lib/github/            # Live project signals: last commit, CI, languages, demo check (daily ISR)
+scripts/                 # project:new (GitHub repository to draft project)
 tests/                   # Contract tests grouped by area, plus browser QA scripts
 docs/                    # Handoff report, content guide, superpowers plans/specs
 ```

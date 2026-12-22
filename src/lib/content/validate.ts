@@ -113,6 +113,16 @@ class Checker {
     this.stringList(v.ar, `${path}.ar`);
   }
 
+  /** Published content can't keep the "TODO:" prompts `project:new` writes. */
+  noTodos(value: unknown, path: string) {
+    if (!this.strict) return;
+    if (typeof value === "string") {
+      if (/^\s*TODO:/i.test(value)) this.add(`${path} still has TODO text`);
+    } else if (typeof value === "object" && value !== null) {
+      for (const [key, v] of Object.entries(value)) this.noTodos(v, path ? `${path}.${key}` : key);
+    }
+  }
+
   noEmails(value: unknown, path: string) {
     const text = JSON.stringify(value);
     if (EMAIL_RE.test(text)) this.add(`${path} must not contain an email address`);
@@ -186,6 +196,8 @@ export function validateProject(raw: unknown, file: string): Project {
   if (raw.diagram !== null && !(PROJECT_DIAGRAMS as readonly unknown[]).includes(raw.diagram)) {
     c.add(`diagram must be null or one of ${PROJECT_DIAGRAMS.join(", ")}`);
   }
+
+  c.noTodos(raw, "");
 
   // Drafts are committed to a public repo too, so the privacy rule always applies.
   c.noEmails(raw, "project");
