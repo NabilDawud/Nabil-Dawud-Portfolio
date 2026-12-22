@@ -422,6 +422,104 @@
   }
 }
 
+/* ---------- Page not found: the circle of light is the 0 of 404 ---------- */
+
+.missing {
+  position: relative;
+  flex: 1;
+  margin-top: calc(var(--header-h) * -1);
+  overflow: clip;
+  container-type: inline-size;
+  /* The size of the digits. 4, circle and 4 together are 1.99 times as wide. */
+  --f: min((100vw - 40px) / 1.99, 46svh, 400px);
+  --top: calc(var(--header-h) + 28px);
+  padding: calc(var(--top) + var(--f) * 0.82 + 36px) 0 72px;
+}
+
+.missing-stage {
+  position: absolute;
+  inset: 0;
+  --edge: 20px;
+  --start: var(--edge);
+  --lr: calc(var(--f) * 0.375);
+  --lx: calc(var(--start) + var(--f) * 0.995);
+  --ly: calc(var(--top) + var(--f) * 0.4);
+  --ox: calc(var(--lx) + min(42cqw, 620px));
+  --oy: -260px;
+  --ang: atan2(calc(var(--lx) - var(--ox)), calc(var(--oy) - var(--ly)));
+  --dist: hypot(calc(var(--lx) - var(--ox)), calc(var(--ly) - var(--oy)));
+  --half: atan2(var(--lr), calc(var(--dist) * 0.94));
+  animation: search 2.2s cubic-bezier(0.45, 0.05, 0.2, 1) backwards;
+}
+
+/* In Arabic the digits stay in order, on the other side of the page. */
+[dir="rtl"] .missing-stage {
+  --start: calc(100cqw - var(--edge) - var(--f) * 1.99);
+  --ox: calc(var(--lx) - min(42cqw, 620px));
+  --away: -1;
+}
+
+@media (min-width: 768px) {
+  .missing {
+    --f: min((100vw - 80px) / 1.99, 46svh, 400px);
+  }
+
+  .missing-stage {
+    --edge: max(40px, 50cqw - 600px);
+  }
+}
+
+/* The lamp looks around the wall once, then stops between the digits. */
+@keyframes search {
+  0% {
+    --lx: calc(50cqw + 38cqw * var(--away, 1));
+    --ly: calc(var(--top) + var(--f) * 1.3);
+    --lr: calc(var(--f) * 0.12);
+  }
+  45% {
+    --lx: calc(50cqw + 6cqw * var(--away, 1));
+    --ly: calc(var(--top) + var(--f) * 0.9);
+    --lr: calc(var(--f) * 0.24);
+  }
+}
+
+/* Flat light on a wall: no shadow on the far side, unlike behind the portrait. */
+.missing-stage .pool {
+  background: radial-gradient(
+    circle at calc(var(--lx) + var(--lr) * var(--wx)) calc(var(--ly) - var(--lr) * 0.5),
+    var(--color-paper-light) 0,
+    var(--color-lamplight) calc(var(--lr) * 0.7),
+    var(--color-lampbeam) calc(var(--lr) * 1.6)
+  );
+  mask-image: radial-gradient(circle at var(--lx) var(--ly), #000 calc(var(--lr) - 5px), transparent var(--lr));
+}
+
+.missing-digits {
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: var(--f);
+  line-height: 1;
+  color: transparent;
+  background: radial-gradient(
+    circle at var(--lx) var(--ly),
+    var(--color-champagne-bright) calc(var(--lr) * 1.05),
+    var(--color-lampwall-dark) calc(var(--lr) * 1.75),
+    var(--color-awning-night) calc(var(--lr) * 2.75)
+  );
+  background-clip: text;
+}
+
+/* The glyph has 0.035em of air on its left side. */
+.missing-digits span {
+  position: absolute;
+  top: calc(var(--top) + var(--f) * -0.137);
+  left: calc(var(--start) - 0.035em);
+}
+
+.missing-digits span:last-child {
+  left: calc(var(--start) + 1.37em);
+}
+
 /* ---------- The empty stage above the footer ---------- */
 
 .floor {
@@ -740,6 +838,7 @@
   .spot,
   .mote,
   .beam,
+  .missing-stage,
   .ping,
   .lamp,
   .trip {
