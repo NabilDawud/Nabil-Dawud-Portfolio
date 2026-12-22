@@ -79,6 +79,22 @@ test("SEO Contract Gate 5: Inner page titles do not duplicate brand template", a
   assert.strictEqual(String(contactMeta.title).includes("| Nabil Dawud"), false);
 });
 
+test("Arabic pages have Arabic titles and descriptions, in search results and on shared links", async () => {
+  const pages = [generateHomeMetadata, generateAboutMetadata, generateProjectsMetadata, generateContactMetadata];
+  const all = await Promise.all(pages.map((page) => page({ params: Promise.resolve({ locale: "ar" }) })));
+  for (const project of getAllProjects()) {
+    all.push(await generateCaseStudyMetadata({ params: Promise.resolve({ locale: "ar", slug: project.slug }) }));
+  }
+
+  for (const meta of all) {
+    const title = typeof meta.title === "string" ? meta.title : (meta.title as { absolute: string }).absolute;
+    for (const text of [title, meta.description, meta.openGraph?.title, meta.openGraph?.description]) {
+      assert.match(String(text), /[\u0600-\u06FF]/);
+      assert.doesNotMatch(String(text), /Nabil|Dawud/);
+    }
+  }
+});
+
 test("SEO Contract Gate 6: Valid, indexable sitemap with every public route and localized alternates", () => {
   const entries = sitemap();
   assert.strictEqual(

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { shareImages, SITE_URL } from "@/lib/seo";
+import { shareImages, siteText, SITE_URL } from "@/lib/seo";
 import {
   HeroSection,
   SelectedWorkSection,
@@ -18,7 +18,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const isAr = locale === "ar";
 
+  const lang = isAr ? "ar" : "en";
+
   return {
+    title: { absolute: siteText.title[lang] },
+    description: siteText.description[lang],
     alternates: {
       canonical: isAr ? "/ar" : "/",
       languages: {
@@ -28,8 +32,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
+      title: siteText.title[lang],
+      description: siteText.description[lang],
       url: isAr ? `${SITE_URL}/ar` : SITE_URL,
-      images: shareImages(isAr ? "ar" : "en"),
+      images: shareImages(lang),
     },
   };
 }
