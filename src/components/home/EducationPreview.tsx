@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { certifications } from "@/data/certifications";
+import { getAllCertifications, getCertificateCover } from "@/data/certifications-helpers";
 import { education } from "@/data/education";
 import { useLanguage } from "@/i18n";
 import { cn, commaDash } from "@/lib/utils";
@@ -14,8 +14,10 @@ const HOME_CERTIFICATES = 4;
 export function EducationPreview() {
   const { l, locale } = useLanguage();
   const comma = locale === "ar" ? "، " : ", ";
-  const shown = certifications.slice(0, HOME_CERTIFICATES);
-  const scans = shown.some((cert) => cert.image);
+  const shown = getAllCertifications()
+    .slice(0, HOME_CERTIFICATES)
+    .map((cert) => ({ ...cert, cover: getCertificateCover(cert) }));
+  const scans = shown.some((cert) => cert.cover);
 
   return (
     <div>
@@ -36,9 +38,9 @@ export function EducationPreview() {
       <ul className={cn("mt-8 grid gap-4 lg:gap-6", scans ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2")}>
         {shown.map((cert) => (
           <li key={cert.id}>
-            {cert.image && (
+            {cert.cover && (
               <Image
-                src={cert.image}
+                src={cert.cover}
                 alt=""
                 width={700}
                 height={500}

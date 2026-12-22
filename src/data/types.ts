@@ -117,6 +117,8 @@ export interface TawjihiHighlight {
   score: number;
   displayScore: Localized;
   context: Localized;
+  /** Scan with the private details covered. */
+  document: string;
 }
 
 export interface EducationEntry {
@@ -127,6 +129,8 @@ export interface EducationEntry {
   percentage: number;
   location: Localized;
   period: Localized;
+  /** Scan of the degree in each language, with the private details covered. */
+  document: Localized;
   tawjihiHighlight?: TawjihiHighlight;
 }
 
@@ -141,7 +145,19 @@ export interface Certification {
   dateRange?: Localized;
   /** Scan of the certificate; without it the site shows the details only. */
   image?: string;
+  /** How many courses the whole program has, when it isn't finished yet. */
+  totalParts?: number;
+  /** Certificates that share this card; visitors slide through them. */
+  parts?: CertificatePart[];
   verified: boolean;
+}
+
+/** One certificate in a group, such as one course of a program. */
+export interface CertificatePart {
+  title: Localized;
+  hours?: number;
+  dateRange?: Localized;
+  image: string;
 }
 
 export interface AIWorkflowTool {

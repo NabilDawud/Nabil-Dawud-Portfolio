@@ -154,3 +154,16 @@ test("The light position is a percentage, and a storefront needs both pictures",
   expectInvalid(validProject({ diagram: "storefront", cover: picture }), /storefront/);
   assert.doesNotThrow(() => validateProject(validProject({ diagram: "storefront", cover: picture, phone: picture }), "a.json"));
 });
+
+test("validateCertifications: groups need complete certificates", () => {
+  const part = { title: { en: "A", ar: "أ" }, image: "/assets/certificates/items/0/parts/0/image.webp" };
+  const check = (over: object) =>
+    validateCertifications(
+      { items: [{ id: "g", title: part.title, issuer: part.title, verified: true, parts: [part], ...over }] },
+      "content/certifications.json"
+    );
+  assert.doesNotThrow(() => check({ totalParts: 24 }));
+  assert.throws(() => check({ parts: [{ title: part.title }] }), /items\[0\]\.parts\[0\]\.image/);
+  assert.throws(() => check({ parts: [{ ...part, title: { en: "A", ar: "" } }] }), /parts\[0\]\.title\.ar/);
+  assert.throws(() => check({ parts: [part, part], totalParts: 1 }), /totalParts is smaller/);
+});

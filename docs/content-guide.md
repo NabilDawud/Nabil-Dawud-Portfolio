@@ -24,7 +24,8 @@ Run `npm run dev` and open <http://localhost:3000/keystatic>.
 - **Profile → Skills / Journey / Certifications:** lists you can add to, reorder by dragging, and edit.
 - In development, **Save** writes straight to the files in `content/`. Refresh the site to see the change, then commit the files like any other change.
 - The dashboard can't enforce "both languages filled in" only for published projects. That rule is checked when content loads: if you publish a project with an empty Arabic field, the dev server and `next build` stop with a message such as `content/projects/x.json: title.ar must not be empty`. On Vercel the previous deploy stays live.
-- Leaving an optional field empty (period, disclaimers, journey role, certificate hours or grade) hides it on the site.
+- Leaving an optional field empty (period, disclaimers, journey role, certificate hours, grade or date) hides it on the site.
+- **Certificates from one place** (Claude, TAQAT, ProgrammingAdvices) share one card that visitors slide through. To add one: Certifications → open the group → **Group: certificates** → Add → name, date and scan → save. If the group says how many courses the whole program has, the site counts by itself: "5 of 24 courses completed".
 
 ### Turning on the dashboard in production (one-time)
 
@@ -106,7 +107,8 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 | Portrait | Profile → Portrait | PNG or WebP with a **transparent background**, about 1150 × 1050, face in the upper middle (center at about 49% across and 27% of the width down) |
 | Project, wide | Projects → Wide picture | A real screen, about 1240 × 730 |
 | Project, phone | Projects → Phone picture | A real phone screen, about 780 × 1690 |
-| Certificate | Profile → Certifications | A scan or photo, landscape. The first four in the list are on the home page, all are on the About page |
+| Certificate | Profile → Certifications | A scan or photo, landscape (7:5 fits the cards exactly). The first four in the list are on the home page, all are on the About page |
+| Degree, Tawjihi | Files in `public/assets/education/`, named in `src/data/education.ts` | Scans with the ID number, birth date, student number, verification codes and QR codes covered. Not in the dashboard |
 
 - **Uploads are public.** They are saved in a public repository and stay in its history. Cover ID numbers, phone numbers and other private details before uploading, and use demo data in screenshots.
 - **Limits:** PNG, JPG, WebP or AVIF, 4 MB at most. `next build` stops with the file name if a picture is missing or too large; on Vercel the previous deploy stays live.

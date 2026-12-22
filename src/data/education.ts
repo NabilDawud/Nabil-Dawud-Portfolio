@@ -26,6 +26,10 @@ export const education: EducationEntry = {
     en: "Graduated with Distinction",
     ar: "تخرج بمرتبة الشرف والامتياز",
   },
+  document: {
+    en: "/assets/education/degree-en.webp",
+    ar: "/assets/education/degree-ar.webp",
+  },
   tawjihiHighlight: {
     title: {
       en: "General Secondary Certificate (Tawjihi)",
@@ -40,5 +44,6 @@ export const education: EducationEntry = {
       en: "Scientific Stream — Outstanding academic standing providing foundational mathematics and analytical principles.",
       ar: "الفرع العلمي — تفوق أكاديمي بارز شكّل الأساس المتين للتفكير الرياضي والتحليلي والهندسي.",
     },
+    document: "/assets/education/tawjihi.webp",
   },
 };

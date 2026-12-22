@@ -65,8 +65,20 @@ const JOURNEY_ENTRY: Shape = {
 
 const CERTIFICATION: Shape = {
   text: ["title", "issuer", "trainingCenter", "grade", "dateRange"],
-  optional: ["trainingCenter", "hours", "grade", "dateRange", "image"],
+  optional: ["trainingCenter", "hours", "grade", "dateRange", "image", "totalParts"],
 };
+
+const CERTIFICATE_PART: Shape = {
+  text: ["title", "dateRange"],
+  optional: ["hours", "dateRange"],
+};
+
+function normalizeCertification(raw: Rec): Rec {
+  const { parts, ...cert } = normalizeRecord(raw, CERTIFICATION);
+  // Keystatic writes an empty list for a single certificate.
+  if (!Array.isArray(parts) || parts.length === 0) return cert;
+  return { ...cert, parts: parts.map((p) => (isRecord(p) ? normalizeRecord(p, CERTIFICATE_PART) : p)) };
+}
 
 const SKILL_GROUP: Shape = { text: ["title", "description"] };
 const AI_TOOL: Shape = { text: ["category", "description"], lists: ["tasks"] };
@@ -144,7 +156,7 @@ export function normalizeCertifications(raw: unknown): unknown {
   if (!isRecord(raw) || !Array.isArray(raw.items)) return raw;
   return {
     ...raw,
-    items: raw.items.map((c) => (isRecord(c) ? normalizeRecord(c, CERTIFICATION) : c)),
+    items: raw.items.map((c) => (isRecord(c) ? normalizeCertification(c) : c)),
   };
 }
 

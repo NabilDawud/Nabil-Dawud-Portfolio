@@ -3,7 +3,8 @@ import assert from "node:assert";
 import {
   getAllCertifications,
   getCertificationById,
-  getAdjacentCertification,
+  getCertificateCover,
+  getCertificateSlides,
 } from "@/data/certifications-helpers";
 import { enDictionary } from "@/i18n/dictionaries/en";
 import { arDictionary } from "@/i18n/dictionaries/ar";
@@ -30,14 +31,17 @@ test("Task 1: Certifications data helpers and dictionary contracts", () => {
   const nonExistent = getCertificationById("non-existent-id");
   assert.strictEqual(nonExistent, undefined);
 
-  // 3. getAdjacentCertification circular navigation
-  all.forEach((cert, i) => {
-    const adjacent = getAdjacentCertification(cert.id);
-    assert.strictEqual(adjacent?.next.id, all[(i + 1) % all.length].id);
-    assert.strictEqual(adjacent?.prev.id, all.at(i - 1)?.id);
-  });
-
-  assert.strictEqual(getAdjacentCertification("invalid-id"), undefined);
+  // 3. The viewer shows every document, and a group gives one slide per certificate
+  const slides = getCertificateSlides();
+  assert.strictEqual(slides.length, all.reduce((n, c) => n + (c.parts?.length ?? 1), 0));
+  assert.strictEqual(new Set(slides.map((s) => s.key)).size, slides.length);
+  for (const cert of all.filter((c) => c.parts)) {
+    const own = slides.filter((s) => s.group?.title.en === cert.title.en);
+    assert.deepStrictEqual(own.map((s) => s.image), cert.parts!.map((p) => p.image));
+    assert.deepStrictEqual(own.map((s) => s.group!.number), own.map((_, i) => i + 1));
+    assert.ok(own.every((s) => s.issuer.en === cert.issuer.en));
+    assert.strictEqual(getCertificateCover(cert), cert.parts![0].image, "the first one stands for the group");
+  }
 
   // 4. Bilingual dictionary parity for About page
   const requiredAboutKeys = [
@@ -54,6 +58,10 @@ test("Task 1: Certifications data helpers and dictionary contracts", () => {
     "tawjihiTitle",
     "tawjihiScore",
     "tawjihiContext",
+    "openFullSize",
+    "certificateNumber",
+    "certificateCount",
+    "coursesCompleted",
     "certificationsTitle",
     "certificationsSubtitle",
     "viewCertificate",

@@ -9,3 +9,8 @@ export function cn(...inputs: ClassValue[]) {
 export function commaDash(text: string, locale: "en" | "ar"): string {
   return text.replaceAll(" — ", locale === "ar" ? "، " : ", ");
 }
+
+/** Puts values into a dictionary text such as "{number} of {count}". */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key]));
+}
