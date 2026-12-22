@@ -54,7 +54,8 @@ All are server-side only. See `.env.example` for the full comments.
 | `RESEND_FROM_EMAIL` | Sender on a domain verified in Resend |
 | `CONTACT_RECEIVING_EMAIL` | Inbox that receives contact messages and CV requests |
 | `CV_APPROVAL_SECRET`, `CV_PDF_URL` | Optional. Add an approval button to CV request emails (see the content guide) |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Distributed rate limiter |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Distributed rate limiter. Both forms refuse requests without it |
+| `CRON_SECRET` | Protects `/api/keep-alive`, the daily task that stops Upstash deleting an idle free database |
 | `TRUSTED_PROXY_STRATEGY` | `vercel` \| `cloudflare` \| `standard`. Required in production; the API routes refuse requests if it is unset |
 | `NEXT_PUBLIC_SITE_URL` | Optional, overrides the base URL in `sitemap.xml` |
 | `GITHUB_TOKEN` | Optional, read-only token for live project signals (higher GitHub API limit) |
