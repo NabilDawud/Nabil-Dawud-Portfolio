@@ -12,10 +12,15 @@ test("Task 3: Selected Work contract and flagship showcases", () => {
 
   // 2. Verified 3 featured projects
   const featuredIds = ["meshwar", "masar", "apartment-marketplace"];
-  // The home grid is driven by homeOrder, in this order
+  // The home grid is driven by homeOrder; which projects hold a slot is the owner's choice
+  const home = getHomeProjects();
+  assert.ok(home.length > 0, "the home page needs at least one project");
   assert.deepStrictEqual(
-    getHomeProjects().map((p) => p.id),
-    featuredIds
+    home.map((p) => p.id),
+    projects
+      .filter((p) => p.homeOrder !== null)
+      .sort((a, b) => a.homeOrder! - b.homeOrder!)
+      .map((p) => p.id)
   );
   featuredIds.forEach((id) => {
     const proj = projects.find((p) => p.id === id);

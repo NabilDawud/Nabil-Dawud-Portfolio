@@ -146,10 +146,9 @@ test("normalizing today's content is a no-op on the rendered shapes", () => {
   });
 
   const dir = path.join(process.cwd(), "content", "projects");
-  for (const file of fs.readdirSync(dir)) {
-    const raw = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
-    const legacyProject = legacy.projects.find((p) => p.slug === raw.slug);
-    assert.ok(legacyProject, `${file} has a legacy counterpart`);
+  // Only the migrated projects have a legacy counterpart; later ones are free to exist.
+  for (const legacyProject of legacy.projects) {
+    const raw = JSON.parse(fs.readFileSync(path.join(dir, `${legacyProject.slug}.json`), "utf8"));
     const out = normalizeProject(raw) as Record<string, unknown>;
     assert.strictEqual(out.id, raw.slug);
     assert.deepStrictEqual(out.links, legacyProject.links);
