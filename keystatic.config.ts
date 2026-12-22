@@ -92,7 +92,7 @@ const projects = collection({
     }),
     homeOrder: fields.integer({
       label: "Home slot",
-      description: "1 = wide hero card, 2 = narrow card beside it, 3+ = full width. Empty = not on the home page.",
+      description: "Place on the home page, two projects in a row. 1 and 2 are the largest. Empty = not on the home page.",
     }),
     team: fields.checkbox({ label: "Team project", description: "Shows the team badge." }),
     updatedAt: fields.date({
@@ -253,7 +253,7 @@ const certifications = singleton({
         trainingCenter: localized("Training center", { description: OPTIONAL_HINT }),
         hours: fields.integer({ label: "Hours", description: "Leave empty to hide." }),
         grade: localized("Grade", { description: OPTIONAL_HINT }),
-        dateRange: localized("Dates"),
+        dateRange: localized("Dates", { description: OPTIONAL_HINT }),
         image: fields.image({
           label: "Scan of the certificate",
           description: PUBLIC_HINT,

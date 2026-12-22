@@ -112,7 +112,7 @@ test("Keystatic omits empty strings inside en/ar pairs ({} or one side missing)"
   assert.ok(!("period" in project) && !("disclaimers" in project), "empty optional pairs are dropped");
 
   const certs = normalizeCertifications({
-    items: [{ id: "c", title: { en: "C" }, grade: {}, trainingCenter: {} }],
+    items: [{ id: "c", title: { en: "C" }, grade: {}, trainingCenter: {}, dateRange: {} }],
   }) as { items: Record<string, unknown>[] };
   assert.deepStrictEqual(certs.items[0], { id: "c", title: { en: "C", ar: "" } });
 

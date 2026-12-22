@@ -9,11 +9,11 @@ import { enDictionary } from "@/i18n/dictionaries/en";
 import { arDictionary } from "@/i18n/dictionaries/ar";
 
 test("Task 1: Certifications data helpers and dictionary contracts", () => {
-  // 1. getAllCertifications returns exactly 2 verified certifications
+  // 1. The two main certificates come first, and every certificate has its own topic
   const all = getAllCertifications();
-  assert.strictEqual(all.length, 2);
   assert.strictEqual(all[0].id, "web-dev-diploma");
   assert.strictEqual(all[1].id, "bbd-backend-training");
+  assert.strictEqual(new Set(all.map((c) => c.title.en)).size, all.length);
 
   // 2. getCertificationById
   const webDev = getCertificationById("web-dev-diploma");
@@ -31,15 +31,11 @@ test("Task 1: Certifications data helpers and dictionary contracts", () => {
   assert.strictEqual(nonExistent, undefined);
 
   // 3. getAdjacentCertification circular navigation
-  const adjWebDev = getAdjacentCertification("web-dev-diploma");
-  assert.ok(adjWebDev, "Adjacent for web-dev-diploma must exist");
-  assert.strictEqual(adjWebDev.prev.id, "bbd-backend-training");
-  assert.strictEqual(adjWebDev.next.id, "bbd-backend-training");
-
-  const adjBbd = getAdjacentCertification("bbd-backend-training");
-  assert.ok(adjBbd, "Adjacent for bbd-backend-training must exist");
-  assert.strictEqual(adjBbd.prev.id, "web-dev-diploma");
-  assert.strictEqual(adjBbd.next.id, "web-dev-diploma");
+  all.forEach((cert, i) => {
+    const adjacent = getAdjacentCertification(cert.id);
+    assert.strictEqual(adjacent?.next.id, all[(i + 1) % all.length].id);
+    assert.strictEqual(adjacent?.prev.id, all.at(i - 1)?.id);
+  });
 
   assert.strictEqual(getAdjacentCertification("invalid-id"), undefined);
 

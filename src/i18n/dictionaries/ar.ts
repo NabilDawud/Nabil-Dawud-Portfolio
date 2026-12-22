@@ -233,7 +233,7 @@ export const arDictionary: Dictionary = {
     tawjihiScore: "99.1%",
     tawjihiContext: "تفوق أكاديمي في المرحلة الثانوية شكّل الأساس المتين للتفكير الرياضي والتحليلي.",
     certificationsTitle: "الشهادات والديبلومات التدريبية المعتمدة",
-    certificationsSubtitle: "وثائق مهنية معتمدة من جهات تعليمية وتطويرية رسمية.",
+    certificationsSubtitle: "كل شهادة صادرة عن الجهة التي قدّمت التدريب. افتحها لمشاهدة الوثيقة.",
     viewCertificate: "معاينة وثيقة الشهادة",
     closeLightbox: "إغلاق عارض الشهادة",
     prevCertificate: "الشهادة السابقة",

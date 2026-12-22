@@ -127,6 +127,10 @@ test("validateJourney and validateCertifications: duplicate ids and missing lang
   assert.deepStrictEqual(validateCertifications(certs, "content/certifications.json"), certs);
   const dupCerts = { items: [certs.items[0], certs.items[0]] };
   assert.throws(() => validateCertifications(dupCerts, "content/certifications.json"), /duplicate/i);
+
+  const noDate = clone(certs);
+  delete (noDate.items[0] as { dateRange?: unknown }).dateRange;
+  assert.doesNotThrow(() => validateCertifications(noDate, "content/certifications.json"), "some certificates show no date");
 });
 
 test("Pictures need an address under /assets and a description in both languages", () => {

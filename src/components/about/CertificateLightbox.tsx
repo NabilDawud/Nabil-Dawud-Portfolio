@@ -273,15 +273,17 @@ export function CertificateLightbox({
                     </div>
                   )}
 
-                  <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50 col-span-2 sm:col-span-1">
-                    <span className="text-[11px] font-mono text-sand/60 block">
-                      {t.about.dateLabel}
-                    </span>
-                    <span className="text-xs font-semibold text-ivory flex items-center gap-1 mt-0.5">
-                      <Calendar className="w-3.5 h-3.5 text-champagne shrink-0" />
-                      <span className="truncate">{l(cert.dateRange)}</span>
-                    </span>
-                  </div>
+                  {cert.dateRange && (
+                    <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50 col-span-2 sm:col-span-1">
+                      <span className="text-[11px] font-mono text-sand/60 block">
+                        {t.about.dateLabel}
+                      </span>
+                      <span className="text-xs font-semibold text-ivory flex items-center gap-1 mt-0.5">
+                        <Calendar className="w-3.5 h-3.5 text-champagne shrink-0" />
+                        <span className="truncate">{l(cert.dateRange)}</span>
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

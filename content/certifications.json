@@ -11,13 +11,13 @@
         "ar": "وزارة التربية والتعليم العالي الفلسطينية"
       },
       "trainingCenter": {
-        "en": "Al-Hims Training Center",
-        "ar": "مركز الحمص للتدريب"
+        "en": "Hams Training Center",
+        "ar": "مركز الهمص للتدريب"
       },
       "hours": 230,
       "grade": {
-        "en": "Excellent",
-        "ar": "ممتاز"
+        "en": "Exceptional",
+        "ar": "متميز"
       },
       "dateRange": {
         "en": "05 March 2023 – 17 June 2026",
@@ -38,6 +38,81 @@
       "dateRange": {
         "en": "15 July 2026",
         "ar": "15 يوليو 2026"
+      },
+      "verified": true
+    },
+    {
+      "id": "codemap-2026",
+      "title": {
+        "en": "CodeMap 2026: Software Architecture and Code Organization",
+        "ar": "برنامج CodeMap 2026: معمارية البرمجيات وتنظيم الشيفرة"
+      },
+      "issuer": {
+        "en": "TAQAT",
+        "ar": "طاقات"
+      },
+      "trainingCenter": {},
+      "hours": 144,
+      "grade": {},
+      "dateRange": {
+        "en": "10 July 2026",
+        "ar": "10 يوليو 2026"
+      },
+      "verified": true
+    },
+    {
+      "id": "ai-coding-advanced",
+      "title": {
+        "en": "AI Coding, Advanced Level",
+        "ar": "البرمجة بالذكاء الاصطناعي، المستوى المتقدم"
+      },
+      "issuer": {
+        "en": "TAQAT",
+        "ar": "طاقات"
+      },
+      "trainingCenter": {},
+      "hours": 36,
+      "grade": {},
+      "dateRange": {
+        "en": "8 November 2026",
+        "ar": "8 نوفمبر 2026"
+      },
+      "verified": true
+    },
+    {
+      "id": "claude-anthropic-api",
+      "title": {
+        "en": "Claude with the Anthropic API",
+        "ar": "بناء التطبيقات مع Claude وواجهة Anthropic API"
+      },
+      "issuer": {
+        "en": "Anthropic",
+        "ar": "شركة Anthropic"
+      },
+      "trainingCenter": {},
+      "grade": {},
+      "dateRange": {},
+      "verified": true
+    },
+    {
+      "id": "english-b2",
+      "title": {
+        "en": "English Language Course, Upper-Intermediate (B2)",
+        "ar": "دورة اللغة الإنجليزية، المستوى فوق المتوسط (B2)"
+      },
+      "issuer": {
+        "en": "International Assembly of Contemporary Teachers (IACT)",
+        "ar": "الجمعية الدولية للمعلمين المعاصرين (IACT)"
+      },
+      "trainingCenter": {},
+      "hours": 192,
+      "grade": {
+        "en": "A (95%)",
+        "ar": "A (95%)"
+      },
+      "dateRange": {
+        "en": "10 December 2025 – 27 October 2026",
+        "ar": "10 ديسمبر 2025 – 27 أكتوبر 2026"
       },
       "verified": true
     }

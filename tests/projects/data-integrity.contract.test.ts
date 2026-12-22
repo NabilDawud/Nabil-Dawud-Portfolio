@@ -3,6 +3,8 @@ import assert from "node:assert";
 import fs from "node:fs";
 import { projects } from "@/data/projects";
 import { education } from "@/data/education";
+import { certifications } from "@/data/certifications";
+import { journeyEntries } from "@/data/journey";
 
 test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
   // 1. All 5 verified projects present with exact canonical slugs
@@ -98,4 +100,16 @@ test("The degree is a Bachelor of Engineering everywhere, as on the certificate"
   for (const file of ["content/journey.json", "src/data/education.ts", "src/i18n/dictionaries/en.ts"]) {
     assert.doesNotMatch(fs.readFileSync(file, "utf8"), /B\.\s?Sc|Bachelor of Science/, file);
   }
+});
+
+test("The web diploma is described as on the certificate", () => {
+  const diploma = certifications.find((c) => c.id === "web-dev-diploma");
+  assert.deepStrictEqual(diploma?.grade, { en: "Exceptional", ar: "متميز" });
+  assert.strictEqual(diploma?.trainingCenter?.en, "Hams Training Center");
+  const entry = journeyEntries.find((e) => e.id === "web-dev-diploma-journey");
+  assert.doesNotMatch(JSON.stringify(entry), /Excellent|ممتاز|Hims|الحمص/);
+});
+
+test("No certificate or journey text contains an ID number", () => {
+  assert.doesNotMatch(JSON.stringify([certifications, journeyEntries]), /\d{8,}/);
 });

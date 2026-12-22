@@ -353,7 +353,7 @@ export function validateCertifications(raw: unknown, file: string): Certificatio
     c.localized(item, "trainingCenter", `${path}.trainingCenter`, { optional: true });
     c.number(item, "hours", `${path}.hours`, { optional: true });
     c.localized(item, "grade", `${path}.grade`, { optional: true });
-    c.localized(item, "dateRange", `${path}.dateRange`);
+    c.localized(item, "dateRange", `${path}.dateRange`, { optional: true });
     c.picture(item, "image", `${path}.image`, { optional: true });
     c.boolean(item, "verified", `${path}.verified`);
   });

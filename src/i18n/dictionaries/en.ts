@@ -231,7 +231,7 @@ export const enDictionary = {
     tawjihiScore: "99.1%",
     tawjihiContext: "Secondary academic highlight establishing foundational mathematics and analytical principles.",
     certificationsTitle: "Verified Certifications & Training Diplomas",
-    certificationsSubtitle: "Formal credentials verified by accredited educational and development bodies.",
+    certificationsSubtitle: "Each one comes from the organization that ran the training. Open it to see the document.",
     viewCertificate: "View Certificate Document",
     closeLightbox: "Close certificate viewer",
     prevCertificate: "Previous Certificate",

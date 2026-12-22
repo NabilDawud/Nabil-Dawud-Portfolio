@@ -137,7 +137,8 @@ export interface Certification {
   trainingCenter?: Localized;
   hours?: number;
   grade?: Localized;
-  dateRange: Localized;
+  /** Left out when the certificate shows no date. */
+  dateRange?: Localized;
   /** Scan of the certificate; without it the site shows the details only. */
   image?: string;
   verified: boolean;

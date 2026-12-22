@@ -54,7 +54,7 @@ export function CertificationsGallery() {
               cert.verified && (isRTL ? "معتمد" : "Verified"),
               cert.hours && `${cert.hours} ${isRTL ? "ساعة" : "Hours"}`,
               cert.grade && l(cert.grade),
-              l(cert.dateRange),
+              cert.dateRange && l(cert.dateRange),
             ].filter(Boolean) as string[];
             return (
               <li key={cert.id} className="flex flex-col rounded-[18px] bg-graphite-elevated p-6 lg:p-8">
