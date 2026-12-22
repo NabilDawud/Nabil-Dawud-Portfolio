@@ -77,6 +77,8 @@ function normalizePicture(v: unknown): unknown {
   if (!v.image) return undefined;
   const out: Rec = { ...v, alt: fillPair(v.alt ?? {}, "text") };
   if (!out.imageAr) delete out.imageAr;
+  const light = out.light;
+  if (!isRecord(light) || typeof light.x !== "number" || typeof light.y !== "number") delete out.light;
   return out;
 }
 

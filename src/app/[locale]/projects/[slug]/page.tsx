@@ -84,7 +84,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const signals = await getProjectSignals(project);
 
   return (
-    <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <main className="w-full flex-1">
       {/* The fallback is the full case study, so it is in the server HTML;
           the browser swaps in the version that reads ?from= for back links. */}
       <Suspense

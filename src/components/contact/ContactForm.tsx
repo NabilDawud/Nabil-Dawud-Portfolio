@@ -106,12 +106,12 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-border-subtle/80 bg-graphite/40 p-6 sm:p-8 space-y-6 text-start">
+    <div className="rounded-[18px] bg-graphite-elevated p-6 sm:p-10 space-y-7 text-start">
       <div>
-        <h2 className="text-xl sm:text-2xl font-semibold text-ivory tracking-tight">
+        <h2 className="font-display text-[26px] lg:text-[32px] font-bold leading-[1.3] text-ivory">
           {t.contact.formTitle}
         </h2>
-        <p className="text-xs sm:text-sm text-sand/70 mt-1">
+        <p className="text-base text-sand mt-1.5">
           {t.contact.rateLimitNotice}
         </p>
       </div>
@@ -125,10 +125,10 @@ export function ContactForm() {
         >
           <CheckCircle2 className="w-5 h-5 text-teal shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-ivory">
+            <h3 className="text-base font-semibold text-ivory">
               {t.contact.successTitle}
             </h3>
-            <p className="text-xs text-sand/90 leading-relaxed">
+            <p className="text-[15px] text-sand leading-relaxed">
               {t.contact.successMessage}
             </p>
           </div>
@@ -143,10 +143,10 @@ export function ContactForm() {
         >
           <AlertCircle className="w-5 h-5 text-coral shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-ivory">
+            <h3 className="text-base font-semibold text-ivory">
               {t.contact.errorTitle}
             </h3>
-            <p className="text-xs text-sand/90 leading-relaxed">
+            <p className="text-[15px] text-sand leading-relaxed">
               {serverErrorMessage || t.contact.errorMessage}
             </p>
           </div>
@@ -184,7 +184,7 @@ export function ContactForm() {
           <div className="space-y-2">
             <label
               htmlFor="contact-name"
-              className="block text-xs font-medium text-sand uppercase tracking-wider"
+              className="block text-[15px] font-medium text-ivory"
             >
               {t.contact.nameLabel} <span className="text-coral">*</span>
             </label>
@@ -200,17 +200,17 @@ export function ContactForm() {
               aria-invalid={!!errors.name}
               aria-describedby={errors.name ? "contact-name-error" : undefined}
               disabled={isSubmitting}
-              className={`w-full px-4 py-3 rounded-xl border bg-obsidian/60 text-ivory placeholder:text-sand/40 text-sm focus:outline-none transition-colors ${
+              className={`w-full px-4 py-3 rounded-xl border bg-obsidian text-ivory placeholder:text-sand/70 text-base transition-colors ${
                 errors.name
                   ? "border-coral focus:border-coral"
-                  : "border-border-subtle focus:border-champagne"
+                  : "border-edge focus:border-champagne"
               }`}
             />
             {errors.name && (
               <p
                 id="contact-name-error"
                 role="alert"
-                className="text-xs text-coral mt-1"
+                className="text-[15px] text-coral mt-1"
               >
                 {errors.name}
               </p>
@@ -221,7 +221,7 @@ export function ContactForm() {
           <div className="space-y-2">
             <label
               htmlFor="contact-email"
-              className="block text-xs font-medium text-sand uppercase tracking-wider"
+              className="block text-[15px] font-medium text-ivory"
             >
               {t.contact.emailLabel} <span className="text-coral">*</span>
             </label>
@@ -240,17 +240,17 @@ export function ContactForm() {
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? "contact-email-error" : undefined}
               disabled={isSubmitting}
-              className={`w-full px-4 py-3 rounded-xl border bg-obsidian/60 text-ivory placeholder:text-sand/40 text-sm focus:outline-none transition-colors ${
+              className={`w-full px-4 py-3 rounded-xl border bg-obsidian text-ivory placeholder:text-sand/70 text-base transition-colors ${
                 errors.email
                   ? "border-coral focus:border-coral"
-                  : "border-border-subtle focus:border-champagne"
+                  : "border-edge focus:border-champagne"
               }`}
             />
             {errors.email && (
               <p
                 id="contact-email-error"
                 role="alert"
-                className="text-xs text-coral mt-1"
+                className="text-[15px] text-coral mt-1"
               >
                 {errors.email}
               </p>
@@ -262,7 +262,7 @@ export function ContactForm() {
         <div className="space-y-2">
           <label
             htmlFor="contact-subject"
-            className="block text-xs font-medium text-sand uppercase tracking-wider"
+            className="block text-[15px] font-medium text-ivory"
           >
             {t.contact.subjectLabel} <span className="text-coral">*</span>
           </label>
@@ -279,17 +279,17 @@ export function ContactForm() {
               errors.subject ? "contact-subject-error" : undefined
             }
             disabled={isSubmitting}
-            className={`w-full px-4 py-3 rounded-xl border bg-obsidian/60 text-ivory placeholder:text-sand/40 text-sm focus:outline-none transition-colors ${
+            className={`w-full px-4 py-3 rounded-xl border bg-obsidian text-ivory placeholder:text-sand/70 text-base transition-colors ${
               errors.subject
                 ? "border-coral focus:border-coral"
-                : "border-border-subtle focus:border-champagne"
+                : "border-edge focus:border-champagne"
             }`}
           />
           {errors.subject && (
             <p
               id="contact-subject-error"
               role="alert"
-              className="text-xs text-coral mt-1"
+              className="text-[15px] text-coral mt-1"
             >
               {errors.subject}
             </p>
@@ -300,7 +300,7 @@ export function ContactForm() {
         <div className="space-y-2">
           <label
             htmlFor="contact-message"
-            className="block text-xs font-medium text-sand uppercase tracking-wider"
+            className="block text-[15px] font-medium text-ivory"
           >
             {t.contact.messageLabel} <span className="text-coral">*</span>
           </label>
@@ -317,17 +317,17 @@ export function ContactForm() {
               errors.message ? "contact-message-error" : undefined
             }
             disabled={isSubmitting}
-            className={`w-full px-4 py-3 rounded-xl border bg-obsidian/60 text-ivory placeholder:text-sand/40 text-sm focus:outline-none transition-colors resize-y min-h-[120px] ${
+            className={`w-full px-4 py-3 rounded-xl border bg-obsidian text-ivory placeholder:text-sand/70 text-base transition-colors resize-y min-h-[120px] ${
               errors.message
                 ? "border-coral focus:border-coral"
-                : "border-border-subtle focus:border-champagne"
+                : "border-edge focus:border-champagne"
             }`}
           />
           {errors.message && (
             <p
               id="contact-message-error"
               role="alert"
-              className="text-xs text-coral mt-1"
+              className="text-[15px] text-coral mt-1"
             >
               {errors.message}
             </p>

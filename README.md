@@ -9,7 +9,7 @@ Live: <https://nabil-dawud.vercel.app>
 | Layer | Choice |
 | --- | --- |
 | Framework | Next.js 16 (App Router, `src/proxy.ts` instead of `middleware.ts`) |
-| UI | React 19, Tailwind CSS v4 (via `@tailwindcss/turbopack`), `motion`, `lucide-react` |
+| UI | React 19, Tailwind CSS v4 (via `@tailwindcss/turbopack`), `lucide-react` |
 | Content | Validated JSON in `content/`, edited in a Keystatic dashboard at `/keystatic` (no database) |
 | i18n | Custom: `[locale]` route segment + `LanguageProvider` context + dictionaries |
 | Email | Resend (contact form and CV requests) |
@@ -80,9 +80,12 @@ src/
   i18n/                  # Locale config, LanguageProvider, UI dictionaries (en.ts / ar.ts)
   components/
     home/ about/ contact/ projects/ cv/   # Page sections
-    layout/              # Navbar, MobileNav, Footer, LanguageSwitcher
-    ui/                  # Button, Badge, SpotlightCard, MagneticButton, CustomCursor, AmbientSpotlight
-    brand/ seo/          # Monogram, social icons, JSON-LD structured data
+    light/               # The light: hero stage, beam, floor light, dust (styles in app/light.css)
+    projects/art/        # Drawings of the project tiles, picked by the content field `diagram`
+    projects/demos/      # Demos on the project pages (order, network switch)
+    layout/              # Navbar, MobileNav, Footer, LanguageSwitcher, PageHeader
+    ui/                  # Button, Badge, Container, SectionHeading, TextLink
+    seo/                 # JSON-LD structured data
   lib/                   # seo, navigation, validators, rate limiter, client IP extraction
   lib/github/            # Live project signals: last commit, CI, languages, demo check (daily ISR)
 scripts/                 # project:new (GitHub repository to draft project)

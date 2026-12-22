@@ -1,0 +1,64 @@
+{
+  "stops": {
+    "rafah_crossing": [96, 733],
+    "rafah_al_awda": [95, 649],
+    "rafah_khirbat_al_adas": [126, 598],
+    "khan_younis_morag": [149, 566],
+    "khan_younis_bani_suheila": [222, 505],
+    "khan_younis_center_jalal": [192, 508],
+    "khan_younis_al_matahen": [248, 414],
+    "deir_al_balah_qarara": [261, 384],
+    "deir_al_balah_al_baraka": [287, 340],
+    "deir_al_balah_al_nakheel": [279, 338],
+    "al_zawaida_junction": [328, 304],
+    "al_nuseirat_entrance": [365, 269],
+    "al_bureij_entrance": [387, 285],
+    "gaza_netzarim": [432, 230],
+    "gaza_kuwait_roundabout": [491, 168],
+    "gaza_al_shujaia": [526, 143],
+    "gaza_palestine_square": [506, 131],
+    "gaza_al_saraya": [485, 113],
+    "gaza_al_jundi": [475, 106],
+    "gaza_al_shifa": [467, 97],
+    "gaza_seaport": [448, 87],
+    "gaza_al_nabulsi": [398, 177],
+    "deir_al_balah_beach": [267, 352],
+    "khan_younis_mawasi": [149, 490],
+    "rafah_tal_al_sultan_coast": [39, 621],
+    "north_jabalia_camp": [569, 85],
+    "north_al_falouja": [575, 62],
+    "north_beit_lahia": [573, 41],
+    "north_beit_hanoun": [650, 53]
+  },
+  "roads": [
+    {"kind": "main", "stops": ["rafah_crossing", "rafah_al_awda", "rafah_khirbat_al_adas", "khan_younis_morag", "khan_younis_bani_suheila", "khan_younis_al_matahen", "deir_al_balah_qarara", "deir_al_balah_al_baraka", "al_zawaida_junction", "al_nuseirat_entrance", "al_bureij_entrance", "gaza_netzarim", "gaza_kuwait_roundabout", "gaza_al_shujaia", "north_jabalia_camp", "north_al_falouja", "north_beit_hanoun"]},
+    {"kind": "main", "stops": ["rafah_tal_al_sultan_coast", "khan_younis_mawasi", "deir_al_balah_beach", "gaza_al_nabulsi", "gaza_seaport"]},
+    {"kind": "side", "stops": ["gaza_seaport", "gaza_al_shifa", "gaza_al_jundi", "gaza_al_saraya", "gaza_palestine_square", "gaza_al_shujaia"]},
+    {"kind": "side", "stops": ["khan_younis_center_jalal", "khan_younis_bani_suheila"]},
+    {"kind": "side", "stops": ["deir_al_balah_al_nakheel", "deir_al_balah_al_baraka"]},
+    {"kind": "side", "stops": ["north_al_falouja", "north_beit_lahia"]}
+  ],
+  "trip": [
+    "rafah_al_awda",
+    "rafah_khirbat_al_adas",
+    "khan_younis_morag",
+    "khan_younis_bani_suheila"
+  ],
+  "vehicles": [
+    "gaza_kuwait_roundabout",
+    "khan_younis_al_matahen",
+    "gaza_al_nabulsi"
+  ],
+  "towns": [
+    {"stop": "rafah_al_awda", "name": {"en": "Rafah", "ar": "رفح"}},
+    {"stop": "khan_younis_bani_suheila", "name": {"en": "Khan Younis", "ar": "خان يونس"}},
+    {"stop": "deir_al_balah_al_baraka", "name": {"en": "Deir al-Balah", "ar": "دير البلح"}},
+    {"stop": "gaza_al_shujaia", "name": {"en": "Gaza City", "ar": "مدينة غزة"}},
+    {"stop": "north_jabalia_camp", "name": {"en": "Jabalia", "ar": "جباليا"}},
+    {"stop": "north_beit_hanoun", "name": {"en": "Beit Hanoun", "ar": "بيت حانون"}}
+  ],
+  "roadNames": [
+    {"key": "alRashid", "from": "khan_younis_mawasi", "to": "gaza_al_nabulsi", "at": 0.44, "off": 46},
+    {"key": "salahAlDin", "from": "deir_al_balah_al_baraka", "to": "gaza_kuwait_roundabout", "at": 0.8, "off": -62}
+  ]
+}

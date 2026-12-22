@@ -20,6 +20,7 @@ Bilingual (en / ar) Next.js 16 portfolio. Start with `README.md` for stack and s
 - **Truthfulness**: content is audited, and tests in `tests/projects/data-integrity.contract.test.ts` enforce wording limits. Don't invent metrics, features or links. Use `status` and `disclaimers`.
 - **Privacy**: no plaintext email or `mailto:` in client code or data.
 - **Design tokens**: colors are in `src/app/globals.css` under `@theme` (obsidian, graphite, champagne, teal, ivory, sand). Reuse them; don't add raw hex values in components.
+- **The light**: `src/app/light.css` and `src/components/light/`. One lamp, moved with CSS variables (`--lx`, `--ly`, `--lr`); project drawings are picked by the content field `diagram`, never by project ID.
 - **Motion**: respect `prefers-reduced-motion` (`tests/milestone-8/reduced-motion`).
 - **Tests**: contract tests use `node:test` + `node:assert`, are named `*.contract.test.ts`, and live under `tests/<area>/`. Write the test first for new behavior.
 - **Process**: plans and specs go in `docs/superpowers/plans/` and `docs/superpowers/specs/` as `YYYY-MM-DD-<topic>.md`.

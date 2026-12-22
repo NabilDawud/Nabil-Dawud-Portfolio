@@ -6,12 +6,12 @@ import { journeyEntries } from "@/data/journey";
 import { education } from "@/data/education";
 import { certifications } from "@/data/certifications";
 import { JourneyPreviewSection } from "@/components/home/JourneyPreviewSection";
-import { EducationPreviewSection } from "@/components/home/EducationPreviewSection";
+import { EducationPreview } from "@/components/home/EducationPreview";
 
 test("Task 4: Journey & Education contract and role integrity", () => {
   // 1. Component exports exist
   assert.strictEqual(typeof JourneyPreviewSection, "function");
-  assert.strictEqual(typeof EducationPreviewSection, "function");
+  assert.strictEqual(typeof EducationPreview, "function");
 
   // 2. Journey must separate team builds from training, no corporate employment claims
   assert.ok(journeyEntries.length >= 4);
@@ -38,17 +38,17 @@ test("Task 4: Journey & Education contract and role integrity", () => {
 
   // 5. Home Education Preview must NOT display Tawjihi 99.1% (reserved strictly for About page)
   const educationPreviewSource = fs.readFileSync(
-    path.resolve(process.cwd(), "src/components/home/EducationPreviewSection.tsx"),
+    path.resolve(process.cwd(), "src/components/home/EducationPreview.tsx"),
     "utf-8"
   );
   assert.doesNotMatch(
     educationPreviewSource,
     /99\.1%/,
-    "Home EducationPreviewSection must NOT display Tawjihi 99.1%"
+    "Home EducationPreview must NOT display Tawjihi 99.1%"
   );
   assert.doesNotMatch(
     educationPreviewSource,
     /tawjihi/i,
-    "Home EducationPreviewSection must NOT display Tawjihi"
+    "Home EducationPreview must NOT display Tawjihi"
   );
 });

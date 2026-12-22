@@ -6,7 +6,6 @@ import { personalBrand, cvConfig } from "@/data/personal";
 import { profile } from "@/data/profile";
 import { enDictionary } from "@/i18n/dictionaries/en";
 import { arDictionary } from "@/i18n/dictionaries/ar";
-import { HeroPortraitSlot } from "@/components/home/HeroPortraitSlot";
 import { HeroSection } from "@/components/home/HeroSection";
 
 test("Task 1: Hero contract and component exports", () => {
@@ -28,7 +27,6 @@ test("Task 1: Hero contract and component exports", () => {
   assert.doesNotMatch(arDictionary.hero.academicNote, /91\.44%/);
 
   // 4. Components must be functions
-  assert.strictEqual(typeof HeroPortraitSlot, "function");
   assert.strictEqual(typeof HeroSection, "function");
 
   // 5. Hero portrait asset contract

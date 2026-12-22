@@ -83,12 +83,12 @@ To have the case study drafted as well, ask Claude Code to "add this project: <r
    | --- | --- |
    | `published` | `false` keeps it out of every page, the directory, the sitemap and the static build (the URL returns 404) |
    | `order` | Position in the directory and in prev/next navigation (ascending) |
-   | `homeOrder` | Slot on the home "Selected Work" grid: `1` is the wide hero card, `2` the narrow card beside it, `3` and up are full width. Leave it out (or empty in the dashboard) to keep it off the home page. No two published projects may share a number |
-   | `featured` | Shows the "Flagship" badge |
-   | `team` | Shows the team badge. Set it when you built the project within a team |
+   | `homeOrder` | Place in the home page grid, two projects in a row. `1` and `2` are the largest. Leave it out (or empty in the dashboard) to keep it off the home page. No two published projects may share a number |
+   | `featured` | Kept in the data, but the current design does not show it |
+   | `team` | Adds "with a team" after your role on the project's tile. Set it when you built the project within a team |
    | `updatedAt` | `YYYY-MM-DD`, used as the sitemap's `lastModified` |
-   | `cover`, `phone` | A wide and a phone screenshot, both optional (see "Pictures" below) |
-   | `diagram` | `"mishwar"` renders `MishwarArchitectureDiagram`; `"none"` for none. For a new diagram, add a component and register it in `diagrams` in `src/components/projects/CaseStudyView.tsx` and in `ProjectDiagram` in `types.ts` |
+   | `cover`, `phone` | A wide and a phone screenshot, both optional (see "Pictures" below). In the wide picture, `light` (`x` and `y`, percent from the left and top) is where the circle of light starts; leave it out for the middle |
+   | `diagram` | `"none"` shows the project's pictures; this is right for almost every project. The others are drawn in code: `"mishwar"` (transit map, with a network switch on the project page), `"storefront"` (shop front, with an order to run; needs both pictures) and `"approvals"` (approval route with a stamp). For a new one, see "A new drawing or demo" below |
 
 4. Add the project's ID to `verifiedInProjects` on each skill it proves in `content/skills.json` (a test checks that these references exist).
 5. Category: one of `flagship`, `backend-api`, `fullstack`, `academic`. A new category needs `ProjectCategory` in `types.ts`, `ALLOWED_CATEGORIES` in `src/data/projects-helpers.ts`, the validator list, and filter labels in both dictionaries.
@@ -114,9 +114,17 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 - **Arabic screens:** if the app has an Arabic version, add it as "Picture for the Arabic site". Without one, the Arabic site shows the first picture.
 - **Made for you:** the gold version of a project picture, the portrait drawn with words, and its shadow are made during the build (`src/lib/pictures/`), so one upload is enough. The words are ready-made sheets in `src/assets/portrait/`.
 
+## A new drawing or demo
+
+1. Add the name to `ProjectDiagram` in `src/data/types.ts`, `PROJECT_DIAGRAMS` in `src/lib/content/validate.ts`, and the options of `diagram` in `keystatic.config.ts`.
+2. Add a scene to `SCENES` in `src/components/projects/art/ProjectArt.tsx`. It is drawn twice, in the dark (`night`) and in the light (`day`). Its `.at-…` class in `src/app/light.css` says where the light starts.
+3. Add the words on its tile to `projects.cues` in both dictionaries.
+4. Optional: a demo for the project page, in `src/components/projects/demos/`, registered in `DEMOS` in `CaseStudyView.tsx`. A demo must follow the real rules of the project.
+
 ## Editing other content
 
 - **Skills, journey, certifications**: edit the JSON in `content/`. IDs must be unique. Some tests under `tests/about/` and `tests/home/` check specific entries.
+- **"What I work on"** on the home page: `src/data/focus.ts`. The projects under each item are not typed in; they come from `verifiedInProjects` in `content/skills.json`.
 - **CV**: requests arrive by email, and you approve them from there (see "CV requests" below). The PDF must not be in this repository, because it is public. `cvConfig.isAvailable` in `personal.ts` controls a public download button and stays `false`.
 - **OG image**: `public/assets/images/og-image.png`. The site URL is set in three places: `SITE_URL` in `src/lib/seo.ts`, `metadataBase` in `src/app/[locale]/layout.tsx`, and the fallback in `sitemap.ts`.
 
@@ -135,7 +143,7 @@ Project pages show facts read from public sources. They need no editing:
 | Last commit <date> | GitHub `pushed_at` | `links.github` is a public repo |
 | Repository languages | GitHub's language byte counts (top 4 + Other) | `links.github` is a public repo |
 
-They appear on the case study (chips under the header, language bar in the tech stack section) and as a compact line on directory cards. Project pages re-render at most once a day (`revalidate = 86400`) and API responses are cached for the same period. Any failure (rate limit, timeout, repo gone) hides the signal instead of breaking the page. Code: `src/lib/github/signals.ts`, UI: `src/components/projects/ProjectSignals.tsx`. `GITHUB_TOKEN` is optional.
+They appear on the case study (a line under the header, language bar in the tech stack section) and as a short line on the tiles of the projects page. Project pages re-render at most once a day (`revalidate = 86400`) and API responses are cached for the same period. Any failure (rate limit, timeout, repo gone) hides the signal instead of breaking the page. Code: `src/lib/github/signals.ts`, UI: `src/components/projects/ProjectSignals.tsx`. `GITHUB_TOKEN` is optional.
 
 The language bar reports GitHub's byte counts as they are. Vendored or generated files (compiled CSS, for example) can make a backend project look frontend-heavy; fix that in the repository with a `.gitattributes` entry such as `public/css/* linguist-vendored`.
 

@@ -4,26 +4,22 @@ import fs from "node:fs";
 import path from "node:path";
 import * as HomeComponents from "@/components/home";
 
-test("Task 5 (Part B): Page Assembly and section anchors", () => {
-  // 1. All sections must be exported from home index
-  assert.strictEqual(typeof HomeComponents.HeroSection, "function");
-  assert.strictEqual(typeof HomeComponents.HeroPortraitSlot, "function");
-  assert.strictEqual(typeof HomeComponents.SystemMetricsRibbon, "function");
-  assert.strictEqual(typeof HomeComponents.TechnicalFocusSection, "function");
-  assert.strictEqual(typeof HomeComponents.SelectedWorkSection, "function");
-  assert.strictEqual(typeof HomeComponents.JourneyPreviewSection, "function");
-  assert.strictEqual(typeof HomeComponents.EducationPreviewSection, "function");
-  assert.strictEqual(typeof HomeComponents.ContactCtaSection, "function");
+test("The home page shows the hero, then the projects, then everything else", () => {
+  const order = ["HeroSection", "SelectedWorkSection", "TechnicalFocusSection", "JourneyPreviewSection", "ContactCtaSection"];
+  const source = fs.readFileSync(path.resolve(process.cwd(), "src/app/[locale]/page.tsx"), "utf-8");
 
-  // 2. src/app/[locale]/page.tsx must assemble all sections and define necessary anchors
-  const pageSourcePath = path.resolve(process.cwd(), "src/app/[locale]/page.tsx");
-  const pageSource = fs.readFileSync(pageSourcePath, "utf-8");
+  const positions = order.map((name) => {
+    assert.strictEqual(typeof HomeComponents[name as keyof typeof HomeComponents], "function", `${name} is exported`);
+    return source.indexOf(`<${name}`);
+  });
+  assert.ok(positions.every((p) => p > 0), "every section is on the page");
+  assert.deepStrictEqual(positions, [...positions].sort((a, b) => a - b));
+  assert.match(source, /<SelectedWorkSection\s+projects=\{getHomeProjects\(\)\}\s*\/>/);
+});
 
-  assert.match(pageSource, /<HeroSection\s*\/>/);
-  assert.match(pageSource, /<SystemMetricsRibbon\s*\/>/);
-  assert.match(pageSource, /<TechnicalFocusSection\s*\/>/);
-  assert.match(pageSource, /<SelectedWorkSection\s+projects=\{getHomeProjects\(\)\}\s*\/>/);
-  assert.match(pageSource, /<JourneyPreviewSection\s*\/>/);
-  assert.match(pageSource, /<EducationPreviewSection\s*\/>/);
-  assert.match(pageSource, /<ContactCtaSection\s*\/>/);
+test("The header links reach the sections of the home page", () => {
+  const read = (name: string) => fs.readFileSync(path.resolve(process.cwd(), `src/components/home/${name}.tsx`), "utf-8");
+  assert.match(read("SelectedWorkSection"), /id="selected-work"/);
+  assert.match(read("TechnicalFocusSection"), /id="focus"/);
+  assert.match(read("JourneyPreviewSection"), /id="journey"/);
 });

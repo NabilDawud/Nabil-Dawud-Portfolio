@@ -6,12 +6,17 @@ import {
   FilterCategory,
   filterProjectsByCategory,
   getCategoryCount,
+  getSafeBackUrl,
 } from "@/data/projects-helpers";
 import type { Project } from "@/data/types";
 import type { ProjectSignals } from "@/lib/github/signals";
 import { useLanguage } from "@/i18n";
-import { ProjectsDirectoryCard } from "./ProjectsDirectoryCard";
-import { Layers } from "lucide-react";
+import { localizePath } from "@/lib/navigation";
+import { cn } from "@/lib/utils";
+import { PageHeader } from "../layout/PageHeader";
+import { Button } from "../ui/Button";
+import { Container } from "../ui/Container";
+import { ProjectTile } from "./ProjectTile";
 
 export interface ProjectsDirectoryViewProps {
   projects: Project[];
@@ -26,15 +31,12 @@ export interface ProjectsDirectoryViewProps {
  * the Suspense fallback with "all") and in the browser via ProjectsDirectoryContent.
  */
 export function ProjectsDirectoryView({ projects, signals, activeCategory }: ProjectsDirectoryViewProps) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   const categories: FilterCategory[] = ["all", ...ALLOWED_CATEGORIES];
 
   const handleFilterChange = (category: FilterCategory) => {
-    const nextUrl =
-      category === "all"
-        ? "/projects"
-        : `/projects?category=${encodeURIComponent(category)}`;
+    const nextUrl = localizePath(getSafeBackUrl(category), locale);
     if (typeof window !== "undefined" && window.history) {
       window.history.pushState(null, "", nextUrl);
     }
@@ -58,83 +60,58 @@ export function ProjectsDirectoryView({ projects, signals, activeCategory }: Pro
   };
 
   return (
-    <div className="space-y-12">
-      {/* Catalog Header */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-champagne bg-champagne/10 border border-champagne/20">
-          <Layers className="w-3.5 h-3.5 text-champagne" />
-          <span>{t.projects.catalogBadge}</span>
-        </div>
-        <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory tracking-tight">
-          {t.projects.catalogTitle}
-        </h1>
-        <p className="text-base sm:text-lg text-sand leading-relaxed">
-          {t.projects.catalogSubtitle}
-        </p>
-      </div>
+    <>
+      <PageHeader title={t.projects.homeTitle} subtitle={t.projects.directorySubtitle} short>
+          <div role="group" aria-label={t.projects.filterLabel} className="mt-8 flex flex-wrap gap-2.5 lg:mt-11">
+            {categories
+              .filter((cat) => cat === "all" || getCategoryCount(projects, cat) > 0)
+              .map((cat) => {
+                const selected = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => handleFilterChange(cat)}
+                    className={cn(
+                      "min-h-11 cursor-pointer rounded-xl border px-4 text-[15px] font-semibold transition-colors",
+                      selected
+                        ? "border-champagne bg-champagne text-obsidian"
+                        : "border-edge bg-obsidian/60 text-ivory hover:border-champagne hover:text-champagne-bright"
+                    )}
+                  >
+                    {getLabel(cat)}{" "}
+                    <span className={cn("ms-1 font-normal", selected ? "text-obsidian" : "text-sand")}>
+                      {getCategoryCount(projects, cat)}
+                    </span>
+                  </button>
+                );
+              })}
+          </div>
+      </PageHeader>
 
-      {/* Semantic Accessible Filter Group */}
-      <div className="flex flex-col items-center gap-3">
-        <div
-          role="group"
-          aria-label={t.projects.catalogBadge}
-          className="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-graphite-elevated/70 border border-border-subtle/80 backdrop-blur-sm"
-        >
-          {categories.map((cat) => {
-            const isSelected = activeCategory === cat;
-            const count = getCategoryCount(projects, cat);
-            return (
-              <button
-                key={cat}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => handleFilterChange(cat)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
-                  isSelected
-                    ? "bg-champagne text-obsidian font-semibold shadow-md shadow-champagne/20"
-                    : "text-sand hover:text-ivory hover:bg-graphite/60"
-                }`}
-              >
-                <span>{getLabel(cat)}</span>
-                <span
-                  className={`text-[11px] font-mono px-1.5 py-0.5 rounded-md ${
-                    isSelected
-                      ? "bg-obsidian/20 text-obsidian font-bold"
-                      : "bg-graphite/70 text-sand/70 border border-border-subtle/40"
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Projects Grid */}
-      {filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredProjects.map((project) => (
-            <ProjectsDirectoryCard
-              key={project.id}
-              project={project}
-              signals={signals?.[project.slug]}
-              fromFilter={activeCategory}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16 space-y-4 rounded-2xl border border-border-subtle/60 bg-graphite/30">
-          <p className="text-sand text-base">{t.projects.noProjectsFound}</p>
-          <button
-            type="button"
-            onClick={() => handleFilterChange("all")}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-champagne text-obsidian hover:bg-champagne-bright transition-colors"
-          >
-            {t.projects.showAll}
-          </button>
-        </div>
-      )}
-    </div>
+      <Container className="pb-24 pt-4 lg:pb-36">
+        {filteredProjects.length > 0 ? (
+          <div className="grid grid-cols-1 gap-x-9 gap-y-11 md:grid-cols-2 lg:gap-y-[72px]">
+            {filteredProjects.map((project) => (
+              <ProjectTile
+                key={project.id}
+                project={project}
+                as="h2"
+                signals={signals?.[project.slug]}
+                fromFilter={activeCategory}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="py-10">
+            <p className="mb-5 text-lg text-ivory">{t.projects.noProjectsFound}</p>
+            <Button onClick={() => handleFilterChange("all")} variant="primary" size="lg">
+              {t.projects.showAll}
+            </Button>
+          </div>
+        )}
+      </Container>
+    </>
   );
 }

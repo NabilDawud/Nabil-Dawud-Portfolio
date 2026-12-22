@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert";
 import { projects } from "@/data/projects";
 import { getHomeProjects } from "@/lib/content/projects";
-import { ProjectCard } from "@/components/home/ProjectCard";
+import { ProjectTile } from "@/components/projects/ProjectTile";
 import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
 
 test("Task 3: Selected Work contract and flagship showcases", () => {
   // 1. Component exports exist
-  assert.strictEqual(typeof ProjectCard, "function");
+  assert.strictEqual(typeof ProjectTile, "function");
   assert.strictEqual(typeof SelectedWorkSection, "function");
 
   // 2. Verified 3 featured projects

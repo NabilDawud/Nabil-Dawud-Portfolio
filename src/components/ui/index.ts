@@ -1,7 +1,5 @@
-export { Button } from "./Button";
 export { Badge } from "./Badge";
-export { SpotlightCard } from "./SpotlightCard";
-export { MagneticButton } from "./MagneticButton";
-export { AmbientSpotlight } from "./AmbientSpotlight";
-export { CustomCursor } from "./CustomCursor";
-
+export { Button } from "./Button";
+export { Container } from "./Container";
+export { SectionHeading } from "./SectionHeading";
+export { TextLink } from "./TextLink";

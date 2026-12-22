@@ -36,3 +36,26 @@ Why at build time: the owner uploads one normal picture. If the gold version had
 - English and Arabic at 390, 768, 1024, 1440 and 1920 px: no sideways scrolling, no text over the face.
 - Keyboard only, reduced motion, and no JavaScript: every project link still works.
 - Frame rate while the light moves, compared with the site before the change.
+
+## Results of PR 2 (2026-12-22, production build on this machine)
+
+| Check | Result |
+| --- | --- |
+| Lint, types, build | Clean, no warnings |
+| Unit and contract tests | 148 of 148 |
+| Browser tests | 6 of 6 |
+| Sideways scrolling | None at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px on 8 pages, English and Arabic |
+| Order demo and network switch | Work in both languages; the switch works from the keyboard |
+| Keyboard | Every stop has a visible ring; a tile lights up when its link has focus |
+| Reduced motion | No animation keeps running |
+| No JavaScript | Headline, all six project links and the case study text are there |
+| Time per frame, no graphics card | At rest 17 ms (site before: 117 ms); while the light moves 133 ms (before: 133 ms) |
+
+Also changed on the way:
+
+- The project filter sent Arabic visitors to the English page. It now keeps the language.
+- The menu did not mark the current page in English. It does now.
+- About and Contact use the new header and type; their texts are the same.
+- Removed with the old design: the numbers "<120ms", "99.8%" and "100%" (nothing in the projects measured them) and the `motion` package.
+
+Not checked: real phones, Safari and Firefox.

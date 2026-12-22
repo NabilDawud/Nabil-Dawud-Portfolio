@@ -1,88 +1,59 @@
 "use client";
 
 import React from "react";
-import { ArrowRight } from "lucide-react";
-import { useLanguage } from "@/i18n";
 import type { Project } from "@/data/types";
-import { Badge } from "../ui/Badge";
-import { Button } from "../ui/Button";
-import { MagneticButton, AmbientSpotlight } from "../ui";
-import { ProjectCard } from "./ProjectCard";
+import { useLanguage } from "@/i18n";
+import { localizePath } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import { ProjectTile } from "../projects/ProjectTile";
+import { Container } from "../ui/Container";
+import { SectionHeading } from "../ui/SectionHeading";
+import { TextLink } from "../ui/TextLink";
 
 interface SelectedWorkSectionProps {
   /** Home projects in display order (see getHomeProjects). */
   projects: Project[];
 }
 
-// Bento layout by position: wide hero, narrow companion, then full-width rows.
-const SLOT_SPANS = ["lg:col-span-8", "lg:col-span-4"];
+/** Widths of the two tiles in a row; the pattern repeats after three rows. */
+const ROWS = [
+  ["lg:col-span-7", "lg:col-span-5"],
+  ["lg:col-span-6", "lg:col-span-6"],
+  ["lg:col-span-5", "lg:col-span-7"],
+];
 
 export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
-  const { t, locale, isRTL } = useLanguage();
-
+  const { t, locale } = useLanguage();
+  const alone = projects.length % 2 === 1 ? projects.length - 1 : -1;
 
   return (
-    <section
-      id="selected-work"
-      aria-labelledby="selected-work-heading"
-      className="py-20 md:py-28 relative scroll-mt-24 border-t border-border-subtle/40 overflow-hidden"
-    >
-      {/* Living Aurora & Interactive Cyber-Grid Atmosphere */}
-      <AmbientSpotlight variant="bento" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-4 mb-14 text-start">
-          <Badge variant="champagne" size="sm">
-            {t.projects.sectionBadge}
-          </Badge>
-          <h2
+    <section id="selected-work" aria-labelledby="selected-work-heading" className="scroll-mt-20 pt-10 lg:pt-16">
+      <Container>
+        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1.5 lg:mb-11">
+          <SectionHeading
             id="selected-work-heading"
-            className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ivory tracking-tight"
+            className="text-[40px] leading-[1.2] tracking-[-0.035em] text-champagne-bright md:text-[68px] md:leading-[1.08]"
           >
-            {t.projects.sectionTitle}
-          </h2>
-          <p className="text-base sm:text-lg text-sand font-normal leading-relaxed">
-            {t.projects.sectionSubtitle}
-          </p>
+            {t.projects.homeTitle}
+          </SectionHeading>
+          <p className="text-[17px] text-sand lg:text-[19px]">{t.projects.homeSubtitle}</p>
         </div>
 
-        {/* 3 Featured Projects Bento Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {projects.map((project, index) => {
-            const colSpan = SLOT_SPANS[index] ?? "lg:col-span-12";
-
-            return (
-              <div key={project.id} className={cn(colSpan, "h-full")}>
-                <ProjectCard project={project} isHero={index === 0} />
-              </div>
-            );
-          })}
+        <div className="grid grid-cols-1 gap-x-9 gap-y-11 md:grid-cols-2 lg:grid-cols-12 lg:gap-y-[72px]">
+          {projects.map((project, index) => (
+            <ProjectTile
+              key={project.id}
+              project={project}
+              size={index < 2 ? "large" : "medium"}
+              className={cn(index === alone ? "md:col-span-2 lg:col-span-12" : ROWS[Math.floor(index / 2) % ROWS.length][index % 2])}
+            />
+          ))}
         </div>
 
-        {/* View All Projects CTA Banner */}
-        <div className="mt-14 pt-10 border-t border-border-subtle/40 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-start bg-graphite/30 rounded-2xl p-6 sm:p-8 border border-border-subtle/60">
-          <div className="space-y-1">
-            <h3 className="font-display font-semibold text-lg sm:text-xl text-ivory">
-              {locale === "en"
-                ? "Looking for full case studies and architecture documentation?"
-                : "هل تبحث عن دراسات حالة متعمقة وتوثيق المعمارية البرمجية؟"}
-            </h3>
-            <p className="text-xs sm:text-sm text-sand">
-              {locale === "en"
-                ? "Explore the complete project catalog with category filters, database schemas, and API design specifications."
-                : "استعرض فهرس المشاريع الكامل مع خيارات التصفية، مخططات قواعد البيانات، وتوثيق الواجهات البرمجية."}
-            </p>
-          </div>
-
-          <MagneticButton>
-            <Button href="/projects" variant="outline" size="md" className="shrink-0 gap-2">
-              <span>{t.projects.viewAll}</span>
-              <ArrowRight className={isRTL ? "w-4 h-4 rotate-180" : "w-4 h-4"} />
-            </Button>
-          </MagneticButton>
+        <div className="mt-8 lg:mt-11">
+          <TextLink href={localizePath("/projects", locale)}>{t.projects.viewAll}</TextLink>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

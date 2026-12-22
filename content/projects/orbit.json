@@ -11,6 +11,10 @@
     "alt": {
       "en": "Orbit screens on phones: the AI planning helper, the focus timer and the welcome screen",
       "ar": "شاشات أوربت على الهواتف: مساعد التخطيط الذكي ومؤقت التركيز وشاشة الترحيب"
+    },
+    "light": {
+      "x": 62,
+      "y": 46
     }
   },
   "title": {

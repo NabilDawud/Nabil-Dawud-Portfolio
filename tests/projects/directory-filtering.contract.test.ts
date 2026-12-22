@@ -1,10 +1,7 @@
 import test from "node:test";
 import assert from "node:assert";
-import {
-  ProjectsDirectoryContent,
-  ProjectsDirectorySkeleton,
-  ProjectsDirectoryCard,
-} from "@/components/projects";
+import { ProjectTile, ProjectsDirectoryContent } from "@/components/projects";
+import { localizePath } from "@/lib/navigation";
 import {
   ALLOWED_CATEGORIES,
   filterProjectsByCategory,
@@ -20,8 +17,7 @@ const AUDITED_SLUGS = ["meshwar", "masar", "apartment-marketplace", "orbit", "un
 test("Task 2 (Step 2): Projects Directory contract and component exports", () => {
   // 1. Component exports exist
   assert.strictEqual(typeof ProjectsDirectoryContent, "function");
-  assert.strictEqual(typeof ProjectsDirectorySkeleton, "function");
-  assert.strictEqual(typeof ProjectsDirectoryCard, "function");
+  assert.strictEqual(typeof ProjectTile, "function");
 
   const all = getAllProjects();
   const audited = all.filter((p) => AUDITED_SLUGS.includes(p.slug));
@@ -62,4 +58,8 @@ test("Task 2 (Step 2): Projects Directory contract and component exports", () =>
   assert.strictEqual(getSafeBackUrl("all"), "/projects");
   assert.strictEqual(getSafeBackUrl("malicious-value"), "/projects");
   assert.strictEqual(getSafeBackUrl(null), "/projects");
+
+  // 7. The filter keeps the language (it used to drop Arabic visitors on the English page)
+  assert.strictEqual(localizePath(getSafeBackUrl("flagship"), "ar"), "/ar/projects?category=flagship");
+  assert.strictEqual(localizePath(getSafeBackUrl("all"), "ar"), "/ar/projects");
 });

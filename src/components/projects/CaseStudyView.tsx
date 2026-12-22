@@ -1,29 +1,23 @@
 "use client";
 
 import React from "react";
-import { Project } from "@/data/types";
+import type { Project, ProjectDiagram } from "@/data/types";
 import { useLanguage } from "@/i18n";
-import {
-  FileText,
-  Target,
-  Sparkles,
-  UserCheck,
-  Cpu,
-  CheckCircle2,
-  AlertTriangle,
-  Lightbulb,
-  Code2,
-  ShieldAlert,
-} from "lucide-react";
+import type { ProjectSignals } from "@/lib/github/signals";
+import { cn } from "@/lib/utils";
+import { Container } from "../ui/Container";
 import { CaseStudyHeader } from "./CaseStudyHeader";
 import { CaseStudyNav } from "./CaseStudyNav";
-import { MishwarArchitectureDiagram } from "./MishwarArchitectureDiagram";
-import type { ProjectDiagram } from "@/data/types";
-import type { ProjectSignals } from "@/lib/github/signals";
 import { LanguageBar } from "./ProjectSignals";
+import { Screens } from "./Screens";
+import { ProjectArt, hasArt } from "./art/ProjectArt";
+import { NetworkDemo } from "./demos/NetworkDemo";
+import { StorefrontDemo } from "./demos/StorefrontDemo";
 
-const diagrams: Record<ProjectDiagram, React.ComponentType> = {
-  mishwar: MishwarArchitectureDiagram,
+/** Demos picked by the content field `diagram`; other projects show their pictures. */
+const DEMOS: Partial<Record<ProjectDiagram, React.ComponentType<{ project: Project }>>> = {
+  storefront: StorefrontDemo,
+  mishwar: NetworkDemo,
 };
 
 interface CaseStudyViewProps {
@@ -32,267 +26,172 @@ interface CaseStudyViewProps {
     prev: Project | null;
     next: Project | null;
   };
-  /** `?from=` category for back links; null when server-rendering (see CaseStudyFromUrl). */
+  /** Directory filter the visitor came from (see CaseStudyFromUrl); null when server-rendering. */
   fromParam: string | null;
   signals?: ProjectSignals | null;
 }
 
-export function CaseStudyView({
-  project,
-  adjacent,
-  fromParam,
-  signals,
-}: CaseStudyViewProps) {
-  const { t, l } = useLanguage();
-  const Diagram = project.diagram ? diagrams[project.diagram] : null;
+const HEADING = "font-display text-[25px] font-bold leading-[1.3] text-balance text-ivory lg:text-[32px]";
+const BIG_HEADING =
+  "font-display text-[30px] font-bold leading-[1.2] tracking-[-0.02em] text-balance text-ivory lg:text-[46px] rtl:leading-[1.4] rtl:tracking-normal";
+
+function Showcase({ project }: { project: Project }) {
+  if (!hasArt(project)) return null;
+  if (!project.diagram && project.cover && project.phone) {
+    return (
+      <Container>
+        <Screens project={project} />
+      </Container>
+    );
+  }
+  return (
+    <Container className="tile lamp-scroll">
+      <ProjectArt project={project} sizes="(min-width: 1280px) 1200px, 100vw" className="lg:rounded-3xl" />
+    </Container>
+  );
+}
+
+/** A plain list with a line between the items. */
+function Lines({ items, className }: { items: string[]; className?: string }) {
+  return (
+    <ul className={className}>
+      {items.map((item) => (
+        <li key={item} className="border-t border-border-subtle py-3 leading-[1.65] text-ivory lg:py-4 lg:text-[17px]">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Heading on one side, content on the other. */
+function Aside({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="grid grid-cols-1 gap-x-10 gap-y-5 lg:grid-cols-[4fr_8fr]">
+      <h2 id={id} className={HEADING}>
+        {title}
+      </h2>
+      <div>{children}</div>
+    </section>
+  );
+}
+
+export function CaseStudyView({ project, adjacent, fromParam, signals }: CaseStudyViewProps) {
+  const { t, l, locale } = useLanguage();
+  const text = t.projects.caseStudy;
+  const Demo = project.diagram ? DEMOS[project.diagram] : undefined;
   const challenges = l(project.challenges);
   const lessons = l(project.lessonsLearned);
+  const notes = project.disclaimers ? l(project.disclaimers) : [];
+  // The storefront demo opens with the problem, so it is not repeated below.
+  const problemShown = project.diagram === "storefront";
 
   return (
-    <article className="space-y-16 max-w-5xl mx-auto text-start">
-      {/* 1. Header & Quick Meta */}
-      <CaseStudyHeader project={project} fromParam={fromParam} signals={signals} />
+    <article>
+      <CaseStudyHeader project={project} fromParam={fromParam} signals={signals} fadeLight={!Demo} />
+      {Demo ? <Demo project={project} /> : <Showcase project={project} />}
 
-      {/* 2. Overview & Context */}
-      <section className="space-y-4" aria-labelledby="section-overview">
-        <div className="flex items-center gap-2.5 text-champagne">
-          <FileText className="w-5 h-5 text-champagne" />
-          <h2
-            id="section-overview"
-            className="font-display font-bold text-2xl sm:text-3xl text-ivory"
-          >
-            {t.projects.caseStudy.overviewTitle}
-          </h2>
-        </div>
-        <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40">
-          <p className="text-base sm:text-lg text-sand leading-relaxed whitespace-pre-line">
+      <Container className="space-y-[68px] pt-[68px] lg:space-y-36 lg:pt-36">
+        <section aria-label={text.overviewTitle}>
+          <p className="max-w-[980px] text-xl leading-[1.7] text-ivory lg:text-[26px] lg:leading-[1.55] rtl:lg:leading-[1.7]">
             {l(project.overview)}
           </p>
+        </section>
+
+        <div className={cn("grid grid-cols-1 gap-12", !problemShown && "lg:grid-cols-2 lg:gap-20")}>
+          {!problemShown && (
+            <section aria-labelledby="problem-heading">
+              <h2 id="problem-heading" className={HEADING}>
+                {text.problemTitle}
+              </h2>
+              <p className="mt-4 leading-[1.7] text-sand lg:text-[17px]">{l(project.problem)}</p>
+            </section>
+          )}
+          <section aria-labelledby="solution-heading">
+            <h2 id="solution-heading" className={HEADING}>
+              {text.solutionTitle}
+            </h2>
+            <p className="mt-4 max-w-[860px] leading-[1.7] text-sand lg:text-[17px]">{l(project.solution)}</p>
+          </section>
         </div>
-      </section>
 
-      {/* 3. Problem & Objectives vs Engineering Solution */}
-      <section className="space-y-6" aria-labelledby="section-problem-solution">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Problem */}
-          <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-            <div className="flex items-center gap-2 text-amber-400">
-              <Target className="w-5 h-5 text-amber-400" />
-              <h3 className="font-display font-bold text-xl text-ivory">
-                {t.projects.caseStudy.problemTitle}
-              </h3>
-            </div>
-            <p className="text-sm sm:text-base text-sand leading-relaxed">
-              {l(project.problem)}
-            </p>
-          </div>
+        <Aside id="role-heading" title={text.myRoleTitle}>
+          <Lines items={l(project.verifiedHighlights)} />
+        </Aside>
 
-          {/* Solution */}
-          <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-            <div className="flex items-center gap-2 text-teal">
-              <Sparkles className="w-5 h-5 text-teal" />
-              <h3 className="font-display font-bold text-xl text-ivory">
-                {t.projects.caseStudy.solutionTitle}
-              </h3>
-            </div>
-            <p className="text-sm sm:text-base text-sand leading-relaxed">
-              {l(project.solution)}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. My Role & Personal Contributions */}
-      <section className="space-y-6" aria-labelledby="section-role">
-        <div className="flex items-center gap-2.5 text-champagne">
-          <UserCheck className="w-5 h-5 text-champagne" />
-          <h2
-            id="section-role"
-            className="font-display font-bold text-2xl sm:text-3xl text-ivory"
-          >
-            {t.projects.caseStudy.myRoleTitle}
+        <section aria-labelledby="architecture-heading">
+          <h2 id="architecture-heading" className={cn(BIG_HEADING, "mb-7 lg:mb-11")}>
+            {text.architectureTitle}
           </h2>
-        </div>
-        <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-6">
-          <div className="space-y-2">
-            <div className="text-sm font-mono text-champagne font-semibold">
-              {l(project.role)} &bull; {l(project.ownership)}
-            </div>
-          </div>
-
-          <div className="space-y-3 pt-4 border-t border-border-subtle/40">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-sand/70">
-              {t.projects.caseStudy.verifiedContributionsTitle}
-            </h4>
-            <ul className="space-y-3">
-              {l(project.verifiedHighlights).map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-ivory/90">
-                  <CheckCircle2 className="w-4 h-4 text-teal shrink-0 mt-1" />
-                  <span>{item}</span>
+          <ul className="grid grid-cols-1 gap-9 md:grid-cols-3 lg:gap-14">
+            {l(project.architectureHighlights).map((item) => {
+              const [name, ...rest] = item.split(":");
+              const detail = rest.join(":").trim();
+              return (
+                <li key={item}>
+                  {detail && (
+                    <h3 className="mb-2.5 font-display text-[21px] font-semibold leading-[1.4] text-champagne-bright">{name}</h3>
+                  )}
+                  <p className="leading-[1.7] text-sand">{detail || item}</p>
                 </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Architecture & Engineering Decisions (+ Mishwar Selective Diagram) */}
-      <section className="space-y-6" aria-labelledby="section-architecture">
-        <div className="flex items-center gap-2.5 text-champagne">
-          <Cpu className="w-5 h-5 text-champagne" />
-          <h2
-            id="section-architecture"
-            className="font-display font-bold text-2xl sm:text-3xl text-ivory"
-          >
-            {t.projects.caseStudy.architectureTitle}
-          </h2>
-        </div>
-
-        {/* Bulleted Architecture Decisions */}
-        <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-          <ul className="space-y-3">
-            {l(project.architectureHighlights).map((decision, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-ivory/90">
-                <span className="w-2 h-2 rounded-full bg-champagne shrink-0 mt-2" />
-                <span>{decision}</span>
-              </li>
-            ))}
+              );
+            })}
           </ul>
-        </div>
-
-        {/* Embedded Selective Mishwar Diagram (Mishwar Only) */}
-        {Diagram && <Diagram />}
-      </section>
-
-      {/* 6. Key Verified Features Scope */}
-      <section className="space-y-6" aria-labelledby="section-features">
-        <div className="flex items-center gap-2.5 text-teal">
-          <CheckCircle2 className="w-5 h-5 text-teal" />
-          <h2
-            id="section-features"
-            className="font-display font-bold text-2xl sm:text-3xl text-ivory"
-          >
-            {t.projects.caseStudy.verifiedFeaturesTitle}
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {l(project.keyFeatures).map((feature, idx) => (
-            <div
-              key={idx}
-              className="p-5 rounded-xl border border-border-subtle/70 bg-graphite-elevated/30 flex items-start gap-3"
-            >
-              <CheckCircle2 className="w-4 h-4 text-teal shrink-0 mt-0.5" />
-              <span className="text-sm sm:text-base text-ivory/95">{feature}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 7. Key Technical Challenges & Lessons Learned */}
-      {(challenges.length > 0 || lessons.length > 0) && (
-        <section
-          className={`grid grid-cols-1 gap-6 ${challenges.length > 0 && lessons.length > 0 ? "md:grid-cols-2" : ""}`}
-        >
-          {challenges.length > 0 && (
-            <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-              <div className="flex items-center gap-2 text-amber-400">
-                <AlertTriangle className="w-5 h-5 text-amber-400" />
-                <h3 className="font-display font-bold text-xl text-ivory">
-                  {t.projects.caseStudy.challengesTitle}
-                </h3>
-              </div>
-              <ul className="space-y-3">
-                {challenges.map((item, idx) => (
-                  <li key={idx} className="text-sm sm:text-base text-sand flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {lessons.length > 0 && (
-            <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-              <div className="flex items-center gap-2 text-teal">
-                <Lightbulb className="w-5 h-5 text-teal" />
-                <h3 className="font-display font-bold text-xl text-ivory">
-                  {t.projects.caseStudy.lessonsTitle}
-                </h3>
-              </div>
-              <ul className="space-y-3">
-                {lessons.map((item, idx) => (
-                  <li key={idx} className="text-sm sm:text-base text-sand flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-teal shrink-0 mt-2" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </section>
-      )}
 
-      {/* 8. Technology Stack */}
-      <section className="space-y-6" aria-labelledby="section-tech-stack">
-        <div className="flex items-center gap-2.5 text-champagne">
-          <Code2 className="w-5 h-5 text-champagne" />
-          <h2
-            id="section-tech-stack"
-            className="font-display font-bold text-2xl sm:text-3xl text-ivory"
-          >
-            {t.projects.caseStudy.techStackTitle}
+        <section aria-labelledby="features-heading">
+          <h2 id="features-heading" className={cn(BIG_HEADING, "mb-6 lg:mb-9")}>
+            {text.verifiedFeaturesTitle}
           </h2>
-        </div>
-        <div className="p-6 sm:p-8 rounded-2xl border border-border-subtle/80 bg-graphite/40 space-y-4">
-          <div className="flex flex-wrap gap-2.5" dir="ltr">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-mono bg-graphite-elevated text-sand border border-border-subtle/80 hover:border-champagne/40 transition-colors"
-              >
-                {tech}
-              </span>
+          <Lines items={l(project.keyFeatures)} className="grid grid-cols-1 items-start gap-x-[72px] md:grid-cols-2" />
+        </section>
+
+        {challenges.length > 0 && lessons.length > 0 ? (
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
+            {[
+              { id: "challenges-heading", title: text.challengesTitle, items: challenges },
+              { id: "lessons-heading", title: text.lessonsTitle, items: lessons },
+            ].map(({ id, title, items }) => (
+              <section key={id} aria-labelledby={id}>
+                <h2 id={id} className={cn(HEADING, "mb-5")}>
+                  {title}
+                </h2>
+                <Lines items={items} />
+              </section>
             ))}
           </div>
+        ) : (
+          (challenges.length > 0 || lessons.length > 0) && (
+            <Aside
+              id="challenges-heading"
+              title={challenges.length > 0 ? text.challengesTitle : text.lessonsTitle}
+            >
+              <Lines items={challenges.length > 0 ? challenges : lessons} />
+            </Aside>
+          )
+        )}
+
+        <Aside id="tech-heading" title={text.techStackTitle}>
+          <p className="text-lg leading-[1.7] text-ivory lg:text-xl">
+            {project.techStack.map((tech, i) => (
+              <React.Fragment key={tech}>
+                {i > 0 && (locale === "ar" ? "، " : ", ")}
+                <bdi className="sm:whitespace-nowrap">{tech}</bdi>
+              </React.Fragment>
+            ))}
+          </p>
           <LanguageBar languages={signals?.repo?.languages} />
-        </div>
-      </section>
+        </Aside>
 
-      {/* 9. Verification Boundaries & Transparency Disclaimers */}
-      {project.disclaimers && l(project.disclaimers).length > 0 && (
-        <section className="space-y-4" aria-labelledby="section-disclaimers">
-          <div className="p-6 sm:p-8 rounded-2xl border border-sand/20 bg-graphite-elevated/20 space-y-4">
-            <div className="flex items-center gap-2 text-sand/80">
-              <ShieldAlert className="w-5 h-5 text-champagne" />
-              <h3
-                id="section-disclaimers"
-                className="font-display font-semibold text-lg text-ivory"
-              >
-                {t.projects.caseStudy.disclaimerNotice}
-              </h3>
-            </div>
-            <ul className="space-y-2">
-              {l(project.disclaimers).map((note, idx) => (
-                <li
-                  key={idx}
-                  className="text-xs sm:text-sm text-sand/80 leading-relaxed flex items-start gap-2.5"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-champagne/60 shrink-0 mt-2" />
-                  <span>{note}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+        {notes.length > 0 && (
+          <Aside id="notes-heading" title={text.disclaimerNotice}>
+            <Lines items={notes} />
+          </Aside>
+        )}
 
-      {/* 10. Previous / Next Project Switcher */}
-      <CaseStudyNav
-        prevProject={adjacent.prev}
-        nextProject={adjacent.next}
-        fromParam={fromParam}
-      />
+        <CaseStudyNav prevProject={adjacent.prev} nextProject={adjacent.next} fromParam={fromParam} />
+      </Container>
+      <div className="h-20" />
     </article>
   );
 }
