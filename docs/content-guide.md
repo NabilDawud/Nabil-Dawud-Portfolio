@@ -25,7 +25,7 @@ Run `npm run dev` and open <http://localhost:3000/keystatic>.
 - In development, **Save** writes straight to the files in `content/`. Refresh the site to see the change, then commit the files like any other change.
 - The dashboard can't enforce "both languages filled in" only for published projects. That rule is checked when content loads: if you publish a project with an empty Arabic field, the dev server and `next build` stop with a message such as `content/projects/x.json: title.ar must not be empty`. On Vercel the previous deploy stays live.
 - Leaving an optional field empty (period, disclaimers, journey role, certificate hours, grade or date) hides it on the site.
-- **Certificates from one place** (Claude, TAQAT, ProgrammingAdvices) share one card that visitors slide through. To add one: Certifications → open the group → **Group: certificates** → Add → name, date and scan → save. If the group says how many courses the whole program has, the site counts by itself: "5 of 24 courses completed".
+- **Certificates from one place** (Claude, TAQAT, ProgrammingAdvices) share one card that visitors slide through. To add one: Certifications → open the group → **Group: certificates** → Add → name, date and scan → Add → Done → Save. If the group says how many courses the whole program has, the site counts by itself: "5 of 24 courses completed".
 
 ### Turning on the dashboard in production (one-time)
 
