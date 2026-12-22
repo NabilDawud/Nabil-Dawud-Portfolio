@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found",
+      title: locale === "ar" ? "المشروع غير موجود" : "Project Not Found",
     };
   }
 

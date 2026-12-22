@@ -316,11 +316,16 @@ export const enDictionary = {
       organizationMax: "Organization must be at most 100 characters",
     },
   },
+  missing: {
+    tabTitle: "Page Not Found",
+    title: "There is no page here.",
+    text: "The link may be old, or the address may have a typing mistake.",
+    projects: "See my projects",
+    home: "Go to the home page",
+  },
   common: {
     loading: "Loading...",
     error: "An unexpected error occurred.",
-    notFound: "Page Not Found",
-    backToHome: "Return to Home",
     readMore: "Learn More",
     close: "Close",
   },

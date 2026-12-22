@@ -318,11 +318,16 @@ export const arDictionary: Dictionary = {
       organizationMax: "يجب ألا تتجاوز المؤسسة 100 حرف",
     },
   },
+  missing: {
+    tabTitle: "الصفحة غير موجودة",
+    title: "لا توجد صفحة هنا.",
+    text: "قد يكون الرابط قديماً، أو في العنوان خطأ في الكتابة.",
+    projects: "شاهد مشاريعي",
+    home: "الصفحة الرئيسية",
+  },
   common: {
     loading: "جارٍ التحميل...",
     error: "حدث خطأ غير متوقع.",
-    notFound: "الصفحة غير موجودة",
-    backToHome: "العودة إلى الصفحة الرئيسية",
     readMore: "المزيد من التفاصيل",
     close: "إغلاق",
   },

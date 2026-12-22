@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isKnownPath } from "@/lib/navigation";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -23,6 +24,9 @@ export function proxy(request: NextRequest) {
   // 3. For Arabic routes (/ar or /ar/*), allow native routing to app/[locale]/*
   if (pathname === "/ar" || pathname.startsWith("/ar/")) {
     requestHeaders.set("x-locale", "ar");
+    if (!isKnownPath(pathname.slice(3) || "/")) {
+      return NextResponse.rewrite(request.nextUrl, { status: 404, request: { headers: requestHeaders } });
+    }
     return NextResponse.next({
       request: {
         headers: requestHeaders,
@@ -37,6 +41,8 @@ export function proxy(request: NextRequest) {
   requestHeaders.set("x-locale", "en");
 
   return NextResponse.rewrite(url, {
+    // app/[locale]/[...missing] draws the page; a page cannot set its own status.
+    status: isKnownPath(pathname) ? 200 : 404,
     request: {
       headers: requestHeaders,
     },
