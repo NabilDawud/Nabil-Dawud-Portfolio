@@ -2,7 +2,7 @@ import { EducationEntry } from "./types";
 
 export const education: EducationEntry = {
   degree: {
-    en: "Bachelor of Science in Computer Systems Engineering",
+    en: "Bachelor of Engineering in Computer Systems Engineering",
     ar: "بكالوريوس في هندسة أنظمة الحاسوب",
   },
   institution: {

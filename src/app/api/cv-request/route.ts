@@ -1,7 +1,10 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { extractClientIp, type ProxyTrustStrategy } from "@/lib/client-ip";
+import { buildApprovalUrl } from "@/lib/cv-approval/config";
 import { validateCVRequestPayload } from "@/lib/cv-request-validator";
+import { escapeHtml } from "@/lib/html";
 import { checkRateLimit, type IRateLimiter } from "@/lib/rate-limiter";
 
 export interface ResendSendPayload {
@@ -28,15 +31,6 @@ export interface CVRouteOptions {
   env?: Record<string, string | undefined>;
   strategy?: ProxyTrustStrategy;
   isProduction?: boolean;
-}
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
 }
 
 export async function handleCVRequestPost(
@@ -179,6 +173,20 @@ export async function handleCVRequestPost(
 
   const formattedDate = new Date().toUTCString();
 
+  // Null until CV approval is set up; the owner then replies by hand.
+  const approvalUrl = buildApprovalUrl(
+    {
+      requestId: randomUUID(),
+      name: sanitized.fullName,
+      email: sanitized.email,
+      organization: sanitized.organization,
+      locale,
+    },
+    req.url,
+    env,
+    isProd
+  );
+
   // Strict Privacy: Do NOT include IP address in email content
   const textContent = `New CV Request:
 Full Name: ${sanitized.fullName}
@@ -188,7 +196,7 @@ Purpose of Request:
 ${sanitized.purpose}
 
 Submission Date & Time: ${formattedDate}
-`;
+${approvalUrl ? `\nReview and approve (valid for 14 days, nothing is sent until you confirm):\n${approvalUrl}\n` : ""}`;
 
   const htmlContent = `
 <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; line-height: 1.6; color: #1e293b;">
@@ -200,6 +208,12 @@ Submission Date & Time: ${formattedDate}
     <strong>Purpose of Request:</strong>
     <p style="white-space: pre-wrap; margin-top: 8px;">${escapeHtml(sanitized.purpose)}</p>
   </div>
+  ${
+    approvalUrl
+      ? `<p style="margin-top: 24px;"><a href="${escapeHtml(approvalUrl)}" style="display: inline-block; padding: 12px 20px; border-radius: 8px; background-color: #0f172a; color: #ffffff; text-decoration: none; font-weight: 600;">Review and approve</a></p>
+  <p style="font-size: 12px; color: #64748b;">Valid for 14 days. Nothing is sent until you confirm on the next page.</p>`
+      : ""
+  }
   <p style="font-size: 12px; color: #64748b; margin-top: 24px;">Submission Date &amp; Time: ${escapeHtml(formattedDate)}</p>
 </div>
 `;

@@ -97,7 +97,7 @@ The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so
 ## Editing other content
 
 - **Skills, journey, certifications**: edit the JSON in `content/`. IDs must be unique. Some tests under `tests/about/` and `tests/home/` check specific entries.
-- **CV**: once the PDF is ready, put it at `public/assets/cv/nabil-dawud-cv.pdf` and set `cvConfig.isAvailable` in `personal.ts`. CV requests currently go to you by email (`/api/cv-request`), and you reply to the requester yourself.
+- **CV**: requests arrive by email, and you approve them from there (see "CV requests" below). The PDF must not be in this repository, because it is public. `cvConfig.isAvailable` in `personal.ts` controls a public download button and stays `false`.
 - **Portrait and OG image**: `public/assets/images/`. The site URL is set in three places: `SITE_URL` in `src/lib/seo.ts`, `metadataBase` in `src/app/[locale]/layout.tsx`, and the fallback in `sitemap.ts`.
 
 ## How dashboard files are read
@@ -118,3 +118,23 @@ Project pages show facts read from public sources. They need no editing:
 They appear on the case study (chips under the header, language bar in the tech stack section) and as a compact line on directory cards. Project pages re-render at most once a day (`revalidate = 86400`) and API responses are cached for the same period. Any failure (rate limit, timeout, repo gone) hides the signal instead of breaking the page. Code: `src/lib/github/signals.ts`, UI: `src/components/projects/ProjectSignals.tsx`. `GITHUB_TOKEN` is optional.
 
 The language bar reports GitHub's byte counts as they are. Vendored or generated files (compiled CSS, for example) can make a backend project look frontend-heavy; fix that in the repository with a `.gitattributes` entry such as `public/css/* linguist-vendored`.
+
+## CV requests
+
+1. A visitor fills in the "Request CV" form, and you get an email with a **Review and approve** button.
+2. The button opens a page showing who asked. Opening it sends nothing.
+3. **Approve and send** emails the PDF to them, in the language they used on the site. To decline, ignore the email.
+
+Each link works once and expires after 14 days. If sending fails, the page says so and the link keeps working. The requester sees `CONTACT_RECEIVING_EMAIL` as the reply address, so their replies reach you.
+
+### Turning it on (one-time)
+
+Until this is set up, request emails arrive without the button and you reply by hand.
+
+1. **Store the PDF privately.** In Vercel, open Storage → `portfolio-private` (a private Blob store connected to this project) → upload the PDF, then copy its URL. The file can't be opened without the store's token, which Vercel adds to the project as `BLOB_READ_WRITE_TOKEN`. Any other direct https link to a PDF also works, but anyone with such a link can open it. Maximum 10 MB. Never commit the PDF.
+2. **Create a secret:** `openssl rand -base64 48`
+3. **In Vercel** (Project Settings → Environment Variables) add `CV_PDF_URL` and `CV_APPROVAL_SECRET`, then redeploy. The existing Resend and Upstash variables are also needed. If your site isn't at the address in `src/lib/seo.ts`, set `NEXT_PUBLIC_SITE_URL`.
+4. **Resend must have a verified domain.** With its `onboarding@resend.dev` test sender, email only reaches your own address.
+5. **Test it:** request your own CV on the site and approve it.
+
+To update the CV, upload the new file and change `CV_PDF_URL`. Changing `CV_APPROVAL_SECRET` cancels every link already sent.

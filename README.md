@@ -53,6 +53,7 @@ All are server-side only. See `.env.example` for the full comments.
 | `RESEND_API_KEY` | Resend API key (secret) |
 | `RESEND_FROM_EMAIL` | Sender on a domain verified in Resend |
 | `CONTACT_RECEIVING_EMAIL` | Inbox that receives contact messages and CV requests |
+| `CV_APPROVAL_SECRET`, `CV_PDF_URL` | Optional. Add an approval button to CV request emails (see the content guide) |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Distributed rate limiter |
 | `TRUSTED_PROXY_STRATEGY` | `vercel` \| `cloudflare` \| `standard`. Required in production; the API routes refuse requests if it is unset |
 | `NEXT_PUBLIC_SITE_URL` | Optional, overrides the base URL in `sitemap.xml` |
@@ -70,7 +71,7 @@ src/
     keystatic/           # Content dashboard (own root layout, noindex, 404 in production without GitHub mode)
     api/keystatic/       # Dashboard API
     api/contact/         # Contact form -> Resend (honeypot, size guard, rate limit)
-    api/cv-request/      # CV request -> Resend email to the owner, who replies to the requester by hand
+    api/cv-request/      # CV request -> email to the owner; approve/ sends the CV after they confirm
     robots.ts, sitemap.ts
   proxy.ts               # Locale routing: "/" is English (rewritten to /en), "/ar/*" is Arabic, "/en/*" redirects to clean URLs
   data/                  # Types, facades over content/, plus personal.ts and education.ts
