@@ -27,7 +27,6 @@ export const arDictionary: Dictionary = {
     requestCv: "طلب السيرة الذاتية",
     letsConnect: "لنتواصل معاً",
     location: "غزة، فلسطين",
-    portraitAlt: "صورة شخصية للمهندس نبيل داود",
     floatingBadges: {
       latency: "<120ms زمن الاستجابة",
       security: "عزل أمني للبيانات",
@@ -94,7 +93,7 @@ export const arDictionary: Dictionary = {
       liveNote: "بيانات حية من GitHub ورابط النسخة التجريبية، تُحدَّث يومياً.",
     },
     demoUnavailable: "المعاينة غير متاحة حالياً",
-    repoPrivate: "المستودع قيد تأكيد الإتاحة العامة",
+    repoPrivate: "المستودع غير متاح للعامة",
     filters: {
       all: "كافة المشاريع",
       flagship: "مشاريع ريادية",

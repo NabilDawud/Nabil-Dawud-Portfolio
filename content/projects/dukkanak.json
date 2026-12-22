@@ -1,0 +1,137 @@
+{
+  "slug": "dukkanak",
+  "published": true,
+  "order": 1,
+  "homeOrder": 1,
+  "team": false,
+  "updatedAt": "2026-12-22",
+  "diagram": "none",
+  "cover": {
+    "image": "/assets/projects/dukkanak/cover/image.webp",
+    "alt": {
+      "en": "The Rimawi Bakery store on Dukkanak, showing breads and sweets with prices",
+      "ar": "متجر مخبز الريماوي على دكّانك مع المخبوزات والحلويات وأسعارها"
+    }
+  },
+  "phone": {
+    "image": "/assets/projects/dukkanak/phone/image.webp",
+    "alt": {
+      "en": "The same store on a phone, in Arabic",
+      "ar": "المتجر نفسه على الهاتف"
+    }
+  },
+  "title": {
+    "en": "Dukkanak",
+    "ar": "دكّانك"
+  },
+  "tagline": {
+    "en": "An online storefront for every small shop in Gaza.",
+    "ar": "متجر إلكتروني مستقل لكل محل صغير ومشروع منزلي في غزة."
+  },
+  "category": "flagship",
+  "ownership": {
+    "en": "Independent Build (AI-assisted engineering workflow)",
+    "ar": "بناء مستقل (بالاستعانة بأدوات هندسة البرمجيات بالذكاء الاصطناعي)"
+  },
+  "role": {
+    "en": "Founder and sole developer",
+    "ar": "المؤسس والمطور الوحيد"
+  },
+  "featured": true,
+  "status": "verified-demo",
+  "links": {
+    "liveDemo": "https://preview.na-bil.app"
+  },
+  "techStack": [
+    "Laravel 13",
+    "PHP 8.4",
+    "React 19",
+    "TypeScript",
+    "Inertia.js",
+    "PostgreSQL 17",
+    "Tailwind CSS",
+    "Laravel Reverb",
+    "Pest",
+    "GitHub Actions"
+  ],
+  "keyFeatures": {
+    "en": [
+      "Public store directory with search, categories and sorting",
+      "One cart per store, kept when a guest signs in",
+      "Checkout by bank transfer with receipt upload",
+      "Products with one attribute, such as size or flavour, each with its own price and stock",
+      "Sales dashboard, private order notes and live notifications",
+      "Append-only audit log of sensitive actions"
+    ],
+    "ar": [
+      "دليل عام للمتاجر مع البحث والتصنيفات والترتيب",
+      "سلة لكل متجر تبقى محفوظة عند تسجيل دخول الزائر",
+      "إتمام الطلب بالتحويل البنكي مع رفع الإيصال",
+      "منتجات بخاصية واحدة كالحجم أو النكهة، لكل خيار سعره ومخزونه",
+      "لوحة مبيعات وملاحظات خاصة على الطلب وإشعارات فورية",
+      "سجل تدقيق للإجراءات الحساسة لا يقبل التعديل"
+    ]
+  },
+  "verifiedHighlights": {
+    "en": [
+      "Designed and built the whole platform: customer storefronts, merchant dashboard and platform admin",
+      "Staff accounts with 6 editable role templates and custom roles, limited to one store",
+      "Private bank-transfer receipts, shown only to people who are allowed to see them",
+      "1,880+ automated tests that run in CI"
+    ],
+    "ar": [
+      "تصميم المنصة وبناؤها بالكامل: واجهات المتاجر، ولوحة التاجر، وإدارة المنصة",
+      "حسابات للموظفين مع 6 قوالب أدوار قابلة للتعديل وأدوار مخصصة، ضمن متجر واحد فقط",
+      "إيصالات تحويل خاصة لا يراها إلا المخوّلون بذلك",
+      "أكثر من 1,880 اختباراً آلياً تعمل ضمن CI"
+    ]
+  },
+  "architectureHighlights": {
+    "en": [
+      "One application, clear parts: A modular monolith split into Store, Catalog, Cart, Order, Payment and Identity, so orders and stock can share one database transaction",
+      "Money without rounding: Prices are stored as whole agorot, never as decimals, and copied onto the order when it is placed",
+      "Built for one server: Queues, sessions and data all run on PostgreSQL, with live notifications through Laravel Reverb"
+    ],
+    "ar": [
+      "تطبيق واحد بأجزاء واضحة: تطبيق متكامل مقسّم إلى المتجر والكتالوج والسلة والطلب والدفع والهوية، ليشترك الطلب والمخزون في معاملة واحدة",
+      "أموال بلا أخطاء تقريب: تُحفظ الأسعار بالأغورة كأعداد صحيحة، وتُنسخ إلى الطلب لحظة إنشائه",
+      "مصمم ليعمل على خادم واحد: الطوابير والجلسات والبيانات كلها على PostgreSQL، مع إشعارات فورية عبر Laravel Reverb"
+    ]
+  },
+  "overview": {
+    "en": "Dukkanak gives each merchant their own Arabic-first storefront, one place to manage products and orders, and a clear way to check bank-transfer receipts. Every cart and every order belongs to exactly one store. The platform never handles money: customers pay the store directly, and the store confirms that the payment arrived.",
+    "ar": "تمنح دكّانك كل تاجر متجراً مستقلاً بالعربية أولاً، ومكاناً واحداً لإدارة المنتجات والطلبات، وطريقة واضحة للتحقق من إيصالات التحويل البنكي. كل سلة وكل طلب يخصّان متجراً واحداً فقط. المنصة لا تتعامل مع الأموال أبداً: يدفع العميل للمتجر مباشرة، والمتجر يؤكد وصول الدفعة."
+  },
+  "problem": {
+    "en": "Small sellers in Gaza run their business through Facebook, Instagram and WhatsApp. Prices get asked again and again, orders and transfer screenshots get lost in chat threads, and stock is counted by hand. New shops are hard to find beyond their followers.",
+    "ar": "يدير أصحاب المحلات الصغيرة في غزة أعمالهم عبر فيسبوك وإنستغرام وواتساب. تتكرر الأسئلة عن الأسعار، وتضيع الطلبات وصور التحويلات بين المحادثات، ويُحسب المخزون يدوياً، ويصعب العثور على المتاجر الجديدة خارج دائرة متابعيها."
+  },
+  "solution": {
+    "en": "A Laravel application where each store has its own address, catalogue, staff and orders. The order, its payment, its stock and its refund are tracked separately, so one never has to be guessed from another. Stock is reserved in a PostgreSQL transaction when the order is placed.",
+    "ar": "تطبيق Laravel لكل متجر فيه عنوانه وكتالوجه وموظفوه وطلباته. تُتابَع حالة الطلب والدفع والمخزون والاسترداد كلٌّ على حدة، فلا تُستنتج حالة من أخرى. ويُحجز المخزون داخل معاملة PostgreSQL لحظة إنشاء الطلب."
+  },
+  "challenges": {
+    "en": [
+      "Never selling the last item twice when two customers check out at the same moment",
+      "Putting stock back exactly once, whether an order is cancelled, rejected or returned",
+      "Keeping every store's orders and receipts invisible to every other store"
+    ],
+    "ar": [
+      "عدم بيع آخر قطعة مرتين عندما يشتري عميلان في اللحظة نفسها",
+      "إعادة المخزون مرة واحدة فقط سواء أُلغي الطلب أو رُفض أو أُرجع",
+      "إبقاء طلبات كل متجر وإيصالاته غير مرئية لأي متجر آخر"
+    ]
+  },
+  "lessonsLearned": {
+    "en": [],
+    "ar": []
+  },
+  "disclaimers": {
+    "en": [
+      "The code is in a private repository, so there is no GitHub link. The live link opens a preview version."
+    ],
+    "ar": [
+      "الشيفرة في مستودع خاص، لذلك لا يوجد رابط GitHub. الرابط الحي يفتح نسخة تجريبية."
+    ]
+  }
+}

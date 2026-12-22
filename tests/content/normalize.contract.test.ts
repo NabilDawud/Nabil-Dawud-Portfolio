@@ -171,3 +171,16 @@ test("A draft exactly as the dashboard saved it loads; publishing it unfinished 
     /draft\.json.*title\.ar must not be empty/
   );
 });
+
+test("A picture nobody uploaded is dropped; an uploaded one keeps its description", () => {
+  const out = normalizeProject({
+    slug: "p",
+    cover: { alt: {} },
+    phone: { image: "/assets/projects/p/phone/image.png", imageAr: null, alt: { en: "A phone" } },
+  }) as Record<string, unknown>;
+  assert.ok(!("cover" in out));
+  assert.deepStrictEqual(out.phone, { image: "/assets/projects/p/phone/image.png", alt: { en: "A phone", ar: "" } });
+
+  const certs = normalizeCertifications({ items: [{ id: "c", image: null }] }) as { items: Record<string, unknown>[] };
+  assert.ok(!("image" in certs.items[0]));
+});

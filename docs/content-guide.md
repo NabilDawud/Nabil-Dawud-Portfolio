@@ -7,7 +7,8 @@ Site content lives in JSON files under `content/`. They are validated every time
 | `content/projects/<slug>.json` | One project and its full case study per file | `src/lib/content/projects.ts` (server only) |
 | `content/skills.json` | `{ groups, aiWorkflowTools }` | `src/data/skills.ts` |
 | `content/journey.json` | `{ entries }`: experience, programs, education timeline | `src/data/journey.ts` |
-| `content/certifications.json` | `{ items }` (images are placeholders for now) | `src/data/certifications.ts` |
+| `content/certifications.json` | `{ items }`, each with an optional scan | `src/data/certifications.ts` |
+| `content/profile.json` | The portrait and its description | `src/data/profile.ts` |
 | `src/data/education.ts` | Degree and Tawjihi highlight (still TypeScript) | |
 | `src/data/personal.ts` | Name, title, headline, socials, `cvConfig` (still TypeScript) | |
 | `src/data/types.ts` | Schemas for all of the above | |
@@ -19,6 +20,7 @@ Validation rules are in `src/lib/content/validate.ts`. Interface text (button la
 Run `npm run dev` and open <http://localhost:3000/keystatic>.
 
 - **Work → Projects:** one entry per project. **Create** adds a new project as a draft (`Published` unchecked). Fields are laid out with English and Arabic side by side.
+- **Profile → Portrait:** the photo on the home page (see "Pictures" below).
 - **Profile → Skills / Journey / Certifications:** lists you can add to, reorder by dragging, and edit.
 - In development, **Save** writes straight to the files in `content/`. Refresh the site to see the change, then commit the files like any other change.
 - The dashboard can't enforce "both languages filled in" only for published projects. That rule is checked when content loads: if you publish a project with an empty Arabic field, the dev server and `next build` stop with a message such as `content/projects/x.json: title.ar must not be empty`. On Vercel the previous deploy stays live.
@@ -85,6 +87,7 @@ To have the case study drafted as well, ask Claude Code to "add this project: <r
    | `featured` | Shows the "Flagship" badge |
    | `team` | Shows the team badge. Set it when you built the project within a team |
    | `updatedAt` | `YYYY-MM-DD`, used as the sitemap's `lastModified` |
+   | `cover`, `phone` | A wide and a phone screenshot, both optional (see "Pictures" below) |
    | `diagram` | `"mishwar"` renders `MishwarArchitectureDiagram`; `"none"` for none. For a new diagram, add a component and register it in `diagrams` in `src/components/projects/CaseStudyView.tsx` and in `ProjectDiagram` in `types.ts` |
 
 4. Add the project's ID to `verifiedInProjects` on each skill it proves in `content/skills.json` (a test checks that these references exist).
@@ -94,11 +97,28 @@ To have the case study drafted as well, ask Claude Code to "add this project: <r
 
 The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so a new project doesn't break them. The two manual QA scripts `tests/browser-qa-projects.mjs` and `tests/browser-qa-milestone-8.mjs` still expect 5 cards; update them when you add a project.
 
+## Pictures
+
+Change pictures in the dashboard. Each upload is saved with the content and appears after the next deploy.
+
+| Picture | Where | What to upload |
+| --- | --- | --- |
+| Portrait | Profile → Portrait | PNG or WebP with a **transparent background**, about 1150 × 1050, face in the upper middle (center at about 49% across and 27% of the width down) |
+| Project, wide | Projects → Wide picture | A real screen, about 1240 × 730 |
+| Project, phone | Projects → Phone picture | A real phone screen, about 780 × 1690 |
+| Certificate | Profile → Certifications | A scan or photo |
+
+- **Uploads are public.** They are saved in a public repository and stay in its history. Cover ID numbers, phone numbers and other private details before uploading, and use demo data in screenshots.
+- **Limits:** PNG, JPG, WebP or AVIF, 4 MB at most. `next build` stops with the file name if a picture is missing or too large; on Vercel the previous deploy stays live.
+- **Description:** one sentence in both languages for people who can't see the picture. A certificate uses its title.
+- **Arabic screens:** if the app has an Arabic version, add it as "Picture for the Arabic site". Without one, the Arabic site shows the first picture.
+- **Made for you:** the gold version of a project picture, the portrait drawn with words, and its shadow are made during the build (`src/lib/pictures/`), so one upload is enough. The words are ready-made sheets in `src/assets/portrait/`.
+
 ## Editing other content
 
 - **Skills, journey, certifications**: edit the JSON in `content/`. IDs must be unique. Some tests under `tests/about/` and `tests/home/` check specific entries.
 - **CV**: requests arrive by email, and you approve them from there (see "CV requests" below). The PDF must not be in this repository, because it is public. `cvConfig.isAvailable` in `personal.ts` controls a public download button and stays `false`.
-- **Portrait and OG image**: `public/assets/images/`. The site URL is set in three places: `SITE_URL` in `src/lib/seo.ts`, `metadataBase` in `src/app/[locale]/layout.tsx`, and the fallback in `sitemap.ts`.
+- **OG image**: `public/assets/images/og-image.png`. The site URL is set in three places: `SITE_URL` in `src/lib/seo.ts`, `metadataBase` in `src/app/[locale]/layout.tsx`, and the fallback in `sitemap.ts`.
 
 ## How dashboard files are read
 

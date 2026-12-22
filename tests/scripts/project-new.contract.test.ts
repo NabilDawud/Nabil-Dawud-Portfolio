@@ -66,7 +66,8 @@ test("A repo becomes a hidden draft filled only with facts GitHub reports", asyn
   assert.strictEqual(raw.status, "pending-verification");
   assert.strictEqual(raw.featured, false);
   assert.strictEqual(raw.updatedAt, "2026-12-22");
-  assert.strictEqual(raw.order, 4, "goes after the last existing project (order 3)");
+  const existing = JSON.parse(fs.readFileSync(path.join(dir, "apartment-marketplace.json"), "utf8"));
+  assert.strictEqual(raw.order, existing.order + 1, "goes after the last existing project");
   assert.ok(!("homeOrder" in raw), "never placed on the home page by itself");
   assert.strictEqual(raw.title.en, "Clinic Booking System", "README heading");
   assert.strictEqual(raw.tagline.en, "Appointment booking for clinics");

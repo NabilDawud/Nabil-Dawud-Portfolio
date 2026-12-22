@@ -1,0 +1,9 @@
+{
+  "portrait": {
+    "image": "/assets/profile/portrait/image.webp",
+    "alt": {
+      "en": "Portrait of Nabil Dawud, Software Engineer",
+      "ar": "صورة شخصية للمهندس نبيل داود"
+    }
+  }
+}

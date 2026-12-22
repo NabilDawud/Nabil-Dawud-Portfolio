@@ -1,11 +1,19 @@
 {
   "slug": "apartment-marketplace",
   "published": true,
-  "order": 3,
-  "homeOrder": 3,
+  "order": 4,
+  "homeOrder": 4,
   "team": false,
-  "updatedAt": "2026-09-20",
+  "updatedAt": "2026-12-22",
   "diagram": "none",
+  "cover": {
+    "image": "/assets/projects/apartment-marketplace/cover/image.webp",
+    "imageAr": "/assets/projects/apartment-marketplace/cover/imageAr.webp",
+    "alt": {
+      "en": "The Apartment Maintenance Marketplace home page",
+      "ar": "الصفحة الرئيسية لسوق صيانة الشقق"
+    }
+  },
   "title": {
     "en": "Apartment Maintenance Marketplace",
     "ar": "سوق صيانة الشقق السكنية"

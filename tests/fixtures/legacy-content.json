@@ -155,7 +155,7 @@
       "featured": true,
       "status": "verified-demo",
       "links": {
-        "liveDemo": "https://masar-v1.apps.taqat.academy"
+        "liveDemo": "https://masar.apps.taqat.academy/"
       },
       "techStack": [
         "PHP",
@@ -1154,7 +1154,6 @@
         "en": "05 March 2023 – 17 June 2026",
         "ar": "05 مارس 2023 – 17 يونيو 2026"
       },
-      "imagePlaceholder": "/assets/certificates/web-dev-diploma.webp",
       "verified": true
     },
     {
@@ -1171,7 +1170,6 @@
         "en": "15 July 2026",
         "ar": "15 يوليو 2026"
       },
-      "imagePlaceholder": "/assets/certificates/bbd-backend.webp",
       "verified": true
     }
   ]

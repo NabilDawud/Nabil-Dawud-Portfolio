@@ -8,6 +8,8 @@
  * - empty integer and URL fields are left out or written as `null`
  * - select fields can't be null (`diagram: "none"`)
  * - there is no `id` field for projects; it always equals the slug
+ * - an image field that was never filled in is left out, but the object
+ *   around it is still written (`"cover": { "alt": {} }`)
  */
 
 type Rec = Record<string, unknown>;
@@ -63,11 +65,20 @@ const JOURNEY_ENTRY: Shape = {
 
 const CERTIFICATION: Shape = {
   text: ["title", "issuer", "trainingCenter", "grade", "dateRange"],
-  optional: ["trainingCenter", "hours", "grade"],
+  optional: ["trainingCenter", "hours", "grade", "image"],
 };
 
 const SKILL_GROUP: Shape = { text: ["title", "description"] };
 const AI_TOOL: Shape = { text: ["category", "description"], lists: ["tasks"] };
+
+/** Drop a picture nobody uploaded; otherwise complete its description. */
+function normalizePicture(v: unknown): unknown {
+  if (!isRecord(v)) return v ?? undefined;
+  if (!v.image) return undefined;
+  const out: Rec = { ...v, alt: fillPair(v.alt ?? {}, "text") };
+  if (!out.imageAr) delete out.imageAr;
+  return out;
+}
 
 export function normalizeProject(raw: unknown): unknown {
   if (!isRecord(raw)) return raw;
@@ -78,6 +89,11 @@ export function normalizeProject(raw: unknown): unknown {
     out.links = Object.fromEntries(
       Object.entries(out.links).filter(([, v]) => v !== null && v !== "")
     );
+  }
+  for (const key of ["cover", "phone"]) {
+    const picture = normalizePicture(out[key]);
+    if (picture === undefined) delete out[key];
+    else out[key] = picture;
   }
   if (out.diagram === "none") out.diagram = null;
   if (out.homeOrder === undefined) out.homeOrder = null;
@@ -128,4 +144,9 @@ export function normalizeCertifications(raw: unknown): unknown {
     ...raw,
     items: raw.items.map((c) => (isRecord(c) ? normalizeRecord(c, CERTIFICATION) : c)),
   };
+}
+
+export function normalizeProfile(raw: unknown): unknown {
+  if (!isRecord(raw) || !isRecord(raw.portrait)) return raw;
+  return { ...raw, portrait: { ...raw.portrait, alt: fillPair(raw.portrait.alt ?? {}, "text") } };
 }

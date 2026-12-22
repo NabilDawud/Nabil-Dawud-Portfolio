@@ -1,6 +1,7 @@
 import React from "react";
 import { Locale } from "@/data/types";
 import { personalBrand } from "@/data/personal";
+import { profile } from "@/data/profile";
 
 interface StructuredDataProps {
   locale: Locale;
@@ -27,7 +28,7 @@ export function StructuredData({ locale }: StructuredDataProps) {
       ? personalBrand.bioPreview.ar
       : personalBrand.bioPreview.en,
     url: baseUrl,
-    image: `${baseUrl}/assets/images/nabil-dawud-portrait.webp`,
+    image: `${baseUrl}${profile.portrait.image}`,
     sameAs: [
       personalBrand.socials.github,
       personalBrand.socials.linkedin,

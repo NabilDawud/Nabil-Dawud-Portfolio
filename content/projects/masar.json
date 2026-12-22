@@ -1,11 +1,18 @@
 {
   "slug": "masar",
   "published": true,
-  "order": 2,
-  "homeOrder": 2,
+  "order": 3,
+  "homeOrder": 3,
   "team": true,
-  "updatedAt": "2026-10-15",
+  "updatedAt": "2026-12-22",
   "diagram": "none",
+  "cover": {
+    "image": "/assets/projects/masar/cover/image.webp",
+    "alt": {
+      "en": "The Masar workspace with demo data, showing active staff, requests and the menu",
+      "ar": "مساحة عمل مسار ببيانات تجريبية تعرض الموظفين النشطين والطلبات والقائمة"
+    }
+  },
   "title": {
     "en": "Masar",
     "ar": "مسار"
@@ -30,7 +37,7 @@
   "featured": true,
   "status": "verified-demo",
   "links": {
-    "liveDemo": "https://masar-v1.apps.taqat.academy"
+    "liveDemo": "https://masar.apps.taqat.academy/"
   },
   "techStack": [
     "PHP",

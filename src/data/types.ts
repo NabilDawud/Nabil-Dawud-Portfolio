@@ -28,6 +28,15 @@ export interface ProjectLinks {
   cicd?: string;
 }
 
+/** A screenshot shown on the home page and the project page. */
+export interface ProjectPicture {
+  /** Address under /assets, e.g. /assets/projects/orbit/cover/image.webp */
+  image: string;
+  /** The same screen in Arabic; the Arabic site falls back to `image`. */
+  imageAr?: string;
+  alt: Localized;
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -61,6 +70,10 @@ export interface Project {
   /** Last content update, YYYY-MM-DD (sitemap lastModified). */
   updatedAt: string;
   diagram: ProjectDiagram | null;
+  /** Wide screenshot. */
+  cover?: ProjectPicture;
+  /** Phone screenshot. */
+  phone?: ProjectPicture;
 }
 
 export type SkillLevel = "core" | "familiar" | "workflow";
@@ -120,7 +133,8 @@ export interface Certification {
   hours?: number;
   grade?: Localized;
   dateRange: Localized;
-  imagePlaceholder: string;
+  /** Scan of the certificate; without it the site shows the details only. */
+  image?: string;
   verified: boolean;
 }
 
@@ -129,6 +143,15 @@ export interface AIWorkflowTool {
   category: Localized;
   description: Localized;
   tasks: Localized<string[]>;
+}
+
+/** Shape of content/profile.json */
+export interface ProfileContent {
+  portrait: {
+    /** Transparent background, face in the upper middle (see docs/content-guide.md). */
+    image: string;
+    alt: Localized;
+  };
 }
 
 /** Shape of content/skills.json */

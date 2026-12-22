@@ -9,11 +9,13 @@ import {
   normalizeSkills,
   normalizeJourney,
   normalizeCertifications,
+  normalizeProfile,
 } from "@/lib/content/normalize";
 import { getAllProjects, loadProjects } from "@/lib/content/projects";
 import { skillGroups, aiWorkflowTools } from "@/data/skills";
 import { journeyEntries } from "@/data/journey";
 import { certifications } from "@/data/certifications";
+import { profile } from "@/data/profile";
 
 const reader = createReader(process.cwd(), keystaticConfig);
 const plain = <T>(v: T): T => JSON.parse(JSON.stringify(v));
@@ -25,7 +27,7 @@ test("Dashboard schema covers every project field", () => {
   for (const p of loaded) Object.keys(p).forEach((k) => projectKeys.add(k));
   projectKeys.delete("id"); // derived from slug
   // Optional keys some projects omit (disclaimers) still need a schema field
-  projectKeys.add("disclaimers");
+  for (const key of ["disclaimers", "cover", "phone"]) projectKeys.add(key);
   assert.deepStrictEqual(schemaKeys, [...projectKeys].sort());
 });
 
@@ -51,6 +53,9 @@ test("Keystatic opens the skills, journey and certifications singletons unchange
 
   const certs = await reader.singletons.certifications.readOrThrow();
   assert.deepStrictEqual(plain(normalizeCertifications(certs)), plain({ items: certifications }));
+
+  const portrait = await reader.singletons.profile.readOrThrow();
+  assert.deepStrictEqual(plain(normalizeProfile(portrait)), plain(profile));
 });
 
 test("Without the GitHub App configured, the dashboard uses local storage", () => {
