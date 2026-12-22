@@ -112,7 +112,7 @@ test("Keystatic omits empty strings inside en/ar pairs ({} or one side missing)"
   assert.ok(!("period" in project) && !("disclaimers" in project), "empty optional pairs are dropped");
 
   const certs = normalizeCertifications({
-    items: [{ id: "c", title: { en: "C" }, grade: {}, trainingCenter: {} }],
+    items: [{ id: "c", title: { en: "C" }, grade: {}, trainingCenter: {}, dateRange: {} }],
   }) as { items: Record<string, unknown>[] };
   assert.deepStrictEqual(certs.items[0], { id: "c", title: { en: "C", ar: "" } });
 
@@ -192,4 +192,17 @@ test("A light position that was left empty is dropped", () => {
   assert.strictEqual(light({ x: null, y: null }), undefined);
   assert.strictEqual(light({ x: 20 }), undefined);
   assert.deepStrictEqual(light({ x: 20, y: 0 }), { x: 20, y: 0 });
+});
+
+test("normalizeCertifications cleans groups, and drops the empty list of a single certificate", () => {
+  const { items } = normalizeCertifications({
+    items: [
+      { id: "single", totalParts: null, parts: [] },
+      { id: "group", totalParts: 24, parts: [{ title: { en: "A" }, hours: null, dateRange: {}, image: "/a.webp" }] },
+    ],
+  }) as { items: Record<string, unknown>[] };
+  assert.deepStrictEqual(items, [
+    { id: "single" },
+    { id: "group", totalParts: 24, parts: [{ title: { en: "A", ar: "" }, image: "/a.webp" }] },
+  ]);
 });

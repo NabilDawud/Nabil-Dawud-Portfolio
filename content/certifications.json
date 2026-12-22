@@ -11,18 +11,19 @@
         "ar": "وزارة التربية والتعليم العالي الفلسطينية"
       },
       "trainingCenter": {
-        "en": "Al-Hims Training Center",
-        "ar": "مركز الحمص للتدريب"
+        "en": "Hams Training Center",
+        "ar": "مركز الهمص للتدريب"
       },
       "hours": 230,
       "grade": {
-        "en": "Excellent",
-        "ar": "ممتاز"
+        "en": "Exceptional",
+        "ar": "متميز"
       },
       "dateRange": {
         "en": "05 March 2023 – 17 June 2026",
         "ar": "05 مارس 2023 – 17 يونيو 2026"
       },
+      "image": "/assets/certificates/items/0/image.webp",
       "verified": true
     },
     {
@@ -35,10 +36,207 @@
         "en": "BBD Select / BBD Agency",
         "ar": "وكالة BBD Select / BBD Agency"
       },
+      "trainingCenter": {},
+      "grade": {},
       "dateRange": {
         "en": "15 July 2026",
         "ar": "15 يوليو 2026"
       },
+      "image": "/assets/certificates/items/1/image.webp",
+      "verified": true
+    },
+    {
+      "id": "taqat-programs",
+      "title": {
+        "en": "TAQAT Training Programs",
+        "ar": "برامج طاقات التدريبية"
+      },
+      "issuer": {
+        "en": "TAQAT",
+        "ar": "طاقات"
+      },
+      "trainingCenter": {},
+      "grade": {},
+      "dateRange": {},
+      "parts": [
+        {
+          "title": {
+            "en": "CodeMap 2026: Software Architecture and Code Organization",
+            "ar": "برنامج CodeMap 2026: معمارية البرمجيات وتنظيم الشيفرة"
+          },
+          "hours": 144,
+          "dateRange": {
+            "en": "10 July 2026",
+            "ar": "10 يوليو 2026"
+          },
+          "image": "/assets/certificates/items/2/parts/0/image.webp"
+        },
+        {
+          "title": {
+            "en": "AI Coding, Advanced Level",
+            "ar": "البرمجة بالذكاء الاصطناعي، المستوى المتقدم"
+          },
+          "hours": 36,
+          "dateRange": {
+            "en": "8 November 2026",
+            "ar": "8 نوفمبر 2026"
+          },
+          "image": "/assets/certificates/items/2/parts/1/image.webp"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "claude-certificates",
+      "title": {
+        "en": "Claude Certificates",
+        "ar": "شهادات Claude"
+      },
+      "issuer": {
+        "en": "Anthropic",
+        "ar": "شركة Anthropic"
+      },
+      "trainingCenter": {},
+      "grade": {},
+      "dateRange": {},
+      "parts": [
+        {
+          "title": {
+            "en": "Claude with the Anthropic API",
+            "ar": "بناء التطبيقات مع Claude وواجهة Anthropic API"
+          },
+          "dateRange": {},
+          "image": "/assets/certificates/items/3/parts/0/image.webp"
+        },
+        {
+          "title": {
+            "en": "Claude Code 101",
+            "ar": "أساسيات Claude Code"
+          },
+          "dateRange": {},
+          "image": "/assets/certificates/items/3/parts/1/image.webp"
+        },
+        {
+          "title": {
+            "en": "Claude 101",
+            "ar": "أساسيات Claude"
+          },
+          "dateRange": {},
+          "image": "/assets/certificates/items/3/parts/2/image.webp"
+        },
+        {
+          "title": {
+            "en": "AI Fluency: Framework & Foundations",
+            "ar": "إتقان التعامل مع الذكاء الاصطناعي: الإطار والأسس"
+          },
+          "dateRange": {},
+          "image": "/assets/certificates/items/3/parts/3/image.webp"
+        },
+        {
+          "title": {
+            "en": "AI Fluency: AI Capabilities & Limitations",
+            "ar": "إتقان التعامل مع الذكاء الاصطناعي: القدرات والحدود"
+          },
+          "dateRange": {},
+          "image": "/assets/certificates/items/3/parts/4/image.webp"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "programming-advices",
+      "title": {
+        "en": "Programming Courses with Mohammed Abu-Hadhoud",
+        "ar": "دورات البرمجة مع محمد أبو هدهود"
+      },
+      "issuer": {
+        "en": "ProgrammingAdvices",
+        "ar": "منصة ProgrammingAdvices"
+      },
+      "trainingCenter": {},
+      "grade": {},
+      "dateRange": {},
+      "totalParts": 24,
+      "parts": [
+        {
+          "title": {
+            "en": "Programming Foundations, Level 1",
+            "ar": "أساسيات البرمجة، المستوى الأول"
+          },
+          "dateRange": {
+            "en": "27 August 2026",
+            "ar": "27 أغسطس 2026"
+          },
+          "image": "/assets/certificates/items/4/parts/0/image.webp"
+        },
+        {
+          "title": {
+            "en": "Algorithms & Problem-Solving, Level 1",
+            "ar": "الخوارزميات وحل المشكلات، المستوى الأول"
+          },
+          "dateRange": {
+            "en": "1 September 2026",
+            "ar": "1 سبتمبر 2026"
+          },
+          "image": "/assets/certificates/items/4/parts/1/image.webp"
+        },
+        {
+          "title": {
+            "en": "Introduction to Programming with C++, Level 1",
+            "ar": "مقدمة في البرمجة بلغة C++، المستوى الأول"
+          },
+          "dateRange": {
+            "en": "9 September 2026",
+            "ar": "9 سبتمبر 2026"
+          },
+          "image": "/assets/certificates/items/4/parts/2/image.webp"
+        },
+        {
+          "title": {
+            "en": "Algorithms & Problem-Solving, Level 1 (Solutions)",
+            "ar": "الخوارزميات وحل المشكلات، المستوى الأول (الحلول)"
+          },
+          "dateRange": {
+            "en": "22 September 2026",
+            "ar": "22 سبتمبر 2026"
+          },
+          "image": "/assets/certificates/items/4/parts/3/image.webp"
+        },
+        {
+          "title": {
+            "en": "Algorithms & Problem-Solving, Level 2",
+            "ar": "الخوارزميات وحل المشكلات، المستوى الثاني"
+          },
+          "dateRange": {
+            "en": "8 December 2026",
+            "ar": "8 ديسمبر 2026"
+          },
+          "image": "/assets/certificates/items/4/parts/4/image.webp"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "id": "english-b2",
+      "title": {
+        "en": "English Language Course, Upper-Intermediate (B2)",
+        "ar": "دورة اللغة الإنجليزية، المستوى فوق المتوسط (B2)"
+      },
+      "issuer": {
+        "en": "International Assembly of Contemporary Teachers (IACT)",
+        "ar": "الاتحاد الدولي للمعلمين المعاصرين (IACT)"
+      },
+      "trainingCenter": {},
+      "hours": 192,
+      "grade": {
+        "en": "A (95%)",
+        "ar": "A (95%)"
+      },
+      "dateRange": {
+        "en": "10 December 2025 – 27 October 2026",
+        "ar": "10 ديسمبر 2025 – 27 أكتوبر 2026"
+      },
+      "image": "/assets/certificates/items/5/image.webp",
       "verified": true
     }
   ]

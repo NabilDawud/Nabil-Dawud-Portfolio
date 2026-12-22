@@ -92,7 +92,7 @@ const projects = collection({
     }),
     homeOrder: fields.integer({
       label: "Home slot",
-      description: "1 = wide hero card, 2 = narrow card beside it, 3+ = full width. Empty = not on the home page.",
+      description: "Place on the home page, two projects in a row. 1 and 2 are the largest. Empty = not on the home page.",
     }),
     team: fields.checkbox({ label: "Team project", description: "Shows the team badge." }),
     updatedAt: fields.date({
@@ -240,6 +240,16 @@ const journey = singleton({
   },
 });
 
+function certificateScan({ hint = "", isRequired = false }) {
+  return fields.image({
+    label: "Scan of the certificate",
+    description: hint + PUBLIC_HINT,
+    validation: { isRequired },
+    directory: "public/assets/certificates",
+    publicPath: "/assets/certificates/",
+  });
+}
+
 const certifications = singleton({
   label: "Certifications",
   path: "content/certifications",
@@ -253,13 +263,26 @@ const certifications = singleton({
         trainingCenter: localized("Training center", { description: OPTIONAL_HINT }),
         hours: fields.integer({ label: "Hours", description: "Leave empty to hide." }),
         grade: localized("Grade", { description: OPTIONAL_HINT }),
-        dateRange: localized("Dates"),
-        image: fields.image({
-          label: "Scan of the certificate",
-          description: PUBLIC_HINT,
-          directory: "public/assets/certificates",
-          publicPath: "/assets/certificates/",
+        dateRange: localized("Dates", { description: OPTIONAL_HINT }),
+        image: certificateScan({ hint: "Leave empty for a group. " }),
+        totalParts: fields.integer({
+          label: "Group: courses in the whole program",
+          description: "For a program you haven't finished, such as 24. The site then shows \"5 of 24 courses completed\". Leave empty to hide.",
         }),
+        parts: fields.array(
+          fields.object({
+            title: localized("Title"),
+            hours: fields.integer({ label: "Hours", description: "Leave empty to hide." }),
+            dateRange: localized("Date", { description: OPTIONAL_HINT }),
+            image: certificateScan({ isRequired: true }),
+          }),
+          {
+            label: "Group: certificates",
+            description:
+              "Several certificates from one place on one card, which visitors slide through. Finished another course? Add it here. Leave empty for a single certificate.",
+            itemLabel: (props) => props.fields.title.fields.en.value || "(new)",
+          }
+        ),
         verified: fields.checkbox({ label: "Verified" }),
       }),
       { label: "Certifications", itemLabel: (props) => props.fields.title.fields.en.value || "(new)" }

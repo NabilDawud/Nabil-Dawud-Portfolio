@@ -338,6 +338,23 @@ export function validateJourney(raw: unknown, file: string): JourneyContent {
   return c.done<JourneyContent>(file, raw);
 }
 
+function checkCertificateParts(c: Checker, item: Rec, path: string) {
+  const { parts, totalParts } = item;
+  if (parts === undefined) return;
+  if (!Array.isArray(parts) || parts.length === 0) return c.add(`${path}.parts must be a list with certificates`);
+  if (typeof totalParts === "number" && totalParts < parts.length) {
+    c.add(`${path}.totalParts is smaller than the number of certificates in the group`);
+  }
+  parts.forEach((part, i) => {
+    const partPath = `${path}.parts[${i}]`;
+    if (!isRecord(part)) return c.add(`${partPath} must be an object`);
+    c.localized(part, "title", `${partPath}.title`);
+    c.number(part, "hours", `${partPath}.hours`, { optional: true });
+    c.localized(part, "dateRange", `${partPath}.dateRange`, { optional: true });
+    c.picture(part, "image", `${partPath}.image`);
+  });
+}
+
 export function validateCertifications(raw: unknown, file: string): CertificationsContent {
   const c = new Checker(true);
   if (!isRecord(raw) || !Array.isArray(raw.items)) {
@@ -353,8 +370,10 @@ export function validateCertifications(raw: unknown, file: string): Certificatio
     c.localized(item, "trainingCenter", `${path}.trainingCenter`, { optional: true });
     c.number(item, "hours", `${path}.hours`, { optional: true });
     c.localized(item, "grade", `${path}.grade`, { optional: true });
-    c.localized(item, "dateRange", `${path}.dateRange`);
+    c.localized(item, "dateRange", `${path}.dateRange`, { optional: true });
     c.picture(item, "image", `${path}.image`, { optional: true });
+    c.number(item, "totalParts", `${path}.totalParts`, { optional: true });
+    checkCertificateParts(c, item, path);
     c.boolean(item, "verified", `${path}.verified`);
   });
 

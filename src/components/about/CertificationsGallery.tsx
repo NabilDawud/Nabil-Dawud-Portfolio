@@ -1,45 +1,87 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { getAllCertifications, getAdjacentCertification } from "@/data/certifications-helpers";
+import { getAllCertifications, getCertificateSlides, slideKey } from "@/data/certifications-helpers";
 import { Certification } from "@/data/types";
 import { useLanguage } from "@/i18n";
+import { fill } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { AboutSection } from "./AboutSection";
 import { CertificateLightbox } from "./CertificateLightbox";
+import { CertificateSlider } from "./CertificateSlider";
+
+const slides = getCertificateSlides();
+
+interface CertificateCardProps {
+  cert: Certification;
+  openKey: string | undefined;
+  onOpen: (key: string) => void;
+}
+
+function CertificateCard({ cert, openKey, onOpen }: CertificateCardProps) {
+  const { l, t, isRTL } = useLanguage();
+  const [part, setPart] = useState(0);
+  const { parts, totalParts } = cert;
+  const key = slideKey(cert.id, parts && part);
+
+  const facts = [
+    cert.verified && (isRTL ? "معتمد" : "Verified"),
+    parts &&
+      (totalParts
+        ? fill(t.about.coursesCompleted, { count: parts.length, total: totalParts })
+        : fill(t.about.certificateCount, { count: parts.length })),
+    cert.hours && `${cert.hours} ${isRTL ? "ساعة" : "Hours"}`,
+    cert.grade && l(cert.grade),
+    cert.dateRange && l(cert.dateRange),
+  ].filter(Boolean) as string[];
+
+  return (
+    <li className="flex min-w-0 flex-col rounded-[18px] bg-graphite-elevated p-6 lg:p-8">
+      {parts ? (
+        <CertificateSlider label={l(cert.title)} parts={parts} index={part} onIndexChange={setPart} />
+      ) : (
+        cert.image && (
+          <Image
+            src={cert.image}
+            alt=""
+            width={1100}
+            height={780}
+            sizes="(min-width: 768px) 520px, 90vw"
+            className="mb-6 aspect-[7/5] w-full rounded-[14px] object-cover object-top"
+          />
+        )
+      )}
+      <h3 className="font-display text-[23px] font-semibold leading-[1.35] text-balance text-ivory">{l(cert.title)}</h3>
+      <p className="mt-1.5 leading-[1.6] text-ivory/85">{l(cert.issuer)}</p>
+      {cert.trainingCenter && (
+        <p className="leading-[1.6] text-sand">
+          {isRTL ? "الجهة المنفذة: " : "Training Center: "}
+          {l(cert.trainingCenter)}
+        </p>
+      )}
+      <ul className="mb-6 mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[15px] leading-[1.6] text-champagne-bright">
+        {facts.map((fact) => (
+          <li key={fact}>{fact}</li>
+        ))}
+      </ul>
+      <Button
+        id={`btn-cert-${cert.id}`}
+        onClick={() => onOpen(key)}
+        aria-haspopup="dialog"
+        aria-expanded={openKey === key}
+        variant="outline"
+        className="mt-auto min-h-[50px] self-start rounded-xl px-[22px] text-base"
+      >
+        {t.about.viewCertificate}
+      </Button>
+    </li>
+  );
+}
 
 export function CertificationsGallery() {
-  const { l, t, isRTL } = useLanguage();
-  const certifications = getAllCertifications();
-
-  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-
-  const handleOpenLightbox = useCallback((cert: Certification) => {
-    setSelectedCert(cert);
-    setIsLightboxOpen(true);
-  }, []);
-
-  const handleCloseLightbox = useCallback(() => {
-    setIsLightboxOpen(false);
-  }, []);
-
-  const handlePrev = useCallback(() => {
-    setSelectedCert((prev) => {
-      if (!prev) return null;
-      const adj = getAdjacentCertification(prev.id);
-      return adj ? adj.prev : prev;
-    });
-  }, []);
-
-  const handleNext = useCallback(() => {
-    setSelectedCert((prev) => {
-      if (!prev) return null;
-      const adj = getAdjacentCertification(prev.id);
-      return adj ? adj.next : prev;
-    });
-  }, []);
+  const { t } = useLanguage();
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <>
@@ -49,64 +91,18 @@ export function CertificationsGallery() {
         lead={t.about.certificationsSubtitle}
       >
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-9">
-          {certifications.map((cert) => {
-            const facts = [
-              cert.verified && (isRTL ? "معتمد" : "Verified"),
-              cert.hours && `${cert.hours} ${isRTL ? "ساعة" : "Hours"}`,
-              cert.grade && l(cert.grade),
-              l(cert.dateRange),
-            ].filter(Boolean) as string[];
-            return (
-              <li key={cert.id} className="flex flex-col rounded-[18px] bg-graphite-elevated p-6 lg:p-8">
-                {cert.image && (
-                  <Image
-                    src={cert.image}
-                    alt=""
-                    width={1100}
-                    height={780}
-                    sizes="(min-width: 768px) 520px, 90vw"
-                    className="mb-6 aspect-[7/5] w-full rounded-[14px] object-cover object-top"
-                  />
-                )}
-                <h3 className="font-display text-[23px] font-semibold leading-[1.35] text-balance text-ivory">
-                  {l(cert.title)}
-                </h3>
-                <p className="mt-1.5 leading-[1.6] text-ivory/85">{l(cert.issuer)}</p>
-                {cert.trainingCenter && (
-                  <p className="leading-[1.6] text-sand">
-                    {isRTL ? "الجهة المنفذة: " : "Training Center: "}
-                    {l(cert.trainingCenter)}
-                  </p>
-                )}
-                <ul className="mb-6 mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[15px] leading-[1.6] text-champagne-bright">
-                  {facts.map((fact) => (
-                    <li key={fact}>{fact}</li>
-                  ))}
-                </ul>
-                <Button
-                  id={`btn-cert-${cert.id}`}
-                  onClick={() => handleOpenLightbox(cert)}
-                  aria-haspopup="dialog"
-                  aria-expanded={isLightboxOpen && selectedCert?.id === cert.id}
-                  variant="outline"
-                  className="mt-auto min-h-[50px] self-start rounded-xl px-[22px] text-base"
-                >
-                  {t.about.viewCertificate}
-                </Button>
-              </li>
-            );
-          })}
+          {getAllCertifications().map((cert) => (
+            <CertificateCard
+              key={cert.id}
+              cert={cert}
+              openKey={open === null ? undefined : slides[open].key}
+              onOpen={(key) => setOpen(slides.findIndex((slide) => slide.key === key))}
+            />
+          ))}
         </ul>
       </AboutSection>
 
-      {/* Accessible Certificate Lightbox Modal */}
-      <CertificateLightbox
-        certification={selectedCert}
-        isOpen={isLightboxOpen}
-        onClose={handleCloseLightbox}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
+      <CertificateLightbox slides={slides} index={open} onIndexChange={setOpen} onClose={() => setOpen(null)} />
     </>
   );
 }

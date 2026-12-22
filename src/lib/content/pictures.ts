@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { certifications } from "@/data/certifications";
+import { education } from "@/data/education";
 import { profile } from "@/data/profile";
 import { getAllProjects } from "./projects";
 import { ContentValidationError } from "./validate";
@@ -37,9 +38,13 @@ export function listProjectPictures(): ContentPicture[] {
 export function listPictures(): ContentPicture[] {
   return [
     { owner: "content/profile.json", src: profile.portrait.image },
-    ...certifications.flatMap((c) =>
-      c.image ? [{ owner: "content/certifications.json", src: c.image }] : []
-    ),
+    ...certifications
+      .flatMap((c) => [c.image, ...(c.parts ?? []).map((part) => part.image)])
+      .filter((src): src is string => src !== undefined)
+      .map((src) => ({ owner: "content/certifications.json", src })),
+    ...[education.document.en, education.document.ar, education.tawjihiHighlight?.document]
+      .filter((src): src is string => src !== undefined)
+      .map((src) => ({ owner: "src/data/education.ts", src })),
     ...listProjectPictures(),
   ];
 }

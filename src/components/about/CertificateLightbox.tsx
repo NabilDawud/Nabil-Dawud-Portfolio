@@ -3,29 +3,38 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Award, Clock, Calendar, Building, FileCheck } from "lucide-react";
-import { Certification } from "@/data/types";
+import type { CertificateSlide } from "@/data/certifications-helpers";
 import { useLanguage } from "@/i18n";
 import { Badge } from "@/components/ui/Badge";
+import { fill } from "@/lib/utils";
 
 export interface CertificateLightboxProps {
-  certification: Certification | null;
-  isOpen: boolean;
+  slides: CertificateSlide[];
+  /** The open document, or null while the viewer is closed. */
+  index: number | null;
+  onIndexChange: (index: number) => void;
   onClose: () => void;
-  onPrev?: () => void;
-  onNext?: () => void;
 }
 
 export function CertificateLightbox({
-  certification,
-  isOpen,
+  slides,
+  index,
+  onIndexChange,
   onClose,
-  onPrev,
-  onNext,
 }: CertificateLightboxProps) {
   const { l, t, isRTL } = useLanguage();
   const modalRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
-  const [erroredCertIds, setErroredCertIds] = useState<Record<string, boolean>>({});
+  const [erroredKeys, setErroredKeys] = useState<Record<string, boolean>>({});
+  const isOpen = index !== null;
+
+  // The first follows the last.
+  const step = useCallback(
+    (by: number) => {
+      if (index !== null) onIndexChange((index + by + slides.length) % slides.length);
+    },
+    [index, onIndexChange, slides.length]
+  );
 
   // Handle focus trapping and keyboard navigation
   const handleKeyDown = useCallback(
@@ -40,21 +49,13 @@ export function CertificateLightbox({
 
       if (e.key === "ArrowLeft") {
         e.preventDefault();
-        if (isRTL) {
-          onNext?.();
-        } else {
-          onPrev?.();
-        }
+        step(isRTL ? 1 : -1);
         return;
       }
 
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        if (isRTL) {
-          onPrev?.();
-        } else {
-          onNext?.();
-        }
+        step(isRTL ? -1 : 1);
         return;
       }
 
@@ -87,7 +88,7 @@ export function CertificateLightbox({
         }
       }
     },
-    [isOpen, onClose, onPrev, onNext, isRTL]
+    [isOpen, onClose, step, isRTL]
   );
 
   // 1. Modal open/close lifecycle effect (strictly depends on [isOpen])
@@ -138,12 +139,12 @@ export function CertificateLightbox({
     };
   }, [isOpen, handleKeyDown]);
 
-  if (!isOpen || !certification) {
+  if (index === null) {
     return null;
   }
 
-  const cert = certification;
-  const showFallback = erroredCertIds[cert.id] || !cert.image;
+  const cert = slides[index];
+  const showFallback = erroredKeys[cert.key] || !cert.image;
 
   return (
     <div
@@ -160,18 +161,22 @@ export function CertificateLightbox({
         aria-modal="true"
         aria-labelledby="lightbox-title"
         tabIndex={-1}
-        className="relative w-full max-w-3xl max-h-[90vh] bg-graphite border border-champagne/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden focus:outline-none"
+        className="relative w-full max-w-4xl max-h-[92vh] bg-graphite border border-champagne/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden focus:outline-none"
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border-subtle/80 bg-graphite-elevated/80">
           <div className="flex items-center gap-3">
-            <Badge variant="champagne" size="sm">
-              <FileCheck className="w-3.5 h-3.5 me-1" />
-              {t.about.sectionBadge}
-            </Badge>
-            <span className="text-xs font-mono text-sand/60 uppercase">
-              {cert.verified ? (isRTL ? "معتمد" : "Verified Credential") : ""}
-            </span>
+            {(cert.group || cert.verified) && (
+              <Badge variant="champagne" size="sm">
+                <FileCheck className="w-3.5 h-3.5 me-1 shrink-0" />
+                {cert.group ? l(cert.group.title) : isRTL ? "معتمد" : "Verified Credential"}
+              </Badge>
+            )}
+            {cert.group && (
+              <span className="shrink-0 text-sm tabular-nums text-sand">
+                {fill(t.about.certificateNumber, { number: cert.group.number, count: cert.group.count })}
+              </span>
+            )}
           </div>
 
           <button
@@ -207,20 +212,26 @@ export function CertificateLightbox({
           </div>
 
           {/* Document Display: Scan or Illustrative Fallback */}
-          <div className="relative min-h-[260px] sm:min-h-[320px] rounded-xl border border-border-subtle/80 bg-obsidian/70 p-6 flex flex-col items-center justify-center text-center overflow-hidden">
+          <div className="relative rounded-xl border border-border-subtle/80 bg-obsidian/70 p-3 sm:p-5 flex flex-col items-center justify-center text-center overflow-hidden">
             {!showFallback ? (
-              <div className="relative w-full h-[320px] sm:h-[400px]">
+              <a
+                href={cert.image}
+                target="_blank"
+                rel="noopener"
+                className="flex cursor-zoom-in flex-col items-center gap-3 text-sm font-medium text-sand hover:text-champagne-bright"
+              >
                 <Image
+                  key={cert.key}
                   src={cert.image!}
                   alt={l(cert.title)}
-                  fill
-                  className="object-contain rounded-lg"
-                  onError={() =>
-                    setErroredCertIds((prev) => ({ ...prev, [cert.id]: true }))
-                  }
+                  width={1600}
+                  height={1133}
+                  className="h-auto max-h-[54vh] w-auto max-w-full rounded-lg"
+                  onError={() => setErroredKeys((prev) => ({ ...prev, [cert.key]: true }))}
                   unoptimized
                 />
-              </div>
+                <span className="underline underline-offset-4">{t.about.openFullSize}</span>
+              </a>
             ) : (
               /* Honest Illustrative UI Fallback Card */
               <div className="w-full max-w-xl mx-auto space-y-6 py-4">
@@ -273,15 +284,17 @@ export function CertificateLightbox({
                     </div>
                   )}
 
-                  <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50 col-span-2 sm:col-span-1">
-                    <span className="text-[11px] font-mono text-sand/60 block">
-                      {t.about.dateLabel}
-                    </span>
-                    <span className="text-xs font-semibold text-ivory flex items-center gap-1 mt-0.5">
-                      <Calendar className="w-3.5 h-3.5 text-champagne shrink-0" />
-                      <span className="truncate">{l(cert.dateRange)}</span>
-                    </span>
-                  </div>
+                  {cert.dateRange && (
+                    <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50 col-span-2 sm:col-span-1">
+                      <span className="text-[11px] font-mono text-sand/60 block">
+                        {t.about.dateLabel}
+                      </span>
+                      <span className="text-xs font-semibold text-ivory flex items-center gap-1 mt-0.5">
+                        <Calendar className="w-3.5 h-3.5 text-champagne shrink-0" />
+                        <span className="truncate">{l(cert.dateRange)}</span>
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -292,7 +305,7 @@ export function CertificateLightbox({
         <div className="flex items-center justify-between px-6 py-4 border-t border-border-subtle/80 bg-graphite-elevated/50">
           <button
             type="button"
-            onClick={onPrev}
+            onClick={() => step(-1)}
             aria-label={t.about.prevCertificate}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-sand hover:text-ivory hover:bg-graphite/70 border border-border-subtle transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
           >
@@ -302,7 +315,7 @@ export function CertificateLightbox({
 
           <button
             type="button"
-            onClick={onNext}
+            onClick={() => step(1)}
             aria-label={t.about.nextCertificate}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-sand hover:text-ivory hover:bg-graphite/70 border border-border-subtle transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
           >
