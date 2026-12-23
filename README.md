@@ -93,7 +93,7 @@ src/
   lib/                   # seo, fonts, navigation, validators, rate limiter, client IP extraction
   lib/github/            # Live project signals: last commit, CI, languages, demo check (daily ISR)
 scripts/                 # project:new (GitHub repository to draft project)
-tests/                   # Contract tests grouped by area, plus browser QA scripts
+tests/                   # Contract tests grouped by area; site/ goes through the pages in a browser
 docs/                    # Handoff report, content guide, superpowers plans/specs
 ```
 
