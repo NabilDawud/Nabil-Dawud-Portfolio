@@ -14,22 +14,22 @@ export function ContactHero() {
       <Pillars
         items={[
           {
-            title: en ? "Private Transmission" : "تسليم مباشر مشفر",
+            title: en ? "Straight to My Inbox" : "تصلني مباشرة",
             text: en
-              ? "Transmitted directly to Nabil's private inbox without intermediary logging."
-              : "تصل رسالتك مباشرة لصندوق البريد الخاص دون تخزين وسيط.",
+              ? "Your message goes to my private inbox, and I read it myself."
+              : "رسالتك تذهب إلى بريدي الخاص، وأقرؤها بنفسي.",
           },
           {
             title: en ? "24–48h Response" : "رد خلال 24–48 ساعة",
             text: en
               ? "Prompt replies to project inquiries and engineering opportunities."
-              : "استجابة سريعة لفرص العمل الهندسية ومقترحات المشاريع.",
+              : "أرد على فرص العمل ومقترحات المشاريع بسرعة.",
           },
           {
-            title: en ? "Spam Protected" : "حماية متقدمة",
+            title: en ? "Spam Protected" : "خصوصيتك محفوظة",
             text: en
-              ? "Zero plaintext emails exposed; honeypot & atomic rate limiting enabled."
-              : "حماية ضد الرسائل العشوائية والحد من تكرار الطلبات تلقائياً.",
+              ? "The form blocks spam, and no email address is shown on the site."
+              : "النموذج يمنع الرسائل المزعجة، ولا يظهر بريدك لأحد غيري.",
           },
         ]}
       />

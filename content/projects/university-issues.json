@@ -4,28 +4,28 @@
   "order": 6,
   "homeOrder": 6,
   "team": false,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "diagram": "approvals",
   "title": {
     "en": "University Issues Management",
-    "ar": "نظام إدارة قضايا ومشكلات الطلبة الجامعيين"
+    "ar": "نظام قضايا الطلبة"
   },
   "tagline": {
     "en": "Hierarchical university workflow and grievance management system designed to track and resolve student issues systematically.",
-    "ar": "نظام لإدارة ومتابعة قضايا وشكاوى الطلاب الجامعيين يعتمد على سير عمل إداري وتوجيه هرمي منظم."
+    "ar": "قضية الطالب تصل إلى الشخص الصحيح، وتُتابَع خطوة بخطوة حتى القرار."
   },
   "category": "academic",
   "ownership": {
     "en": "Academic Project (Individual Codebase)",
-    "ar": "مشروع أكاديمي (تطوير فردي)"
+    "ar": "مشروع جامعي (عمل فردي)"
   },
   "role": {
     "en": "Backend & System Developer",
-    "ar": "مطور النظام والأنظمة الخلفية"
+    "ar": "مطوّر النظام الخلفي"
   },
   "period": {
     "en": "Academic Build",
-    "ar": "مشروع أكاديمي"
+    "ar": "مشروع جامعي"
   },
   "featured": false,
   "status": "verified-code",
@@ -52,13 +52,13 @@
       "Collaborative issue comments and multipart file attachment management"
     ],
     "ar": [
-      "تقديم شكاوى وقضايا الطلاب إلكترونياً مع حقول نماذج متغيرة ديناميكياً حسب التصنيف (form_data)",
-      "توجيه هرمي يربط القضية تلقائياً برئيس القسم المختص بناءً على تخصص الطالب وقسمه الأكاديمي",
-      "سير عمل لإعادة توجيه القضايا يتيح التصعيد بين رؤساء الأقسام، العمداء، وإدارة النظام",
-      "إجراءات تغيير حالة صريحة (موافقة، رفض، إغلاق، إعادة توجيه) تُنفذ ضمن معاملات قواعد بيانات آمنة (Transactions)",
-      "سجل تاريخي لإسناد القضايا يوثق الإجراءات المتخذة وملاحظات المراجعين مرحلياً",
-      "نظام صلاحيات معتمد على Spatie Laravel-permission وسياسات Laravel للأدوار: الأدمن، العميد، رئيس القسم، المحاضر، والطالب",
-      "نظام تعليقات ومرفقات متعددة الأشكال لمتابعة تفاصيل القضية والمستندات الثبوتية"
+      "تقديم القضية إلكترونياً، بحقول تتغيّر حسب نوعها (form_data)",
+      "توجيه القضية إلى رئيس القسم المناسب حسب تخصص الطالب وقسمه",
+      "إعادة التوجيه والتصعيد بين رؤساء الأقسام والعمداء والإدارة",
+      "إجراءات واضحة: موافقة أو رفض أو إغلاق أو إعادة توجيه، تُنفَّذ داخل معاملات قاعدة البيانات",
+      "سجل زمني يوضح من تولّى القضية وماذا فعل",
+      "صلاحيات لكل دور عبر Spatie Laravel-permission وسياسات Laravel: الإدارة والعميد ورئيس القسم والمحاضر والطالب",
+      "تعليقات ومرفقات على كل قضية"
     ]
   },
   "verifiedHighlights": {
@@ -69,10 +69,10 @@
       "Implemented multi-role permission control with Spatie Laravel-permission and authorization policies"
     ],
     "ar": [
-      "تطوير النظام الخلفي في Laravel بتوثيق مساهمات برمجية مباشرة على مستودع GitHub",
-      "بناء مسار توجيه هرمي آلي يربط الطلاب برؤساء الأقسام والعمداء وإدارة النظام",
-      "تطبيق سير عمل الحالات (موافقة، رفض، إغلاق، إعادة توجيه) مع توثيق سجل الإسناد والمراجعة",
-      "تطبيق نظام صلاحيات متعدد الأدوار بالاعتماد على Spatie Laravel-permission وسياسات الوصول"
+      "تطوير النظام الخلفي بـ Laravel، ومساهماتي ظاهرة في مستودع GitHub العام",
+      "بناء مسار آلي يربط الطالب برئيس القسم والعميد وإدارة النظام",
+      "مراحل القضية (موافقة، رفض، إغلاق، إعادة توجيه) محمية بمعاملات قاعدة البيانات، مع سجل كامل لكل إسناد",
+      "صلاحيات متعددة الأدوار بـ Spatie Laravel-permission وسياسات Laravel"
     ]
   },
   "architectureHighlights": {
@@ -82,22 +82,22 @@
       "Role-Based Access Control: Granular authorization policies separating student requests from departmental and administrative review actions"
     ],
     "ar": [
-      "مسار التوجيه الهرمي وسير العمل: توجيه الشكاوى من الطلاب إلى رؤساء الأقسام والعمداء مع توثيق تاريخ المعاملات",
-      "مخطط التصنيفات الديناميكي: التحقق وتخزين حقول النماذج المخصصة لكل تصنيف قضية",
-      "التحكم في الوصول حسب الدور: سياسات تحقق تفصل بين صلاحيات تقديم الطلبات وصلاحيات المراجعة والاعتماد"
+      "مسار القضية: من الطالب إلى رئيس القسم، ثم إلى العميد أو الإدارة، وكل خطوة محفوظة في السجل",
+      "نماذج مرنة: لكل نوع من القضايا حقوله الخاصة، ويتحقق النظام منها قبل حفظها",
+      "صلاحيات حسب الدور: الطالب يقدّم الطلب، والقسم والإدارة يراجعان ويقرران"
     ]
   },
   "overview": {
     "en": "A structured university workflow and grievance management system built with Laravel 13, PHP 8.3, and MySQL. It enables academic institutions to record, route, and resolve student issues systematically through an automated hierarchical workflow connecting students with department heads, deans, and administrators.",
-    "ar": "نظام مهيكل لإدارة ومتابعة قضايا وشكاوى الطلاب الجامعيين بُني باستخدام Laravel 13 وPHP 8.3 وMySQL. يمكن المؤسسات الجامعية من تسجيل وفرز ومعالجة مشكلات الطلاب بصورة منظمة عبر سير عمل هرمي آلي يربط الطالب برؤساء الأقسام والعمداء والإدارة."
+    "ar": "نظام يساعد الجامعات على تسجيل قضايا الطلبة وتوجيهها وحلّها بطريقة منظّمة. تنتقل القضية من الطالب إلى رئيس القسم، ثم إلى العميد والإدارة، وكل خطوة موثّقة. بُني بـ Laravel 13 وPHP 8.3 وMySQL."
   },
   "problem": {
     "en": "Universities frequently handle student grievances through informal, paper-based, or fragmented channels, making it difficult to maintain accountability, track resolution times, or assign complaints to the responsible academic departments.",
-    "ar": "غالباً ما تتعامل المؤسسات التعليمية مع مشكلات الطلاب بطرق ورقية أو غير مركزية، مما يصعب توثيق الشكاوى أو معرفة أوقات الاستجابة ومتابعة التوجيه للقسم الأكاديمي المختص."
+    "ar": "كثيراً ما تُعالَج شكاوى الطلبة على الورق أو عبر قنوات متفرقة. فلا يُعرف من المسؤول عنها، ولا كم استغرق حلّها، ولا إلى أي قسم يجب أن تصل."
   },
   "solution": {
     "en": "A digital grievance workflow system that routes complaints to appropriate department heads based on major, supports multi-tier escalation to deans and administrators, and maintains transparent status transitions with complete assignment history.",
-    "ar": "نظام رقمي منظم يوجه الشكاوى لرئيس القسم المختص تلقائياً، ويدعم التصعيد للعمداء والإدارة، ويوثق مراحل المعالجة والحل مع سجل تاريخي كامل للإجراءات."
+    "ar": "نظام رقمي يرسل الشكوى إلى رئيس القسم المناسب حسب تخصص الطالب، ويصعّدها عند الحاجة إلى العميد والإدارة، ويحفظ تاريخها كاملاً."
   },
   "challenges": {
     "en": [
@@ -105,8 +105,8 @@
       "Implementing hierarchical authorization rules that adapt issue visibility according to the reviewer's departmental scope"
     ],
     "ar": [
-      "تصميم نماذج إدخال متغيرة حسب نوع القضية دون الحاجة لتعديل جداول قاعدة البيانات عند إضافة تصنيف جديد",
-      "تطبيق قواعد صلاحيات هرمية تضبط ظهور القضايا حسب النطاق الأكاديمي لكل مراجع"
+      "نماذج تستوعب أنواعاً مختلفة من القضايا دون تعديل قاعدة البيانات في كل مرة",
+      "إظهار القضايا لكل مراجع حسب نطاق قسمه"
     ]
   },
   "lessonsLearned": {
@@ -115,8 +115,8 @@
       "Tracking full assignment history provides essential accountability in multi-tier grievance resolution systems"
     ],
     "ar": [
-      "حصر إجراءات تغيير الحالة في معاملات قواعد بيانات آمنة يضمن تكامل وصحة البيانات في سير العمل الإداري",
-      "توثيق سجل الإسناد الكامل يوفر الشفافية والمسؤولية اللازمة في أنظمة معالجة الشكاوى الأكاديمية"
+      "وضع كل تغيير في حالة القضية داخل معاملة واحدة يحفظ سلامة البيانات مهما تعقّد المسار",
+      "السجل الكامل للإسناد هو ما يجعل المحاسبة ممكنة"
     ]
   },
   "disclaimers": {
@@ -124,7 +124,7 @@
       "Live demonstration is currently unavailable. Source code is publicly accessible on GitHub."
     ],
     "ar": [
-      "العرض الحي غير متاح حالياً. الشفرة المصدرية متاحة وموثقة على مستودع GitHub."
+      "لا توجد نسخة تجريبية متاحة حالياً. الكود متاح للجميع على GitHub."
     ]
   }
 }

@@ -4,7 +4,7 @@
   "order": 1,
   "homeOrder": 1,
   "team": false,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "diagram": "storefront",
   "cover": {
     "image": "/assets/projects/dukkanak/cover/image.webp",
@@ -31,7 +31,7 @@
   "category": "flagship",
   "ownership": {
     "en": "Independent Build (AI-assisted engineering workflow)",
-    "ar": "بناء مستقل (بالاستعانة بأدوات هندسة البرمجيات بالذكاء الاصطناعي)"
+    "ar": "عمل فردي (بمساعدة أدوات الذكاء الاصطناعي)"
   },
   "role": {
     "en": "Founder and sole developer",
@@ -131,7 +131,7 @@
       "The code is in a private repository, so there is no GitHub link. The live link opens a preview version."
     ],
     "ar": [
-      "الشيفرة في مستودع خاص، لذلك لا يوجد رابط GitHub. الرابط الحي يفتح نسخة تجريبية."
+      "الكود في مستودع خاص، لذلك لا يوجد رابط GitHub. رابط المتجر يفتح نسخة تجريبية."
     ]
   }
 }

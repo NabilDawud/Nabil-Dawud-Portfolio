@@ -19,56 +19,56 @@ export interface FocusArea {
 export const focusAreas: FocusArea[] = [
   {
     id: "backend",
-    title: { en: "Backend Architecture & REST APIs", ar: "هندسة الأنظمة الخلفية والواجهات البرمجية" },
+    title: { en: "Backend Architecture & REST APIs", ar: "الأنظمة الخلفية وواجهات API" },
     description: {
-      en: "Structured API design, request validation, and service-layer decoupling in modern Laravel.",
-      ar: "بناء واجهات برمجية مهيكلة وفصل طبقات الخدمات في بيئة Laravel الحديثة.",
+      en: "Structured APIs, request validation, and separate service layers in modern Laravel, tested and deployed through GitHub Actions.",
+      ar: "واجهات برمجية منظّمة، وتحقّق من كل طلب، وطبقات واضحة في Laravel، مع اختبارات ونشر آلي عبر GitHub Actions.",
     },
-    skills: ["REST APIs", "Laravel"],
+    skills: ["REST APIs", "Laravel", "GitHub Actions (CI/CD)"],
   },
   {
     id: "access",
-    title: { en: "Authentication & Access Systems", ar: "أنظمة المصادقة والتحكم بالوصول" },
+    title: { en: "Authentication & Access Systems", ar: "تسجيل الدخول والصلاحيات" },
     description: {
       en: "Token security, social sign-in, organization access controls, and multi-role workflows.",
-      ar: "مصادقة الرموز المشفرة، الدخول الاجتماعي، صلاحيات المؤسسات، وتدفقات متعددة الأدوار.",
+      ar: "رموز دخول آمنة، ودخول بحساب Google، وصلاحيات واضحة لكل مؤسسة ولكل دور.",
     },
     skills: ["JWT Authentication", "Google OAuth / Socialite", "Organization Access Control", "Multi-Role Workflows"],
   },
   {
     id: "databases",
-    title: { en: "Relational Databases & Schema Modeling", ar: "قواعد البيانات والنمذجة العلائقية" },
+    title: { en: "Relational Databases & Schema Modeling", ar: "تصميم قواعد البيانات" },
     description: {
       en: "Normalized relational schemas, index strategies, SQLite test suites, and migrations.",
-      ar: "مخططات علائقية معيارية، فهرسة موجهة، اختبارات آلية عبر SQLite، وترحيل منظم للبيانات.",
+      ar: "جداول مترابطة بلا تكرار، وفهارس تسرّع البحث، وتغييرات منظّمة، واختبارات آلية عبر SQLite.",
     },
     skills: ["Relational Database Design"],
   },
   {
     id: "offline",
-    title: { en: "Offline-First & Resilient Systems", ar: "الأنظمة التي تعمل بلا اتصال والحلول المرنة" },
+    title: { en: "Offline-First & Resilient Systems", ar: "أنظمة تعمل دون اتصال" },
     description: {
       en: "Route planning on a cached graph without internet, with clear GPS freshness.",
-      ar: "ملاحة عبر شبكة مسارات مخزنة محلياً عند انقطاع الإنترنت، مع مؤشرات حداثة بيانات GPS.",
+      ar: "ينقطع الإنترنت ويبقى تخطيط الرحلة يعمل من شبكة محفوظة على الهاتف، مع عمر واضح لكل موقع GPS.",
     },
     skills: [],
     projects: ["meshwar"],
   },
   {
     id: "fullstack",
-    title: { en: "Modern Full-Stack & Tooling", ar: "التطوير المتكامل وخطوط النشر والتشغيل" },
+    title: { en: "Full-Stack with React", ar: "Full Stack مع React" },
     description: {
-      en: "Server rendering, Arabic RTL styling, and CI/CD with GitHub Actions and Dokku.",
-      ar: "واجهات عربية متوافقة مع RTL، وأتمتة النشر عبر GitHub Actions وDokku.",
+      en: "React and TypeScript interfaces on top of my Laravel backends through Inertia.js, plus Next.js and Arabic right-to-left layouts.",
+      ar: "واجهات React وTypeScript فوق أنظمة Laravel التي أبنيها عبر Inertia.js، ومعها Next.js وتصاميم عربية من اليمين إلى اليسار.",
     },
-    skills: ["Next.js", "GitHub Actions (CI/CD)"],
+    skills: ["React", "TypeScript", "Inertia.js", "Next.js"],
   },
   {
     id: "ai",
-    title: { en: "Responsible AI‑Assisted Engineering", ar: "هندسة البرمجيات المعززة بالذكاء الاصطناعي" },
+    title: { en: "Responsible AI‑Assisted Engineering", ar: "الذكاء الاصطناعي بمسؤولية" },
     description: {
       en: "CLI tools and AI agents for planning, test generation, and code review.",
-      ar: "أدوات الطرفية ووكلاء الذكاء الاصطناعي للتخطيط، وتوليد الاختبارات، وتدقيق الجودة.",
+      ar: "أدوات ووكلاء للتخطيط وكتابة الاختبارات ومراجعة الكود، والقرار يبقى لي.",
     },
     skills: [],
     tools: true,

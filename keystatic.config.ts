@@ -177,6 +177,10 @@ const skills = singleton({
         skills: fields.array(
           fields.object({
             name: fields.text({ label: "Skill", validation: { isRequired: true } }),
+            nameAr: fields.text({
+              label: "Skill in Arabic",
+              description: "Only when the name is a phrase. Leave it empty for product names such as Laravel.",
+            }),
             level: fields.select({
               label: "Level",
               options: [

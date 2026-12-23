@@ -67,6 +67,7 @@ export function CertificateSlider({ label, parts, index, onIndexChange }: Certif
         ref={strip}
         onScroll={handleScroll}
         aria-label={label}
+        tabIndex={0}
         className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth rounded-[14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {parts.map((part) => (

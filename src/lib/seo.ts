@@ -6,11 +6,11 @@ export const SITE_URL = "https://nabil-dawud.vercel.app";
 export const siteText: Record<"title" | "description", Localized> = {
   title: {
     en: "Nabil Dawud — Software Engineer | Backend & Scalable Systems",
-    ar: "نبيل داود — مهندس برمجيات | أنظمة خلفية قابلة للتوسع",
+    ar: "نبيل داود — مهندس برمجيات | أنظمة خلفية بـ Laravel",
   },
   description: {
-    en: "Personal portfolio of Nabil Dawud, Software Engineer focused on Laravel, APIs, and scalable systems. Gaza, Palestine.",
-    ar: "الموقع الشخصي لنبيل داود، مهندس برمجيات متخصص في Laravel والواجهات البرمجية (APIs) والأنظمة القابلة للتوسع. غزة، فلسطين.",
+    en: "Nabil Dawud, Software Engineer in Gaza, Palestine. Laravel backends, APIs, and scalable systems, with React on the front end. See the projects and how they work.",
+    ar: "نبيل داود، مهندس برمجيات من غزة، فلسطين. يبني الأنظمة الخلفية والواجهات البرمجية (APIs) بـ Laravel، ويكمّلها بواجهات React. شاهد مشاريعه وكيف تعمل.",
   },
 };
 

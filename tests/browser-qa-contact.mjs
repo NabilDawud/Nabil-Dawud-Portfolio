@@ -275,7 +275,7 @@ async function runBrowserQA() {
     );
     console.log(`Success alert text: "${alertText.trim()}"`);
     assert(
-      alertText.includes("Inquiry Delivered Successfully") ||
+      alertText.includes("Your message has arrived") ||
         alertText.includes("routed to Nabil's private inbox"),
       "Success alert must confirm delivery"
     );
@@ -321,7 +321,7 @@ async function runBrowserQA() {
     console.log(`Error alert text: "${errorAlertText.trim()}"`);
     assert(
       errorAlertText.includes("Failed") ||
-        errorAlertText.includes("unable to deliver"),
+        errorAlertText.includes("Something went wrong"),
       "Error banner must appear on failure"
     );
 

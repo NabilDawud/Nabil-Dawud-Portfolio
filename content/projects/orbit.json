@@ -4,7 +4,7 @@
   "order": 5,
   "homeOrder": 5,
   "team": true,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "diagram": "none",
   "cover": {
     "image": "/assets/projects/orbit/cover/image.webp",
@@ -23,20 +23,20 @@
   },
   "tagline": {
     "en": "Cross-platform productivity ecosystem for tasks, habits, focus sessions, and AI-assisted goal milestones.",
-    "ar": "منصة إنتاجية لإدارة المهام والعادات وجلسات التركيز والتخطيط الذكي لمراحل الأهداف."
+    "ar": "مهامك وعاداتك وتركيزك في مكان واحد، وذكاء اصطناعي يقسّم هدفك إلى خطوات."
   },
   "category": "backend-api",
   "ownership": {
     "en": "Backend Developer within a Project Team",
-    "ar": "مطور أنظمة خلفية ضمن فريق عمل هندسي"
+    "ar": "مطوّر أنظمة خلفية ضمن فريق"
   },
   "role": {
     "en": "Backend Developer — APIs, Database & Authentication",
-    "ar": "مطور أنظمة خلفية — واجهات برمجية، قواعد بيانات، ومصادقة JWT"
+    "ar": "مطوّر أنظمة خلفية — واجهات API وقاعدة بيانات وتسجيل دخول"
   },
   "period": {
     "en": "Team Build",
-    "ar": "مشروع عمل جماعي"
+    "ar": "مشروع جماعي"
   },
   "featured": false,
   "status": "verified-code",
@@ -60,12 +60,12 @@
       "Focus session tracking engine with pause and resume state endpoints"
     ],
     "ar": [
-      "مصادقة لاحالة (Stateless JWT) باستخدام php-open-source-saver/jwt-auth مع تجديد التوكن وإدارة الملف الشخصي",
-      "تسجيل دخول مزدوج يدعم البريد الإلكتروني أو رقم الهاتف مع تأكيد الحساب واستعادة كلمة المرور",
-      "واجهة تكامل مصادقة Google OAuth لتطبيقات الهواتف الذكية",
-      "اقتراح مراحل فرعية ذكية للأهداف بالاعتماد على Gemini API (AiGoalController)",
-      "واجهات REST API مهيكلة لإدارة المهام والعادات وسجلات الإنجاز والتصنيفات",
-      "محرك لتتبع جلسات التركيز مع دعم الإيقاف المؤقت والاستئناف"
+      "دخول برموز JWT دون جلسات على الخادم (php-open-source-saver/jwt-auth)، مع تجديد الرمز وإدارة الملف الشخصي",
+      "تسجيل الدخول برقم الهاتف أو البريد، مع تأكيد الحساب واستعادة كلمة المرور",
+      "واجهة للدخول بحساب Google من تطبيق الهاتف",
+      "اقتراح خطوات لكل هدف عبر Gemini API (AiGoalController)",
+      "واجهات REST API منظّمة للمهام والعادات والسجلات اليومية والتصنيفات",
+      "متابعة جلسات التركيز مع الإيقاف المؤقت والاستئناف"
     ]
   },
   "verifiedHighlights": {
@@ -76,10 +76,10 @@
       "Authored complete API contract documentation in API_DOCUMENTATION.md for mobile engineering integration"
     ],
     "ar": [
-      "بناء الواجهات الخلفية (REST APIs) في Laravel باستخدام مصادقة JWT للمنصات المتعددة",
-      "التطوير الفردي لخدمة اقتراح مراحل الأهداف الذكية عبر الربط مع Gemini API",
-      "بناء دورة حياة المصادقة: الدخول بالهاتف/البريد، التحقق من البريد، OAuth جوجل، استعادة كلمة المرور، وإدارة الصور الرمزية",
-      "توثيق كافة واجهات النظام البرمجية في ملف API_DOCUMENTATION.md لتسهيل ربط مطوري تطبيقات الموبايل"
+      "بناء واجهات REST API الأساسية في Laravel، مع دخول برموز JWT لتطبيقات الهواتف",
+      "تطوير خدمة اقتراح خطوات الأهداف بمفردي، بالربط مع Gemini API",
+      "بناء الحساب من أوله إلى آخره: الدخول بالهاتف أو البريد، وتأكيد البريد، والدخول بـ Google، واستعادة كلمة المرور، والصورة الشخصية",
+      "توثيق كل الواجهات في API_DOCUMENTATION.md ليربطها مطوّرو التطبيق بسهولة"
     ]
   },
   "architectureHighlights": {
@@ -89,22 +89,22 @@
       "Time-Series Focus Tracking: Normalized relational schemas capturing focus session intervals and habit consistency streaks"
     ],
     "ar": [
-      "أمان التوكنات: توليد وتجديد توكنات JWT مع وسيط برمجي (Middleware) للتحقق من طلبات تطبيقات الهواتف الذكية",
-      "تكامل مراحل الأهداف بالذكاء الاصطناعي: التحقق الصارم من مخرجات Gemini لضمان عودة مصفوفات مراحل مطابقة للمخطط",
-      "تتبع جلسات التركيز: جداول علائقية لتسجيل فترات التركيز ومتابعة استمرارية العادات اليومية"
+      "رموز بدل الجلسات: إصدار رموز JWT وتجديدها، والتحقق من كل طلب يأتي من تطبيقات الهواتف",
+      "ردود ذكاء اصطناعي مضبوطة: يتحقق الخادم من كل رد من Gemini، فلا تصل إلى التطبيق إلا خطوات بالشكل المتفق عليه",
+      "متابعة التركيز: جداول منظّمة تحفظ فترات التركيز وسلاسل الالتزام بالعادات"
     ]
   },
   "overview": {
     "en": "Orbit is a cross-platform productivity and personal development ecosystem. Nabil served as Backend Developer within the team, building Laravel REST APIs, implementing JWT authentication, modeling database schemas for habit tracking and focus sessions, authoring API documentation, and connecting Gemini AI milestone suggestion endpoints.",
-    "ar": "أوربت هو نظام بيئي للإنتاجية والتطوير الشخصي. عمل نبيل كمطور للأنظمة الخلفية ضمن الفريق، حيث بنى واجهات الـ REST API في Laravel، وطبق مصادقة الـ JWT، وصمم قواعد البيانات الخاصة بالعادات وجلسات التركيز، وتكامل مع خدمات الاقتراحات الذكية للأهداف عبر Gemini API، ووثق عقود الـ APIs بالكامل."
+    "ar": "أوربت منصة للإنتاجية وتطوير الذات تعمل على أكثر من نظام. كنتُ مطوّر الأنظمة الخلفية ضمن الفريق: بنيتُ واجهات REST API في Laravel والدخول برموز JWT، وصمّمتُ جداول العادات وجلسات التركيز، وكتبتُ توثيق الواجهات، وربطتُ اقتراح خطوات الأهداف بـ Gemini."
   },
   "problem": {
     "en": "Productivity tracking often separates habits, daily tasks, and long-term goals into disparate apps, making it difficult for users to connect daily micro-actions to overarching achievements.",
-    "ar": "غالباً ما تنفصل تطبيقات تتبع العادات عن المهام اليومية والأهداف الكبرى، مما يصعب على المستخدم ربط جهده اليومي بأهدافه الأساسية."
+    "ar": "العادات في تطبيق، والمهام اليومية في آخر، والأهداف الكبيرة في ثالث. فيصعب أن يرى المستخدم كيف يقرّبه يومه من هدفه."
   },
   "solution": {
     "en": "A unified backend API providing synchronized endpoints for habit consistency, time-blocked focus intervals, and AI-assisted goal breakdowns for client applications.",
-    "ar": "واجهات برمجية موحدة تتيح مزامنة متكاملة بين العادات، فترات التركيز، وتقسيم الأهداف الذكية لتطبيقات المستخدمين."
+    "ar": "نظام خلفي واحد يجمع العادات وفترات التركيز وتقسيم الأهداف بالذكاء الاصطناعي، ويُبقيها متزامنة بين التطبيقات."
   },
   "challenges": {
     "en": [
@@ -112,8 +112,8 @@
       "Structuring AI prompt contracts to return consistent, schema-validated milestone arrays from the Gemini API"
     ],
     "ar": [
-      "بناء استعلامات فعالة لحساب استمرارية العادات (Streaks) مع اختلاف المناطق الزمنية للمستخدمين",
-      "ضبط صياغة مخرجات الذكاء الاصطناعي لضمان عودة مصفوفات مهيكلة ومطابقة للمخطط من Gemini API"
+      "حساب سلاسل العادات وإحصاءات التركيز بسرعة، مع اختلاف المناطق الزمنية للمستخدمين",
+      "صياغة الطلبات إلى Gemini API بحيث يأتي الرد بشكل ثابت يمكن التحقق منه"
     ]
   },
   "lessonsLearned": {
@@ -122,8 +122,8 @@
       "Validating AI responses with strict server-side schemas prevents malformed payloads from breaking client views"
     ],
     "ar": [
-      "استخدام مصادقة JWT غير المقيدة بالحالة يسهل كثيراً ربط تطبيقات الهواتف الذكية ويقلل عبء إدارة الجلسات",
-      "التحقق الصارم من مخرجات الذكاء الاصطناعي على الخادم يمنع وصول بيانات غير متوقعة للواجهات"
+      "الدخول برموز JWT دون جلسات يسهّل ربط تطبيقات الهواتف ويخفّف العبء عن الخادم",
+      "التحقق من ردود الذكاء الاصطناعي على الخادم يمنع رداً غير متوقع من تعطيل الشاشات"
     ]
   },
   "disclaimers": {
@@ -131,7 +131,7 @@
       "Live demonstration is currently unavailable. The repository is an organization repository under BBD Select Digital Training (pending confirmation)."
     ],
     "ar": [
-      "العرض الحي غير متاح حالياً. المستودع البرمجي تابع لمؤسسة BBD Select للتدريب الرقمي (قيد تأكيد الإتاحة)."
+      "لا توجد نسخة تجريبية متاحة حالياً. المستودع تابع لمؤسسة BBD Select للتدريب الرقمي، بانتظار تأكيد إتاحته."
     ]
   }
 }

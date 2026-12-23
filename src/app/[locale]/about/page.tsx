@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { shareImages, SITE_URL } from "@/lib/seo";
 import {
   AboutHeroSection,
+  SkillsSection,
   AcademicCredentialsSection,
   CertificationsGallery,
   AiWorkflowSection,
@@ -19,11 +20,11 @@ export async function generateMetadata({
 
   return {
     title: isAr
-      ? "نبذة مهنية — فلسفة الهندسة والمؤهلات"
-      : "About — Engineering Philosophy & Credentials",
+      ? "نبذة عني — مهاراتي وشهاداتي"
+      : "About — Skills, Degree & Certificates",
     description: isAr
-      ? "تعرف على خلفية نبيل داود في هندسة أنظمة الحاسوب (جامعة الأزهر، 91.44% امتياز مع مرتبة الشرف)، وشهاداته المعتمدة، وفلسفته الهندسية."
-      : "Learn about Nabil Dawud's background in Computer Systems Engineering (Al-Azhar University, 91.44% Honors), verified certifications, disciplined workflow, and engineering philosophy.",
+      ? "نبيل داود، مهندس أنظمة حاسوب من جامعة الأزهر بتقدير ممتاز (91.44%). تعرّف على مهاراته وشهاداته وطريقته في العمل."
+      : "Nabil Dawud, Computer Systems Engineer from Al-Azhar University (Excellent, 91.44%). Skills, certificates you can open, and a way of working with AI.",
     alternates: {
       canonical: isAr ? "/ar/about" : "/about",
       languages: {
@@ -34,11 +35,11 @@ export async function generateMetadata({
     },
     openGraph: {
       title: isAr
-        ? "نبذة عن المهندس نبيل داود | هندسة أنظمة الحاسوب"
+        ? "عن نبيل داود | مهندس أنظمة حاسوب"
         : "About Nabil Dawud | Computer Systems Engineer",
       description: isAr
-        ? "خلفية نبيل داود في هندسة أنظمة الحاسوب والأنظمة الموزعة."
-        : "Nabil Dawud's engineering philosophy, academic credentials, and background.",
+        ? "مهاراته وشهاداته وطريقته في العمل."
+        : "Skills, degree, certificates, and way of working.",
       url: isAr
         ? `${SITE_URL}/ar/about`
         : `${SITE_URL}/about`,
@@ -53,16 +54,19 @@ export default function AboutPage() {
       {/* 1. Hero & Engineering Philosophy */}
       <AboutHeroSection />
 
-      {/* 2. University Degree & Tawjihi Academic Highlight */}
+      {/* 2. Skills, backend first */}
+      <SkillsSection />
+
+      {/* 3. University Degree & Tawjihi Academic Highlight */}
       <AcademicCredentialsSection />
 
-      {/* 3. Verified Certifications Gallery with Lightbox Modal */}
+      {/* 4. Verified Certifications Gallery with Lightbox Modal */}
       <CertificationsGallery />
 
-      {/* 4. Disciplined AI-Assisted Engineering Practice */}
+      {/* 5. Disciplined AI-Assisted Engineering Practice */}
       <AiWorkflowSection />
 
-      {/* 5. Beyond the Code: Operational Resilience Context */}
+      {/* 6. Beyond the Code: Operational Resilience Context */}
       <BeyondCodeSection />
     </main>
   );

@@ -21,10 +21,10 @@ export async function generateMetadata({
 
   return {
     title: isAr
-      ? "دليل المشاريع الهندسية — أعمال مختارة"
+      ? "المشاريع — ماذا بنيت وكيف"
       : "Projects Catalog — Selected Work",
     description: isAr
-      ? "استكشف الأنظمة الإنتاجية المعتمدة، والمعماريات الخلفية، وتطبيقات الويب الشاملة التي بناها نبيل داود."
+      ? "متاجر ومواصلات ومنظمات إنسانية: مشاريع بناها نبيل داود أو شارك في بنائها، ماذا يفعل كل منها وكيف يعمل."
       : "Explore verified production systems, backend architectures, full-stack applications, and academic engineering projects built by Nabil Dawud.",
     alternates: {
       canonical: isAr ? "/ar/projects" : "/projects",
@@ -36,10 +36,10 @@ export async function generateMetadata({
     },
     openGraph: {
       title: isAr
-        ? "دليل المشاريع الهندسية | نبيل داود"
+        ? "مشاريع نبيل داود"
         : "Engineering Projects Catalog | Nabil Dawud",
       description: isAr
-        ? "أنظمة برمجية موثقة ومعماريات خلفية قوية."
+        ? "ماذا يفعل كل مشروع، وكيف بُني."
         : "Verified production backend systems and architecture case studies.",
       url: isAr
         ? `${SITE_URL}/ar/projects`

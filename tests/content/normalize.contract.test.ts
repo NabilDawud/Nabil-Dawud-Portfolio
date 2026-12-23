@@ -125,9 +125,9 @@ test("Keystatic omits empty strings inside en/ar pairs ({} or one side missing)"
   assert.deepStrictEqual(skills.aiWorkflowTools[0].description, { en: "", ar: "و" });
 });
 
-test("normalizeSkills drops empty verifiedInProjects lists", () => {
+test("normalizeSkills drops empty verifiedInProjects lists and empty Arabic names", () => {
   const skills = normalizeSkills({
-    groups: [{ id: "g", skills: [{ name: "PHP", level: "core", verifiedInProjects: [] }] }],
+    groups: [{ id: "g", skills: [{ name: "PHP", nameAr: "", level: "core", verifiedInProjects: [] }] }],
     aiWorkflowTools: [],
   }) as { groups: { skills: Record<string, unknown>[] }[] };
   assert.deepStrictEqual(skills.groups[0].skills[0], { name: "PHP", level: "core" });

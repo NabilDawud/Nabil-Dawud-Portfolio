@@ -62,7 +62,6 @@
   --font-display-ar: var(--font-display-ar);
   --font-sans: var(--font-sans);
   --font-sans-ar: var(--font-sans-ar);
-  --font-mono: var(--font-mono);
 }
 
 :root {
@@ -95,6 +94,14 @@ body {
 
 [dir="rtl"] .font-display {
   font-family: var(--font-display-ar), var(--font-display), sans-serif;
+}
+
+/* Don't leave one word alone on the last line. text-balance on an element still wins. */
+@layer base {
+  p,
+  li {
+    text-wrap: pretty;
+  }
 }
 
 /* One clear focus ring everywhere. */

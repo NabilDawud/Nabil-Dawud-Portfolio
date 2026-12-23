@@ -4,7 +4,7 @@
   "order": 4,
   "homeOrder": 4,
   "team": false,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "diagram": "none",
   "cover": {
     "image": "/assets/projects/apartment-marketplace/cover/image.webp",
@@ -20,20 +20,20 @@
   },
   "title": {
     "en": "Apartment Maintenance Marketplace",
-    "ar": "سوق صيانة الشقق السكنية"
+    "ar": "سوق صيانة الشقق"
   },
   "tagline": {
     "en": "Arabic-first multi-role maintenance platform connecting owners, tenants, technicians, and administrators.",
-    "ar": "منصة متعددة الأدوار باللغة العربية تربط بين ملاك العقارات والمستأجرين وفنيي الصيانة والإدارة."
+    "ar": "من بلاغ العطل إلى إصلاحه: منصة عربية تجمع المالك والمستأجر والفني والإدارة."
   },
   "category": "fullstack",
   "ownership": {
     "en": "Full Stack Build (AI-assisted engineering workflow)",
-    "ar": "تطوير شامل (بالاستعانة بأدوات هندسة البرمجيات بالذكاء الاصطناعي)"
+    "ar": "Full Stack (بمساعدة أدوات الذكاء الاصطناعي)"
   },
   "role": {
     "en": "Full Stack Developer",
-    "ar": "مطور ويب متكامل"
+    "ar": "مطوّر Full Stack"
   },
   "period": {
     "en": "2024",
@@ -62,11 +62,11 @@
       "Type-safe database modeling with Prisma ORM and PostgreSQL"
     ],
     "ar": [
-      "واجهة عربية أصيلة مع دعم كامل وتلقائي لتخطيط الاتجاه من اليمين إلى اليسار (RTL)",
-      "مصادقة مستخدمين متعددة الأدوار وإدارة الجلسات باستخدام Better Auth",
-      "شاشات وسير عمل مخصص لكل دور: ملاك العقارات، المستأجرون، فنيو الصيانة، والإدارة",
-      "تتبع دورة حياة طلبات الصيانة من مرحلة الإنشاء وحتى الإنجاز",
-      "نمذجة قواعد بيانات آمنة الأنواع باستخدام Prisma ORM وPostgreSQL"
+      "واجهة عربية أولاً، مبنية من اليمين إلى اليسار منذ البداية",
+      "تسجيل دخول وجلسات لأدوار متعددة عبر Better Auth",
+      "شاشات وخطوات مخصصة لكل دور: المالك والمستأجر والفني والإدارة",
+      "متابعة طلب الصيانة من لحظة إرساله حتى إنجازه",
+      "بيانات محدّدة الأنواع عبر Prisma ORM وPostgreSQL"
     ]
   },
   "verifiedHighlights": {
@@ -76,9 +76,9 @@
       "Multi-role application architecture with role-specific views for each user group"
     ],
     "ar": [
-      "تطبيق منشور ويعمل مباشرة على Vercel مع مستودع برمجي عام ومتاح على GitHub",
-      "تجربة مستخدم عربية أصيلة مصممة خصيصاً لبيئة إدارة وصيانة العقارات في المنطقة",
-      "معمارية متعددة الأدوار تقدم شاشات مخصصة لكل فئة من المستخدمين"
+      "تطبيق منشور ويعمل على Vercel، والكود متاح للجميع على GitHub",
+      "تجربة بالعربية أولاً، صُمّمت لطريقة صيانة العقارات في منطقتنا",
+      "تطبيق واحد بأدوار متعددة، ولكل فئة شاشاتها"
     ]
   },
   "architectureHighlights": {
@@ -87,21 +87,21 @@
       "Authentication via Better Auth: Secure credential management and session tokens across diverse user roles with clean role-specific access boundaries"
     ],
     "ar": [
-      "معمارية Next.js App Router: استعلامات خادم مباشرة لقاعدة البيانات مع مكونات تفاعلية للنماذج",
-      "مصادقة Better Auth: إدارة جلسات وبيانات تسجيل دخول آمنة لمختلف أدوار المنصة دون ادعاء صلاحيات معقدة غير موثقة"
+      "بنية Next.js App Router: مكونات الخادم تقرأ من قاعدة البيانات، والنماذج التفاعلية تعمل في المتصفح",
+      "الدخول عبر Better Auth: حفظ آمن لبيانات الدخول والجلسات، وحدود واضحة لكل دور"
     ]
   },
   "overview": {
     "en": "An Arabic-first multi-role web platform designed to streamline apartment and property maintenance requests. Built with Next.js 16, Prisma, Better Auth, and PostgreSQL, it provides dedicated workflows for tenants reporting issues, property owners reviewing quotes, technicians accepting jobs, and system administrators overseeing resolution.",
-    "ar": "منصة ويب متعددة الأدوار مصممة باللغة العربية لتسهيل طلبات صيانة الشقق والعقارات السكنية. بُنيت باستخدام Next.js 16 وPrisma وBetter Auth وPostgreSQL، وتوفر شاشات مخصصة لكل من المستأجرين، الملاك، فنيي الصيانة، ومديري النظام."
+    "ar": "منصة عربية أولاً تسهّل طلب صيانة الشقق والعقارات: المستأجر يبلّغ عن العطل، والمالك يراجع عروض الأسعار، والفني يقبل العمل، والإدارة تتابع حتى الحل. بُنيت بـ Next.js 16 وPrisma وBetter Auth وPostgreSQL."
   },
   "problem": {
     "en": "Property maintenance in the region typically relies on manual phone calls, leading to untracked repairs, delayed responses, and lack of accountability between tenants, property managers, and independent technicians.",
-    "ar": "تعتمد صيانة العقارات عادةً على الاتصالات الهاتفية غير الموثقة، مما يتسبب في تأخر معالجة الأعطال وغياب المتابعة الواضحة بين المستأجرين وملاك العقارات والفنيين."
+    "ar": "تعتمد صيانة العقارات غالباً على المكالمات الهاتفية. تضيع الأعطال دون متابعة، ويتأخر الرد، ولا يُعرف من المسؤول بين المستأجر والمالك والفني."
   },
   "solution": {
     "en": "A structured digital marketplace where maintenance requests are logged, assigned, and tracked through transparent status stages with dedicated role-specific views for all involved parties.",
-    "ar": "سوق رقمي منظم يتيح تسجيل طلبات الصيانة ومتابعة حالتها بشفافية مع توفير تجربة مخصصة لكل مستخدم حسب دوره في العملية."
+    "ar": "سوق رقمي يُسجَّل فيه كل طلب صيانة ويُسنَد ويُتابَع عبر مراحل واضحة، ويرى كل طرف ما يخصّه."
   },
   "challenges": {
     "en": [
@@ -109,8 +109,8 @@
       "Structuring multi-role session boundaries and role-specific views without overcomplicating data access patterns"
     ],
     "ar": [
-      "تصميم واجهات عربية تدعم RTL بسلاسة تامة على الهواتف والشاشات الكبيرة",
-      "ضبط حدود الجلسات والشاشات المخصصة لكل دور دون تعقيد غير مبرر في نماذج البيانات"
+      "تصميم واجهات عربية تبدو طبيعية على كل الشاشات، من الهاتف إلى سطح المكتب",
+      "فصل جلسات كل دور وشاشاته دون تعقيد الوصول إلى البيانات"
     ]
   },
   "lessonsLearned": {
@@ -119,8 +119,8 @@
       "Designing Arabic-first avoids the costly CSS restructuring often required when retrofitting RTL support later"
     ],
     "ar": [
-      "أمان الأنواع الذي يوفره Prisma يقلل بشكل ملموس من أخطاء البيانات غير المتوقعة",
-      "التصميم بالعربية منذ البداية يوفر وقتاً كبيراً مقارنة بمحاولة إضافة دعم RTL لاحقاً"
+      "تحديد الأنواع في Prisma يقلّل أخطاء البيانات بين الخادم والواجهة",
+      "البدء بالعربية أسهل بكثير من إضافة الاتجاه من اليمين إلى اليسار لاحقاً"
     ]
   },
   "disclaimers": {
@@ -128,7 +128,7 @@
       "Developed utilizing an AI-assisted engineering workflow with verified role-specific views."
     ],
     "ar": [
-      "طُوّر بالاستعانة بأدوات هندسة البرمجيات بالذكاء الاصطناعي مع شاشات مخصصة للأدوار."
+      "طُوّر بمساعدة أدوات الذكاء الاصطناعي، مع التحقق من شاشات كل دور."
     ]
   }
 }

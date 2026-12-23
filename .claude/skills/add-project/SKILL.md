@@ -16,7 +16,7 @@ Produces `content/projects/<slug>.json` with `published: false`. The owner revie
    - No invented metrics, users, clients or outcomes. `challenges` and `lessonsLearned` are the owner's experience: propose them from the code and flag them for review.
    - Correct `category`, `team`, `status` and `techStack`. `verified-code` needs code you read; `verified-demo` needs a demo you opened. Otherwise keep `pending-verification`.
    - No email addresses, `mailto:` links or private repository links.
-6. **Write the Arabic** (`ar`) for every field as natural Arabic, not word-for-word. Keep technology names in Latin script. `en` and `ar` lists have the same number of items in the same order.
+6. **Write the Arabic** (`ar`) for every field as natural Arabic, not word-for-word, following "Arabic voice" in `docs/content-guide.md`. Keep technology names in Latin script. `en` and `ar` lists have the same number of items in the same order.
 7. **Check:** `npm test`, `npx tsc --noEmit`, `npm run lint`. A leftover `TODO:` only fails once the project is published, so also run `grep -n "TODO:" content/projects/<slug>.json` and expect nothing.
 8. **Report:** the file, the evidence behind each highlight, anything you left out or weren't sure of, and the review link `http://localhost:3000/keystatic/collection/projects/item/<slug>`. Mention which skills in `content/skills.json` the project proves; add it to their `verifiedInProjects` only when it is published, because references to drafts fail the tests.
 

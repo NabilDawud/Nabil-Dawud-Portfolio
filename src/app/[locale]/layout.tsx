@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import {
   Plus_Jakarta_Sans,
   Geist,
-  Geist_Mono,
   Alexandria,
   IBM_Plex_Sans_Arabic,
 } from "next/font/google";
@@ -31,12 +30,6 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const alexandria = Alexandria({
   variable: "--font-display-ar",
   subsets: ["arabic"],
@@ -48,7 +41,8 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-sans-ar",
   subsets: ["arabic"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  // Each weight is a file every visitor downloads. Medium text falls back to 400, bold to 600.
+  weight: ["400", "600"],
 });
 
 export async function generateMetadata({
@@ -116,7 +110,6 @@ export default async function RootLayout({
       className={`
         ${plusJakartaSans.variable} 
         ${geistSans.variable} 
-        ${geistMono.variable} 
         ${alexandria.variable} 
         ${ibmPlexArabic.variable}
         h-full antialiased

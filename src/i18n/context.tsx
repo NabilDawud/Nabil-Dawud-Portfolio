@@ -13,6 +13,7 @@ import { defaultLocale, getDirection, isRTL } from "./config";
 import { enDictionary } from "./dictionaries/en";
 import { arDictionary } from "./dictionaries/ar";
 import { Dictionary } from "./types";
+import { keepJoined } from "@/lib/utils";
 
 interface LanguageContextType {
   locale: Locale;
@@ -84,7 +85,7 @@ export function LanguageProvider({
   const l = useCallback(
     <T,>(item: Localized<T>): T => {
       if (!item) return ("" as unknown) as T;
-      return item[locale] ?? item.en;
+      return keepJoined(item[locale] ?? item.en);
     },
     [locale]
   );
