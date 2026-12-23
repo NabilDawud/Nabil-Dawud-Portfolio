@@ -3,7 +3,7 @@ import Image from "next/image";
 import { profile } from "@/data/profile";
 import { useLanguage } from "@/i18n";
 import { portraitUrl } from "@/lib/pictures/urls";
-import { dust } from "./dust";
+import { dust } from "./motes";
 import { Dust } from "./Dust";
 
 const MOTES = dust(44, 11);

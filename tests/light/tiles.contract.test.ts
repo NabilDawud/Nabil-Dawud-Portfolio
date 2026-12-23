@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { dust } from "@/components/light/dust";
+import { dust } from "@/components/light/motes";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ProjectTile } from "@/components/projects/ProjectTile";
 import { profile } from "@/data/profile";
