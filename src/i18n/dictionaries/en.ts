@@ -9,7 +9,6 @@ export const enDictionary = {
     contact: "Contact",
     requestCv: "Request CV",
     switchLanguage: "عربي",
-    language: "Language",
     openMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
   },
@@ -18,21 +17,11 @@ export const enDictionary = {
     headlineLead: "Thoughtful Engineering.",
     headlineAccent: "Powerful Backends.",
     supportingText: "Software Engineer focused on Laravel, APIs, and scalable systems, with React on the front end.",
-    academicNote: "Computer Systems Engineering Graduate, Al-Azhar University",
     exploreWork: "Explore My Work",
     requestCv: "Request CV",
-    location: "Gaza, Palestine",
   },
   focus: {
     homeTitle: "What I work on",
-    sectionBadge: "Technical Focus",
-    sectionTitle: "Engineering Specialties & Grounded Competencies",
-    sectionSubtitle: "Core competencies developed through practical software engineering and verified project implementations.",
-    levels: {
-      core: "Core Competency",
-      familiar: "Familiarity",
-      workflow: "Tooling & Workflow",
-    },
   },
   projects: {
     homeTitle: "Projects",
@@ -42,7 +31,6 @@ export const enDictionary = {
     readCase: "Read the case study",
     openStore: "Open the live store",
     code: "GitHub",
-    built: "Built with",
     filterLabel: "Filter projects",
     cues: {
       storefront: "Run an order yourself",
@@ -155,16 +143,12 @@ export const enDictionary = {
       ],
       approved: "Approved",
     },
-    sectionBadge: "Selected Work",
-    sectionTitle: "Engineered for Resilience & Real-World Demands",
-    sectionSubtitle: "Featured case studies highlighting backend architectures, offline-first routing, and scalable APIs.",
     viewAll: "View All Projects",
     nextProject: "Next Project",
     prevProject: "Previous Project",
     noProjectsFound: "No projects found matching this filter.",
     showAll: "Show All Projects",
     liveDemo: "Live Demo",
-    sourceCode: "GitHub Repository",
     cicdPipeline: "CI/CD Pipeline",
     signals: {
       lastCommit: "Last commit",
@@ -206,7 +190,6 @@ export const enDictionary = {
     },
   },
   journey: {
-    sectionBadge: "Professional Journey",
     sectionTitle: "Practical Engineering, Training & Education",
     sectionSubtitle: "A transparent timeline of hands-on project collaboration, specialized training, and academic foundations.",
     viewFullStory: "More About Me",
@@ -217,7 +200,6 @@ export const enDictionary = {
     },
   },
   about: {
-    sectionBadge: "About Me",
     sectionTitle: "Engineering Philosophy & Background",
     sectionSubtitle: "A Computer Systems Engineer dedicated to robust backend architecture, scalable APIs, and resilient real-world systems.",
     skillsTitle: "Skills",
@@ -225,7 +207,6 @@ export const enDictionary = {
     degreeTitle: "Computer Systems Engineering",
     universityName: "Al-Azhar University",
     facultyName: "College of Engineering and Information Technology",
-    gradeLabel: "Graduation Grade",
     gradeValue: "91.44% — Excellent",
     curriculumTitle: "5-Year Engineering Curriculum",
     curriculumDescription: "Comprehensive 5-year engineering curriculum covering computer architecture, operating systems, algorithm design, database theory, data communications, and software engineering principles.",
@@ -259,7 +240,6 @@ export const enDictionary = {
     ctaTitle: "Let's build something scalable together.",
     ctaText: "Available for backend and full-stack engineering roles and collaborative development teams.",
     ctaButton: "Initiate Contact",
-    sectionBadge: "Get In Touch",
     sectionTitle: "Let's Build Something Resilient Together",
     sectionSubtitle: "Open to backend software engineering roles, team collaboration, and scalable system design.",
     formTitle: "Send a Direct Inquiry",
@@ -289,7 +269,6 @@ export const enDictionary = {
   },
   footer: {
     rights: "All rights reserved.",
-    location: "Gaza, Palestine",
   },
   cvRequest: {
     modalTitle: "Request CV",
@@ -311,17 +290,6 @@ export const enDictionary = {
       "Thank you for your interest! I will review your request personally and get back to you shortly.",
     closeButton: "Close",
     errorGeneric: "Something went wrong on my side, and your request was not sent. Please try again in a few minutes.",
-    errors: {
-      nameRequired: "Full name is required",
-      nameMin: "Name must be at least 2 characters",
-      nameMax: "Name must be at most 100 characters",
-      emailRequired: "Email address is required",
-      emailInvalid: "Please enter a valid email address",
-      purposeRequired: "Purpose of request is required",
-      purposeMin: "Purpose must be at least 5 characters",
-      purposeMax: "Purpose must be at most 500 characters",
-      organizationMax: "Organization must be at most 100 characters",
-    },
   },
   missing: {
     tabTitle: "Page Not Found",
@@ -331,10 +299,6 @@ export const enDictionary = {
     home: "Go to the home page",
   },
   common: {
-    loading: "Loading...",
     tooManyMessages: "You have sent several messages in a short time. Please wait a little, then try again.",
-    error: "An unexpected error occurred.",
-    readMore: "Learn More",
-    close: "Close",
   },
 };

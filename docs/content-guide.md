@@ -106,7 +106,7 @@ To have the case study drafted as well, ask Claude Code to "add this project: <r
 6. Optional: add truth-constraint assertions for the project in `tests/projects/data-integrity.contract.test.ts`, as the audited projects have.
 7. Check: `npm test`, `npx tsc --noEmit`, `npm run lint`. Then open `/projects/<slug>` and `/ar/projects/<slug>` in the dev server and check both directions on a phone-sized screen.
 
-The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so a new project doesn't break them. The two manual QA scripts `tests/browser-qa-projects.mjs` and `tests/browser-qa-milestone-8.mjs` still expect 5 cards; update them when you add a project.
+The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so a new project doesn't break them. The browser tests in `tests/site/` read the pages from the sitemap, so a new project is checked by itself.
 
 ## Pictures
 
