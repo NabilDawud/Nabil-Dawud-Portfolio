@@ -12,6 +12,7 @@ const paths = sitemap().flatMap(({ url }) => {
   const path = new URL(url).pathname;
   return path.startsWith("/ar") ? [] : [path, path === "/" ? "/ar" : `/ar${path}`];
 });
+
 /** Each page is opened on a computer and on a phone, then made narrower. */
 const DEVICES = [
   { widths: [1440, 768], height: 900, isMobile: false, hasTouch: false },
@@ -30,6 +31,7 @@ function look() {
   return {
     lang: html.lang,
     dir: html.dir,
+    width: innerWidth,
     tooWide: html.scrollWidth - html.clientWidth,
     h1: levels.filter((level) => level === 1).length,
     skipped: levels.filter((level, i) => i > 0 && level > levels[i - 1] + 1).length,
@@ -63,7 +65,7 @@ describe("Every page fits every screen, and has one heading and no errors", { co
             }
             assert.deepStrictEqual(
               await page.evaluate(look),
-              { lang: arabic ? "ar" : "en", dir: arabic ? "rtl" : "ltr", tooWide: 0, h1: 1, skipped: 0, landmarks: [], small: [] },
+              { lang: arabic ? "ar" : "en", dir: arabic ? "rtl" : "ltr", width, tooWide: 0, h1: 1, skipped: 0, landmarks: [], small: [] },
               `${path} at ${width} pixels`
             );
           }
