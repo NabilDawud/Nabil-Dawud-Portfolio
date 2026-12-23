@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import type { Project } from "@/data/types";
 import { useLanguage } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ export function Screens({ project, className }: { project: Project; className?: 
   return (
     <div className={cn("relative h-[clamp(420px,125vw,560px)] lg:h-[min(650px,51vw)]", className)}>
       <div className="absolute start-0 top-0 h-[78%] w-[88%] overflow-hidden rounded-[14px] lg:end-0 lg:start-auto lg:h-[92%] lg:rounded-2xl">
-        <Image
+        <Picture
           src={screenFor(cover, locale).src}
           alt={l(cover.alt)}
           fill

@@ -124,6 +124,8 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 - **Limits:** PNG, JPG, WebP or AVIF, 4 MB at most. `next build` stops with the file name if a picture is missing or too large; on Vercel the previous deploy stays live.
 - **Description:** one sentence in both languages for people who can't see the picture. A certificate uses its title.
 - **Arabic screens:** if the app has an Arabic version, add it as "Picture for the Arabic site". Without one, the Arabic site shows the first picture.
+- **Shared links:** each project page has its own picture for WhatsApp, LinkedIn and others, in both languages, made from its name and pictures (`src/lib/pictures/share.ts`). A project without pictures shows its name and the light. WhatsApp and LinkedIn keep the old picture of a link they already know for some days.
+- **Replacing a picture:** the new one shows up right after the deploy. Every picture has a version in its address that changes with the files (`src/lib/pictures/version.ts`). In components, use `Picture` from `src/components/ui/Picture.tsx`, not `next/image`. On your own computer, start `npm run dev` again to see a replaced picture.
 - **Made for you:** the gold version of a project picture, the portrait drawn with words, and its shadow are made during the build (`src/lib/pictures/`), so one upload is enough. The words are ready-made sheets in `src/assets/portrait/`.
 
 ## A new drawing or demo

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CertificatePart } from "@/data/types";
 import { useLanguage } from "@/i18n";
@@ -72,7 +72,7 @@ export function CertificateSlider({ label, parts, index, onIndexChange }: Certif
       >
         {parts.map((part) => (
           <li key={part.image} className="w-full shrink-0 snap-start snap-always">
-            <Image
+            <Picture
               src={part.image}
               alt={l(part.title)}
               width={1100}

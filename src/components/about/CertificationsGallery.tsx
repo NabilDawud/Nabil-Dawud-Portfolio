@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { getAllCertifications, getCertificateSlides, slideKey } from "@/data/certifications-helpers";
 import { Certification } from "@/data/types";
 import { useLanguage } from "@/i18n";
@@ -43,7 +43,7 @@ function CertificateCard({ cert, openKey, onOpen }: CertificateCardProps) {
         <CertificateSlider label={l(cert.title)} parts={parts} index={part} onIndexChange={setPart} />
       ) : (
         cert.image && (
-          <Image
+          <Picture
             src={cert.image}
             alt=""
             width={1100}

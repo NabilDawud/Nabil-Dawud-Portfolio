@@ -80,6 +80,7 @@ src/
     robots.ts, sitemap.ts
   proxy.ts               # Locale routing: "/" is English (rewritten to /en), "/ar/*" is Arabic, "/en/*" redirects to clean URLs
   data/                  # Types, facades over content/, plus personal.ts and education.ts
+  lib/pictures/          # Pictures made at build time: gold versions, portrait in words, shared links; the pictures' version
   lib/content/           # Content loader (server only), normalizer, validator, dashboard guard
   i18n/                  # Locale config, LanguageProvider, UI dictionaries (en.ts / ar.ts)
   components/

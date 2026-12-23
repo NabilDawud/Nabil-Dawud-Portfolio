@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { education } from "@/data/education";
 import type { CertificateSlide } from "@/data/certifications-helpers";
 import { useLanguage } from "@/i18n";
@@ -32,7 +32,7 @@ function Paper({ src, label, size, isOpen, onOpen, className }: PaperProps) {
         className
       )}
     >
-      <Image src={src} alt="" {...size} sizes="(min-width: 1024px) 320px, 80vw" className="h-auto w-full" />
+      <Picture src={src} alt="" {...size} sizes="(min-width: 1024px) 320px, 80vw" className="h-auto w-full" />
     </button>
   );
 }
