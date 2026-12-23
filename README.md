@@ -42,7 +42,9 @@ The site renders without any environment variables. Only the two email routes (`
 | `npm test` | All `tests/**/*.contract.test.ts` |
 | `npx tsc --noEmit` | Type check |
 
-Three contract tests launch a real browser: `tests/cv/cv-request-ui`, `tests/milestone-8/language-switcher-stability` and `tests/milestone-8/reduced-motion`. They need a running dev server (`TEST_BASE_URL`, default `http://localhost:3000`). Chrome is found through `CHROME_PATH`, else the newest Playwright Chromium in `~/.cache/ms-playwright`, else a system install (`tests/support/browser-env.mjs`). The `tests/browser-qa*.mjs` scripts are manual QA runs that write screenshots to `QA_OUTPUT_DIR` (default `tests/.qa-output/`).
+GitHub Actions runs lint, types, the build and all the tests on every pull request and on `main` (`.github/workflows/tests.yml`).
+
+The contract tests that mention `TEST_BASE_URL` launch a real browser. They need a running site (`TEST_BASE_URL`, default `http://localhost:3000`). Chrome is found through `CHROME_PATH`, else the newest Playwright Chromium in `~/.cache/ms-playwright`, else a system install (`tests/support/browser-env.mjs`). The `tests/browser-qa*.mjs` scripts are manual QA runs that write screenshots to `QA_OUTPUT_DIR` (default `tests/.qa-output/`).
 
 ## Environment variables
 

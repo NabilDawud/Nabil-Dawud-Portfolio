@@ -7,7 +7,7 @@ Bilingual (en / ar) Next.js 16 portfolio. Start with `README.md` for stack and s
 ## Commands
 
 - `npm run dev`, `npm run lint`, `npx tsc --noEmit`, `npm test`
-- The browser contract tests (the ones that mention `TEST_BASE_URL`) need a running server. Chrome is resolved by `tests/support/browser-env.mjs` (`CHROME_PATH` overrides).
+- The browser contract tests (the ones that mention `TEST_BASE_URL`) need a running server. `.github/workflows/tests.yml` runs everything on each pull request. Chrome is resolved by `tests/support/browser-env.mjs` (`CHROME_PATH` overrides).
 
 ## Conventions
 
