@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { X, Send, CheckCircle2, AlertCircle, Loader2, FileText } from "lucide-react";
+import { X, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { useLanguage } from "@/i18n";
 import { Button } from "@/components/ui/Button";
 
@@ -151,12 +151,13 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
         if (data?.errors) {
           setErrors(data.errors);
         } else {
-          setServerErrorMessage(data?.error || t.cvRequest.errorGeneric);
+          // The server's own words are English, so the page never shows them.
+          setServerErrorMessage(response.status === 429 ? t.common.tooManyMessages : t.cvRequest.errorGeneric);
         }
       }
     } catch {
       setSubmitStatus("error");
-      setServerErrorMessage(t.cvRequest.errorGeneric);
+      setServerErrorMessage(t.contact.networkError);
     } finally {
       setIsSubmitting(false);
     }
@@ -211,7 +212,7 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
             <h3 className="text-xl font-bold text-ivory">
               {t.cvRequest.successTitle}
             </h3>
-            <p className="text-sand text-sm leading-relaxed max-w-md mx-auto">
+            <p className="text-sand text-[15px] leading-relaxed max-w-md mx-auto">
               {t.cvRequest.successMessage}
             </p>
             <div className="pt-4">
@@ -223,26 +224,19 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
         ) : (
           /* Request Form */
           <div>
-            <div className="flex items-center gap-2.5 text-champagne mb-2">
-              <FileText className="w-5 h-5 shrink-0" />
-              <span className="text-xs uppercase tracking-wider font-semibold">
-                {t.cvRequest.modalTitle}
-              </span>
-            </div>
-
             <h3
               id="cv-modal-title"
-              className="text-xl sm:text-2xl font-bold text-ivory tracking-tight mb-2"
+              className="pe-12 font-display text-2xl font-bold leading-[1.35] text-ivory mb-2"
             >
               {t.cvRequest.modalTitle}
             </h3>
-            <p className="text-sand text-xs sm:text-sm leading-relaxed mb-6">
+            <p className="text-sand text-[15px] leading-relaxed mb-6">
               {t.cvRequest.modalSubtitle}
             </p>
 
             {serverErrorMessage && (
               <div
-                className="mb-5 p-3 rounded-xl bg-red-950/40 border border-red-800/60 text-red-300 text-xs sm:text-sm flex items-start gap-2.5"
+                className="mb-5 p-3 rounded-xl bg-red-950/40 border border-red-800/60 text-red-300 text-sm flex items-start gap-2.5"
                 role="alert"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -267,7 +261,7 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
               <div>
                 <label
                   htmlFor="cv-fullName"
-                  className="block text-xs font-medium text-ivory mb-1.5"
+                  className="block text-[15px] font-semibold text-ivory mb-1.5"
                 >
                   {t.cvRequest.fullNameLabel}{" "}
                   <span className="text-champagne">*</span>
@@ -282,12 +276,12 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
                   disabled={isSubmitting}
                   aria-invalid={!!errors.fullName}
                   aria-describedby={errors.fullName ? "cv-fullName-err" : undefined}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-sm placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-base placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 ${
                     errors.fullName ? "border-red-500/80" : "border-border-subtle hover:border-sand/40"
                   }`}
                 />
                 {errors.fullName && (
-                  <p id="cv-fullName-err" className="text-red-400 text-xs mt-1 font-medium">
+                  <p id="cv-fullName-err" className="text-red-400 text-sm mt-1">
                     {errors.fullName}
                   </p>
                 )}
@@ -297,7 +291,7 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
               <div>
                 <label
                   htmlFor="cv-email"
-                  className="block text-xs font-medium text-ivory mb-1.5"
+                  className="block text-[15px] font-semibold text-ivory mb-1.5"
                 >
                   {t.cvRequest.emailLabel}{" "}
                   <span className="text-champagne">*</span>
@@ -312,12 +306,12 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
                   disabled={isSubmitting}
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? "cv-email-err" : undefined}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-sm placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-base placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 ${
                     errors.email ? "border-red-500/80" : "border-border-subtle hover:border-sand/40"
                   }`}
                 />
                 {errors.email && (
-                  <p id="cv-email-err" className="text-red-400 text-xs mt-1 font-medium">
+                  <p id="cv-email-err" className="text-red-400 text-sm mt-1">
                     {errors.email}
                   </p>
                 )}
@@ -327,10 +321,10 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
               <div>
                 <label
                   htmlFor="cv-org"
-                  className="block text-xs font-medium text-ivory mb-1.5"
+                  className="block text-[15px] font-semibold text-ivory mb-1.5"
                 >
                   {t.cvRequest.organizationLabel}{" "}
-                  <span className="text-sand text-[11px] font-normal">
+                  <span className="text-sand text-sm font-normal">
                     {t.cvRequest.organizationOptional}
                   </span>
                 </label>
@@ -344,12 +338,12 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
                   disabled={isSubmitting}
                   aria-invalid={!!errors.organization}
                   aria-describedby={errors.organization ? "cv-org-err" : undefined}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-sm placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-base placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 ${
                     errors.organization ? "border-red-500/80" : "border-border-subtle hover:border-sand/40"
                   }`}
                 />
                 {errors.organization && (
-                  <p id="cv-org-err" className="text-red-400 text-xs mt-1 font-medium">
+                  <p id="cv-org-err" className="text-red-400 text-sm mt-1">
                     {errors.organization}
                   </p>
                 )}
@@ -359,7 +353,7 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
               <div>
                 <label
                   htmlFor="cv-purpose"
-                  className="block text-xs font-medium text-ivory mb-1.5"
+                  className="block text-[15px] font-semibold text-ivory mb-1.5"
                 >
                   {t.cvRequest.purposeLabel}{" "}
                   <span className="text-champagne">*</span>
@@ -374,12 +368,12 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
                   disabled={isSubmitting}
                   aria-invalid={!!errors.purpose}
                   aria-describedby={errors.purpose ? "cv-purpose-err" : undefined}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-sm placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 resize-none ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border text-ivory text-base placeholder:text-sand/50 transition-colors focus:outline-none focus:ring-2 focus:ring-champagne/60 resize-none ${
                     errors.purpose ? "border-red-500/80" : "border-border-subtle hover:border-sand/40"
                   }`}
                 />
                 {errors.purpose && (
-                  <p id="cv-purpose-err" className="text-red-400 text-xs mt-1 font-medium">
+                  <p id="cv-purpose-err" className="text-red-400 text-sm mt-1">
                     {errors.purpose}
                   </p>
                 )}

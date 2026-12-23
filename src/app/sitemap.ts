@@ -4,19 +4,22 @@ import { getAllProjects } from "@/lib/content/projects";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nabil-dawud.vercel.app";
 
-  // Static verified milestone dates reflecting actual content updates
-  const coreMilestoneDate = new Date("2026-11-07");
+  const projects = getAllProjects();
+  /** The day the texts of the about and contact pages last changed. */
+  const textDate = "2026-12-23";
+  /** Pages that list the projects are as new as the newest project. */
+  const listDate = projects.map((project) => project.updatedAt).reduce((a, b) => (a > b ? a : b), textDate);
 
   const staticPages = [
-    { path: "", priority: 1.0, changeFrequency: "monthly" as const },
-    { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/projects", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/contact", priority: 0.7, changeFrequency: "yearly" as const },
+    { path: "", date: listDate, priority: 1.0, changeFrequency: "monthly" as const },
+    { path: "/about", date: textDate, priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/projects", date: listDate, priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/contact", date: textDate, priority: 0.7, changeFrequency: "yearly" as const },
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticPages.map((page) => ({
     url: `${baseUrl}${page.path}`,
-    lastModified: coreMilestoneDate,
+    lastModified: new Date(page.date),
     changeFrequency: page.changeFrequency,
     priority: page.priority,
     alternates: {
@@ -28,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  const projectEntries: MetadataRoute.Sitemap = getAllProjects().map((project) => {
+  const projectEntries: MetadataRoute.Sitemap = projects.map((project) => {
     const enUrl = `${baseUrl}/projects/${project.slug}`;
     const arUrl = `${baseUrl}/ar/projects/${project.slug}`;
     const modDate = new Date(project.updatedAt);

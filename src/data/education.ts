@@ -23,8 +23,8 @@ export const education: EducationEntry = {
     ar: "غزة، فلسطين",
   },
   period: {
-    en: "Graduated with Distinction",
-    ar: "تخرج بمرتبة الشرف والامتياز",
+    en: "Graduated 2026",
+    ar: "تخرّج عام 2026",
   },
   document: {
     en: "/assets/education/degree-en.webp",
@@ -41,8 +41,8 @@ export const education: EducationEntry = {
       ar: "99.1%",
     },
     context: {
-      en: "Scientific Stream — Outstanding academic standing providing foundational mathematics and analytical principles.",
-      ar: "الفرع العلمي — تفوق أكاديمي بارز شكّل الأساس المتين للتفكير الرياضي والتحليلي والهندسي.",
+      en: "Scientific Stream — The start of a strong base in mathematics and analysis.",
+      ar: "الفرع العلمي — هنا بدأ الأساس: رياضيات قوية وتفكير تحليلي.",
     },
     document: "/assets/education/tawjihi.webp",
   },

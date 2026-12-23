@@ -14,22 +14,22 @@ export function AboutHeroSection() {
       <Pillars
         items={[
           {
-            title: en ? "Systems Engineering" : "هندسة الأنظمة",
+            title: en ? "Systems Engineering" : "أساس هندسي",
             text: en
-              ? "Rigorous engineering foundation from Al-Azhar University (91.44%)."
-              : "أساس هندسي متين من جامعة الأزهر بتقدير ممتاز (91.44%).",
+              ? "A Computer Systems Engineering degree from Al-Azhar University (91.44%)."
+              : "هندسة أنظمة الحاسوب من جامعة الأزهر، بتقدير ممتاز (91.44%).",
           },
           {
-            title: en ? "Resilient Backends" : "بنى خلفية صامدة",
+            title: en ? "Resilient Backends" : "أنظمة خلفية تصمد",
             text: en
-              ? "Architected for high concurrency, low latency, and partial connectivity."
-              : "تصميم متين للأحمال العالية، الاستجابة السريعة، وظروف الاتصال المتقطع.",
+              ? "Clear layers, careful data, and a plan for weak connections from day one."
+              : "طبقات واضحة، وبيانات دقيقة، وحساب لضعف الاتصال من اليوم الأول.",
           },
           {
-            title: en ? "Human-Led AI" : "قيادة بشرية للذكاء الاصطناعي",
+            title: en ? "Human-Led AI" : "الذكاء الاصطناعي أداة",
             text: en
               ? "Disciplined AI tooling guided by human responsibility and test verification."
-              : "تسخير منضبط لأدوات الذكاء الاصطناعي بمسؤولية هندسية وتدقيق اختباري شامل.",
+              : "يسرّع العمل، وتبقى القرارات والاختبارات والمراجعة مسؤوليتي.",
           },
         ]}
       />

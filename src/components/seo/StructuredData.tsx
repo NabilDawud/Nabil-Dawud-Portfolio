@@ -50,10 +50,10 @@ export function StructuredData({ locale }: StructuredDataProps) {
       "Database Architecture",
       "MySQL",
       "PostgreSQL",
-      "Next.js",
-      "TypeScript",
       "Offline-First Systems",
-      "Distributed Systems",
+      "React",
+      "TypeScript",
+      "Next.js",
     ],
   };
 
@@ -64,7 +64,7 @@ export function StructuredData({ locale }: StructuredDataProps) {
     url: baseUrl,
     name: "Nabil Dawud Portfolio",
     description: isAr
-      ? "الموقع التعريفي والملف المهني للمهندس نبيل داود، مهندس أنظمة وبرمجيات خلفية."
+      ? "موقع نبيل داود الشخصي، مهندس برمجيات متخصص في الأنظمة الخلفية."
       : "Personal portfolio of Nabil Dawud, Software Engineer focused on Laravel, APIs, and scalable systems.",
     inLanguage: ["en", "ar"],
     publisher: {

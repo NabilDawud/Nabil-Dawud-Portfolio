@@ -40,7 +40,7 @@ On a deploy, the dashboard saves by committing to GitHub. Until this is set up, 
 
 ## Rules
 
-1. **Both languages, always.** Every `Localized` field needs `en` and `ar`. The Arabic should be a real translation, not a copy of the English.
+1. **Both languages, always.** Every `Localized` field needs `en` and `ar`. The Arabic is written for Arabic readers, not translated word by word (see "Arabic voice" below).
 2. **Only claims you can back up.** Pick the project `status` that matches the evidence you have:
 
    | Status | Meaning |
@@ -55,6 +55,16 @@ On a deploy, the dashboard saves by committing to GitHub. Until this is set up, 
 3. **No email addresses.** No plaintext emails or `mailto:` links anywhere in data or client code. Contact goes through `/api/contact`.
 4. **Slugs** are lowercase ASCII with hyphens (`/^[a-z0-9-]+$/`), and `id` equals `slug`.
 5. **No private links.** Never link a private repository or an SSH remote. Leave `links.github` as `undefined` for organization repositories you can't share.
+
+### Arabic voice
+
+Strong, clear and easy to read. `tests/content/wording.contract.test.ts` stops the words that broke this before.
+
+- Short sentences that start with what happens: «يخطّط الراكب رحلته من هاتفه حتى دون شبكة».
+- First person for your own work: «بنيتُ», «صمّمتُ».
+- Everyday words: «الكود» not «الشفرة», «كل» not «كافة», «كيف بُني المشروع» not «دراسة حالة تقنية». No heavy praise such as «رصينة» or «صارمة».
+- Keep product names and common terms in Latin letters: Laravel, React, Full Stack, REST API.
+- Backend comes first; React and the front end are described as an addition to it.
 
 ## Adding a project
 
@@ -91,7 +101,7 @@ To have the case study drafted as well, ask Claude Code to "add this project: <r
    | `cover`, `phone` | A wide and a phone screenshot, both optional (see "Pictures" below). In the wide picture, `light` (`x` and `y`, percent from the left and top) is where the circle of light starts; leave it out for the middle |
    | `diagram` | `"none"` shows the project's pictures; this is right for almost every project. The others are drawn in code: `"mishwar"` (transit map, with a network switch on the project page), `"storefront"` (shop front, with an order to run; needs both pictures) and `"approvals"` (approval route with a stamp). For a new one, see "A new drawing or demo" below |
 
-4. Add the project's ID to `verifiedInProjects` on each skill it proves in `content/skills.json` (a test checks that these references exist).
+4. Add the project's ID to `verifiedInProjects` on each skill it proves in `content/skills.json` (a test checks that these references exist). Every skill is listed on the About page, the first group largest. Fill in `nameAr` only when a skill's name is a phrase; product names such as Laravel stay as they are.
 5. Category: one of `flagship`, `backend-api`, `fullstack`, `academic`. A new category needs `ProjectCategory` in `types.ts`, `ALLOWED_CATEGORIES` in `src/data/projects-helpers.ts`, the validator list, and filter labels in both dictionaries.
 6. Optional: add truth-constraint assertions for the project in `tests/projects/data-integrity.contract.test.ts`, as the audited projects have.
 7. Check: `npm test`, `npx tsc --noEmit`, `npm run lint`. Then open `/projects/<slug>` and `/ar/projects/<slug>` in the dev server and check both directions on a phone-sized screen.

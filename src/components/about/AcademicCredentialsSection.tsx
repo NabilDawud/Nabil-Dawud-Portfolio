@@ -69,12 +69,12 @@ export function AcademicCredentialsSection() {
         title={
           locale === "en"
             ? "University Engineering Degree & Academic Standing"
-            : "الدرجة الهندسية الجامعية والتفوق الأكاديمي"
+            : "أساس أكاديمي قوي"
         }
         lead={
           locale === "en"
             ? "Formal engineering education grounded in rigorous computer systems architecture and verified academic excellence."
-            : "تعليم هندسي أكاديمي راسخ في معمارية أنظمة الحاسوب وتفوق علمي موثق."
+            : "درست هندسة أنظمة الحاسوب وتخرّجت بتقدير ممتاز. افتح أي شهادة لترى الوثيقة."
         }
       >
         <div className="grid gap-8 rounded-[18px] bg-graphite-elevated px-5 py-7 lg:grid-cols-[1fr_250px] lg:gap-14 lg:rounded-3xl lg:px-12 lg:py-11">

@@ -14,11 +14,11 @@ export async function generateMetadata({
 
   return {
     title: isAr
-      ? "تواصل معي — هندسة الأنظمة والبرمجيات الخلفية"
-      : "Contact — Backend & Systems Engineering",
+      ? "تواصل معي — وظائف ومشاريع"
+      : "Contact — Roles & Projects",
     description: isAr
-      ? "تواصل مع نبيل داود بخصوص أدوار هندسة البرمجيات الخلفية، وبناء الأنظمة الموزعة القابلة للتوسع. قناة تواصل مباشرة ومحمية."
-      : "Get in touch with Nabil Dawud for backend software engineering roles, team collaboration, and scalable distributed system design. Direct and secure communication channel.",
+      ? "راسل نبيل داود بخصوص وظيفة في الأنظمة الخلفية أو Full Stack، أو مشروع تريد بناءه. تصل رسالتك إلى بريده الخاص مباشرة."
+      : "Write to Nabil Dawud about a backend or full-stack role, work with a team, or a project you want built. Your message goes straight to a private inbox.",
     alternates: {
       canonical: isAr ? "/ar/contact" : "/contact",
       languages: {
@@ -29,11 +29,11 @@ export async function generateMetadata({
     },
     openGraph: {
       title: isAr
-        ? "تواصل مع المهندس نبيل داود"
-        : "Contact Nabil Dawud | Backend & Systems Engineer",
+        ? "تواصل مع نبيل داود"
+        : "Contact Nabil Dawud | Software Engineer",
       description: isAr
-        ? "قناة تواصل آمنة ومباشرة للتعاون الهندسي."
-        : "Direct communication channel for engineering roles and systems collaboration.",
+        ? "لديك فكرة أو فرصة عمل؟ أرسل رسالة."
+        : "Have a role or a project in mind? Send a message.",
       url: isAr
         ? `${SITE_URL}/ar/contact`
         : `${SITE_URL}/contact`,

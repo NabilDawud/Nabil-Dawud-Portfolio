@@ -4,11 +4,11 @@
       "id": "backend",
       "title": {
         "en": "Backend Architecture & APIs",
-        "ar": "هندسة الأنظمة الخلفية والواجهات البرمجية"
+        "ar": "الأنظمة الخلفية وواجهات API"
       },
       "description": {
-        "en": "Core specialization in structured API development, authentication, and backend services.",
-        "ar": "تخصص أساسي في بناء الـ APIs، أنظمة المصادقة، والخدمات البرمجية الخلفية المتماسكة."
+        "en": "What I do first and most: structured APIs, authentication, and backend services.",
+        "ar": "تخصصي الأول والأهم: واجهات برمجية منظّمة، وتسجيل دخول آمن، وخدمات النظام."
       },
       "skills": [
         {
@@ -42,6 +42,7 @@
         },
         {
           "name": "JWT Authentication",
+          "nameAr": "تسجيل الدخول بـ JWT",
           "level": "core",
           "verifiedInProjects": [
             "orbit"
@@ -56,6 +57,7 @@
         },
         {
           "name": "Organization Access Control",
+          "nameAr": "صلاحيات المؤسسات",
           "level": "core",
           "verifiedInProjects": [
             "masar"
@@ -63,6 +65,7 @@
         },
         {
           "name": "Multi-Role Workflows",
+          "nameAr": "أنظمة متعددة الأدوار",
           "level": "core",
           "verifiedInProjects": [
             "dukkanak",
@@ -79,15 +82,16 @@
       "id": "databases",
       "title": {
         "en": "Databases & Data Modeling",
-        "ar": "قواعد البيانات والنمذجة العلائقية"
+        "ar": "قواعد البيانات"
       },
       "description": {
-        "en": "Relational schema architecture, migrations, and test database constraints.",
-        "ar": "تصميم المخططات العلائقية، ترحيل البيانات (Migrations)، وهيكلة بيئات الاختبار."
+        "en": "Relational tables, migrations, and databases for automated tests.",
+        "ar": "جداول مترابطة، وتغييرات منظّمة، وقواعد بيانات للاختبارات الآلية."
       },
       "skills": [
         {
           "name": "Relational Database Design",
+          "nameAr": "تصميم قواعد البيانات العلائقية",
           "level": "core",
           "verifiedInProjects": [
             "dukkanak",
@@ -114,7 +118,8 @@
           ]
         },
         {
-          "name": "SQLite (Automated Test Suites)",
+          "name": "SQLite for automated tests",
+          "nameAr": "SQLite للاختبارات الآلية",
           "level": "core",
           "verifiedInProjects": [
             "meshwar"
@@ -132,14 +137,44 @@
     {
       "id": "frontend",
       "title": {
-        "en": "Frontend & Full-Stack Integration",
-        "ar": "تطوير الواجهات والتكامل الشامل"
+        "en": "React & the Front End",
+        "ar": "React والواجهات"
       },
       "description": {
-        "en": "Modern interfaces, Arabic RTL design, and interactive client integrations.",
-        "ar": "بناء واجهات حديثة متوافقة بالكامل مع الاتجاه من اليمين إلى اليسار (RTL) وتكامل السيرفر مع العميل."
+        "en": "Added on top of the backend: React and TypeScript interfaces, Arabic right-to-left layouts, and joining the two sides.",
+        "ar": "إضافة فوق الأنظمة الخلفية: واجهات React وTypeScript، وتصاميم عربية من اليمين إلى اليسار، وربط الجانبين معاً."
       },
       "skills": [
+        {
+          "name": "React",
+          "level": "familiar",
+          "verifiedInProjects": [
+            "dukkanak",
+            "apartment-marketplace"
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "level": "familiar",
+          "verifiedInProjects": [
+            "dukkanak",
+            "apartment-marketplace"
+          ]
+        },
+        {
+          "name": "Inertia.js",
+          "level": "familiar",
+          "verifiedInProjects": [
+            "dukkanak"
+          ]
+        },
+        {
+          "name": "Next.js",
+          "level": "familiar",
+          "verifiedInProjects": [
+            "apartment-marketplace"
+          ]
+        },
         {
           "name": "JavaScript (ES6+)",
           "level": "core",
@@ -172,13 +207,6 @@
           ]
         },
         {
-          "name": "Next.js",
-          "level": "familiar",
-          "verifiedInProjects": [
-            "apartment-marketplace"
-          ]
-        },
-        {
           "name": "HTML5 & CSS3",
           "level": "core"
         },
@@ -191,12 +219,12 @@
     {
       "id": "tools",
       "title": {
-        "en": "Tools, DevOps & Workflow",
-        "ar": "الأدوات وبيئة العمل والنشر"
+        "en": "Tools & Deployment",
+        "ar": "الأدوات والنشر"
       },
       "description": {
-        "en": "Version control, automated pipelines, deployment, and testing tools.",
-        "ar": "إدارة الإصدارات، خطوط النشر الآلية (CI/CD)، وأدوات اختبار وتحليل الأنظمة."
+        "en": "Version control, automated deployment, and testing tools.",
+        "ar": "إدارة الإصدارات، والنشر الآلي (CI/CD)، وأدوات الاختبار."
       },
       "skills": [
         {
@@ -244,11 +272,11 @@
       "name": "Claude Code",
       "category": {
         "en": "Autonomous CLI Engineering & Architecture",
-        "ar": "الهندسة البرمجية وتخطيط البنى المعمارية عبر الطرفية"
+        "ar": "التخطيط وكتابة الكود من سطر الأوامر"
       },
       "description": {
         "en": "Deep codebase analysis, test writing, refactoring, and multi-file architecture planning.",
-        "ar": "تحليل شامل لشفرة المصدر، كتابة الاختبارات، وإعادة الهيكلة المعمارية عبر ملفات متعددة."
+        "ar": "فهم المشروع كاملاً، وكتابة الاختبارات، وتحسين الكود، والتخطيط لتغييرات تمس ملفات كثيرة."
       },
       "tasks": {
         "en": [
@@ -257,9 +285,9 @@
           "Refactoring backend services for maintainability"
         ],
         "ar": [
-          "تحليل متطلبات الأنظمة وتخطيط المعماريات البرمجية",
-          "اكتشاف الحالات الحدية (Edge Cases) وتوليد اختبارات الوحدة",
-          "إعادة هيكلة الخدمات الخلفية لتحسين قابلية الصيانة"
+          "تقسيم المتطلبات والتخطيط لبنية النظام",
+          "اكتشاف الحالات النادرة وكتابة اختباراتها",
+          "تحسين الخدمات الخلفية لتسهل صيانتها"
         ]
       }
     },
@@ -267,11 +295,11 @@
       "name": "Google Antigravity",
       "category": {
         "en": "Agentic Systems & Multi-Step Execution",
-        "ar": "الأنظمة الوكيلة وتنفيذ المهام المركبة متعددة المراحل"
+        "ar": "وكلاء ينفّذون المهام على مراحل"
       },
       "description": {
         "en": "Autonomous multi-phase workflows, design system tokenization, and strict environment inspection.",
-        "ar": "إدارة مسارات العمل متعددة المراحل، بناء منظومات التصميم البرمجية، وتدقيق البيئات التقنية."
+        "ar": "عمل على مراحل متتابعة، وبناء نظام تصميم موحّد، وفحص بيئة المشروع."
       },
       "tasks": {
         "en": [
@@ -280,9 +308,9 @@
           "End-to-end build diagnostics and dependency audits"
         ],
         "ar": [
-          "التخطيط المنظم للمشاريع والتحقق المرحلي من الإنجاز",
-          "هيكلة أنظمة التعريب (i18n) وحزم رموز التصميم",
-          "فحص البيئات البرمجية وتدقيق توافقية الحزم"
+          "تخطيط منظّم والتحقق من كل مرحلة",
+          "تجهيز اللغتين ورموز التصميم",
+          "فحص البناء والحزم من البداية إلى النهاية"
         ]
       }
     },
@@ -290,11 +318,11 @@
       "name": "GitHub Copilot",
       "category": {
         "en": "Inline Development & Autocompletion",
-        "ar": "المساعدة البرمجية الحية وتوليد الأنماط الروتينية"
+        "ar": "مساعدة أثناء الكتابة"
       },
       "description": {
         "en": "Accelerating repetitive code patterns, data transfer objects, and framework boilerplate.",
-        "ar": "تسريع كتابة الأنماط البرمجية المكررة، كائنات نقل البيانات (DTOs)، ونماذج أطر العمل."
+        "ar": "تسريع كتابة الأجزاء المتكررة، وكائنات نقل البيانات (DTOs)، وأساسيات أطر العمل."
       },
       "tasks": {
         "en": [
@@ -303,9 +331,9 @@
           "Inline documentation and typing assistance"
         ],
         "ar": [
-          "تسريع كتابة ترحيلات قواعد البيانات والنماذج الروتينية",
-          "توليد قواعد التحقق من صحة مدخلات الـ APIs",
-          "المساعدة في التوثيق الداخلي وتحديد الأنواع (Types)"
+          "كتابة ملفات تغيير قاعدة البيانات المتكررة",
+          "كتابة قواعد التحقق من الطلبات",
+          "المساعدة في التوثيق وتحديد الأنواع"
         ]
       }
     },
@@ -313,11 +341,11 @@
       "name": "OpenAI Codex",
       "category": {
         "en": "Synthesis & API Exploration",
-        "ar": "استكشاف الواجهات البرمجية وتوليد الخوارزميات"
+        "ar": "تجربة الأفكار واستكشاف الواجهات البرمجية"
       },
       "description": {
         "en": "Algorithmic exploration, logic synthesis, and API payload modeling.",
-        "ar": "استكشاف الخوارزميات وصياغة المنطق الرياضي ونمذجة البيانات المتبادلة."
+        "ar": "استكشاف الخوارزميات، وصياغة المنطق، وتصميم شكل البيانات."
       },
       "tasks": {
         "en": [
@@ -326,9 +354,9 @@
           "Fast documentation lookup and syntax reference"
         ],
         "ar": [
-          "بناء نماذج أولية لخوارزميات مسارات النقل",
-          "تحويل صيغ البيانات وإعادة تشكيل هياكلها",
-          "الاستعلام السريع عن الصيغ المرجعية للواجهات البرمجية"
+          "نماذج أولية لخوارزميات مسارات النقل",
+          "تحويل البيانات من شكل إلى آخر",
+          "بحث سريع في التوثيق وصيغ الكتابة"
         ]
       }
     }

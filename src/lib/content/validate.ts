@@ -286,6 +286,7 @@ export function validateSkills(
       const sp = `${path}.skills[${si}]`;
       if (!isRecord(s)) return c.add(`${sp} must be an object`);
       c.string(s, "name", `${sp}.name`);
+      c.string(s, "nameAr", `${sp}.nameAr`, { optional: true });
       c.oneOf(s, "level", `${sp}.level`, SKILL_LEVELS);
       if (s.verifiedInProjects === undefined) return;
       c.stringList(s.verifiedInProjects, `${sp}.verifiedInProjects`);

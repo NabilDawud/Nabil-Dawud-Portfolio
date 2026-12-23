@@ -125,6 +125,7 @@ export function normalizeSkills(raw: unknown): unknown {
         group.skills = group.skills.map((s) => {
           if (!isRecord(s)) return s;
           const skill = { ...s };
+          if (!skill.nameAr) delete skill.nameAr;
           const refs = Array.isArray(skill.verifiedInProjects)
             ? skill.verifiedInProjects.filter((r) => typeof r === "string" && r !== "")
             : skill.verifiedInProjects;

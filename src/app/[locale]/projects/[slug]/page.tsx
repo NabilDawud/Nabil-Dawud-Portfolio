@@ -50,7 +50,7 @@ export async function generateMetadata({
   const arCanonical = `/ar/projects/${project.slug}`;
   const activeCanonical = isAr ? arCanonical : enCanonical;
 
-  const caseStudyLabel = isAr ? "دراسة حالة تقنية" : "Technical Case Study";
+  const caseStudyLabel = isAr ? "كيف بُني المشروع" : "Technical Case Study";
 
   return {
     title: `${projectTitle} — ${caseStudyLabel}`,

@@ -5,15 +5,15 @@
       "type": "experience",
       "title": {
         "en": "Backend Developer — Masar ERP Platform",
-        "ar": "مطور أنظمة خلفية — منصة مسار (ERP)"
+        "ar": "مطوّر أنظمة خلفية — منصة مسار (ERP)"
       },
       "organization": {
         "en": "Engineering Project Team / Taqat",
-        "ar": "فريق العمل الهندسي / منصة طاقات"
+        "ar": "فريق المشروع / طاقات"
       },
       "period": {
         "en": "Verified Project Experience",
-        "ar": "خبرة عملية موثقة في مشروع جماعي"
+        "ar": "عمل ضمن فريق"
       },
       "location": {
         "en": "Gaza, Palestine",
@@ -21,11 +21,11 @@
       },
       "role": {
         "en": "Backend Developer",
-        "ar": "مطور أنظمة خلفية"
+        "ar": "مطوّر أنظمة خلفية"
       },
       "description": {
         "en": "Collaborated within a cross-functional engineering team to build an ERP platform for humanitarian and development organizations, focusing on relational data schemas, REST APIs, and organization access control.",
-        "ar": "المشاركة ضمن فريق هندسي متكامل لتطوير منصة تخطيط موارد المنظمات الإنسانية والتنموية، مع التركيز على نمذجة قواعد البيانات، بناء الـ APIs، وتطبيق سياسات الوصول الإداري."
+        "ar": "عملت ضمن فريق على بناء نظام ERP للمنظمات الإنسانية والتنموية، وركّزت على قاعدة البيانات وواجهات REST API وصلاحيات المؤسسات."
       },
       "highlights": {
         "en": [
@@ -34,9 +34,9 @@
           "Collaborated with frontend developers on API contracts and payload specifications"
         ],
         "ar": [
-          "هيكلة قواعد بيانات علائقية معيارية لإدارة المتطوعين، اللوجستيات الميدانية، والمهام التنفيذية",
-          "تطبيق صلاحيات وصول على مستوى المؤسسات لضمان عزل البيانات بين الأقسام الإغاثية",
-          "التنسيق المستمر مع مطوري الواجهات لتوثيق وتوحيد صيغ تبادل البيانات للواجهات البرمجية"
+          "تصميم جداول منظّمة للمتطوعين والإمداد الميداني والمهام",
+          "صلاحيات على مستوى المؤسسة تعزل بيانات كل قسم إغاثي عن غيره",
+          "الاتفاق مع مطوّري الواجهات على شكل البيانات في كل واجهة برمجية"
         ]
       },
       "verified": true
@@ -46,15 +46,15 @@
       "type": "experience",
       "title": {
         "en": "Backend Developer — Orbit Productivity",
-        "ar": "مطور أنظمة خلفية — منصة أوربت الإنتاجية"
+        "ar": "مطوّر أنظمة خلفية — أوربت للإنتاجية"
       },
       "organization": {
         "en": "Engineering Project Team",
-        "ar": "فريق هندسي تقني"
+        "ar": "فريق المشروع"
       },
       "period": {
         "en": "Team Build",
-        "ar": "مشروع عمل جماعي"
+        "ar": "مشروع جماعي"
       },
       "location": {
         "en": "Gaza, Palestine",
@@ -62,11 +62,11 @@
       },
       "role": {
         "en": "Backend Developer",
-        "ar": "مطور أنظمة خلفية"
+        "ar": "مطوّر أنظمة خلفية"
       },
       "description": {
         "en": "Engineered stateless REST APIs in Laravel for habit tracking, focus sessions, and AI goal milestone recommendations within a collaborative team environment.",
-        "ar": "تطوير واجهات REST API لاحالة (Stateless) في Laravel لتتبع العادات وجلسات التركيز ومراحل الأهداف الذكية ضمن بيئة فريق عمل مشترك."
+        "ar": "بنيت واجهات REST API في Laravel لتتبّع العادات وجلسات التركيز واقتراح خطوات الأهداف بالذكاء الاصطناعي، ضمن فريق."
       },
       "highlights": {
         "en": [
@@ -75,9 +75,9 @@
           "Built backend integration endpoints for AI-driven milestone decomposition"
         ],
         "ar": [
-          "تطبيق وسيط برمجي لمصادقة JWT لضمان أمان الاتصال عبر مختلف تطبيقات المستخدم",
-          "تصميم نماذج قواعد بيانات علائقية لتسجيل فترات التركيز واستمرارية العادات",
-          "ربط الواجهات الخلفية مع خدمات الذكاء الاصطناعي لتوليد مراحل الأهداف التفصيلية"
+          "دخول برموز JWT يخدم أكثر من تطبيق دون جلسات على الخادم",
+          "تصميم جداول تحفظ فترات التركيز عبر الزمن",
+          "ربط النظام الخلفي بالذكاء الاصطناعي لتقسيم الأهداف إلى خطوات"
         ]
       },
       "verified": true
@@ -87,15 +87,15 @@
       "type": "program",
       "title": {
         "en": "Modern Software Engineering with AI",
-        "ar": "هندسة البرمجيات الحديثة المعززة بالذكاء الاصطناعي"
+        "ar": "هندسة البرمجيات الحديثة بالذكاء الاصطناعي"
       },
       "organization": {
         "en": "NetLoopers",
-        "ar": "برنامج NetLoopers التدريبي"
+        "ar": "برنامج NetLoopers"
       },
       "period": {
         "en": "Professional Development Program",
-        "ar": "برنامج تدريب وتطوير مهني متخصص"
+        "ar": "برنامج تطوير مهني"
       },
       "location": {
         "en": "Remote",
@@ -103,7 +103,7 @@
       },
       "description": {
         "en": "Intensive engineering development focusing on leveraging AI agents, CLI tooling, and modern automated workflows while maintaining rigorous software quality and testing standards.",
-        "ar": "برنامج هندسي مكثف ركز على توظيف وكلاء الذكاء الاصطناعي، أدوات الطرفية، ومسارات العمل المؤتمتة مع الالتزام الصارم بمعايير جودة واختبار البرمجيات."
+        "ar": "برنامج مكثّف في العمل مع وكلاء الذكاء الاصطناعي وأدوات سطر الأوامر والأتمتة الحديثة، مع الحفاظ على جودة البرمجيات واختبارها."
       },
       "highlights": {
         "en": [
@@ -111,8 +111,8 @@
           "Practiced rapid prototyping combined with strict code verification and refactoring"
         ],
         "ar": [
-          "تطبيق التخطيط المعماري والتفكير القائم على الاختبارات باستخدام أحدث أدوات المطورين",
-          "الموازنة بين سرعة بناء النماذج والتدقيق البرمجي وإعادة الهيكلة المنظمة"
+          "التخطيط وكتابة الاختبارات أولاً باستخدام أدوات المطوّرين الحديثة",
+          "بناء نماذج أولية بسرعة، ثم التحقق من الكود وتحسينه"
         ]
       },
       "verified": true
@@ -138,7 +138,7 @@
       },
       "description": {
         "en": "Comprehensive 230-hour accredited technical training covering full-stack web technologies, relational databases, PHP, and modern web application development, completed with an Exceptional grade.",
-        "ar": "تدريب فني معتمد بواقع 230 ساعة تدريبية غطى تقنيات الويب الشاملة، قواعد البيانات العلائقية، لغة PHP، وتطوير التطبيقات الحديثة، وأُنجز بتقدير متميز."
+        "ar": "تدريب معتمد مدته 230 ساعة في تقنيات الويب الكاملة وقواعد البيانات وPHP وتطوير تطبيقات الويب الحديثة، أنهيته بتقدير متميز."
       },
       "highlights": {
         "en": [
@@ -146,8 +146,8 @@
           "Awarded an Exceptional grade by the Palestinian Ministry of Education and Higher Education"
         ],
         "ar": [
-          "تدريب عملي مكثف على برمجة الأنظمة الخلفية، تصميم قواعد البيانات، وتطوير الواجهات التفاعلية",
-          "الحصول على تقدير متميز معتمد من وزارة التربية والتعليم العالي الفلسطينية"
+          "تدريب عملي مكثّف على البرمجة الخلفية وتصميم قواعد البيانات والواجهات المتجاوبة",
+          "تقدير متميز من وزارة التربية والتعليم العالي الفلسطينية"
         ]
       },
       "verified": true
@@ -173,16 +173,16 @@
       },
       "description": {
         "en": "Comprehensive 5-year engineering curriculum covering computer architecture, operating systems, algorithm design, database theory, data communications, and software engineering principles.",
-        "ar": "منهاج هندسي متعمق شمل معمارية الحواسيب، نظم التشغيل، تحليل الخوارزميات، نظريات قواعد البيانات، شبكات الاتصال، ومبادئ هندسة البرمجيات المتقدمة."
+        "ar": "خمس سنوات من دراسة معمارية الحاسوب، وأنظمة التشغيل، وتصميم الخوارزميات، وقواعد البيانات، وشبكات الاتصال، ومبادئ هندسة البرمجيات."
       },
       "highlights": {
         "en": [
-          "Graduated with distinction: 91.44% (Excellent)",
+          "Graduated with an Excellent grade (91.44%)",
           "Deep theoretical and practical foundation in systems architecture and computational performance"
         ],
         "ar": [
-          "التخرج بمرتبة الشرف والامتياز بنسبة 91.44%",
-          "تأسيس نظري وعملي عميق في معمارية الأنظمة الحاسوبية وكفاءة المعالجة"
+          "التخرّج بتقدير ممتاز (91.44%)",
+          "أساس نظري وعملي عميق في بنية الأنظمة وأداء الحوسبة"
         ]
       },
       "verified": true

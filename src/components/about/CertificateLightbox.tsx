@@ -169,7 +169,7 @@ export function CertificateLightbox({
             {(cert.group || cert.verified) && (
               <Badge variant="champagne" size="sm">
                 <FileCheck className="w-3.5 h-3.5 me-1 shrink-0" />
-                {cert.group ? l(cert.group.title) : isRTL ? "معتمد" : "Verified Credential"}
+                {cert.group ? l(cert.group.title) : isRTL ? "شهادة موثّقة" : "Verified Credential"}
               </Badge>
             )}
             {cert.group && (
@@ -253,7 +253,7 @@ export function CertificateLightbox({
                 {/* Verified Metadata Summary Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-start pt-2">
                   <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50">
-                    <span className="text-[11px] font-mono text-sand/60 block">
+                    <span className="text-[13px] text-sand block">
                       {t.about.issuerLabel}
                     </span>
                     <span className="text-xs font-semibold text-ivory line-clamp-2 mt-0.5">
@@ -263,7 +263,7 @@ export function CertificateLightbox({
 
                   {cert.hours && (
                     <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50">
-                      <span className="text-[11px] font-mono text-sand/60 block">
+                      <span className="text-[13px] text-sand block">
                         {t.about.hoursLabel}
                       </span>
                       <span className="text-xs font-semibold text-ivory flex items-center gap-1 mt-0.5">
@@ -275,7 +275,7 @@ export function CertificateLightbox({
 
                   {cert.grade && (
                     <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50">
-                      <span className="text-[11px] font-mono text-sand/60 block">
+                      <span className="text-[13px] text-sand block">
                         {isRTL ? "التقدير" : "Grade"}
                       </span>
                       <span className="text-xs font-semibold text-champagne mt-0.5 block">
@@ -286,7 +286,7 @@ export function CertificateLightbox({
 
                   {cert.dateRange && (
                     <div className="p-3 rounded-lg bg-graphite/60 border border-border-subtle/50 col-span-2 sm:col-span-1">
-                      <span className="text-[11px] font-mono text-sand/60 block">
+                      <span className="text-[13px] text-sand block">
                         {t.about.dateLabel}
                       </span>
                       <span className="text-xs font-semibold text-ivory flex items-center gap-1 mt-0.5">

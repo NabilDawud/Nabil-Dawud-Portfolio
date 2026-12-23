@@ -37,7 +37,7 @@ export const personalBrand: PersonalBrand = {
   },
   title: {
     en: "Software Engineer — Backend / Full Stack",
-    ar: "مهندس برمجيات — أنظمة خلفية وتطوير شامل",
+    ar: "مهندس برمجيات — أنظمة خلفية وFull Stack",
   },
   location: {
     en: "Gaza, Palestine",
@@ -45,25 +45,25 @@ export const personalBrand: PersonalBrand = {
   },
   availability: {
     en: "Open to Work & Collaboration",
-    ar: "متاح للعمل والتعاون المهني",
+    ar: "متاح للعمل والتعاون",
   },
   headline: {
     lead: {
       en: "Thoughtful Engineering.",
-      ar: "هندسة رصينة.",
+      ar: "أبني ما لا تراه،",
     },
     accent: {
       en: "Powerful Backends.",
-      ar: "أنظمة خلفية قوية.",
+      ar: "ليعمل ما تراه.",
     },
   },
   supportingStatement: {
-    en: "Software Engineer focused on Laravel, APIs, and scalable systems.",
-    ar: "مهندس برمجيات متخصص في Laravel، والواجهات البرمجية (APIs)، والأنظمة القابلة للتوسع.",
+    en: "Software Engineer focused on Laravel, APIs, and scalable systems, with React on the front end.",
+    ar: "مهندس برمجيات، أطوّر الأنظمة الخلفية بـ Laravel من قاعدة البيانات إلى الـ API، وأكمّلها بواجهات React.",
   },
   bioPreview: {
-    en: "Computer Systems Engineering graduate from Al-Azhar University building resilient systems, high-throughput APIs, and offline-first architectures.",
-    ar: "خريج هندسة أنظمة الحاسوب من جامعة الأزهر، متخصص في بناء الأنظمة المقاومة لانقطاع الشبكات، وتطوير الـ APIs عالية الكفاءة، والمعماريات البرمجية القابلة للتوسع.",
+    en: "Computer Systems Engineering graduate from Al-Azhar University building backend systems with Laravel, clear APIs, offline-first features, and React interfaces on top.",
+    ar: "خريج هندسة أنظمة الحاسوب من جامعة الأزهر. يبني الأنظمة الخلفية بـ Laravel، وواجهات برمجية واضحة، وميزات تعمل دون اتصال، ويكمّلها بواجهات React.",
   },
   socials: {
     github: "https://github.com/NabilDawud",

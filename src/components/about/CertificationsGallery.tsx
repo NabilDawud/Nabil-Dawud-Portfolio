@@ -26,7 +26,7 @@ function CertificateCard({ cert, openKey, onOpen }: CertificateCardProps) {
   const key = slideKey(cert.id, parts && part);
 
   const facts = [
-    cert.verified && (isRTL ? "معتمد" : "Verified"),
+    cert.verified && (isRTL ? "موثّقة" : "Verified"),
     parts &&
       (totalParts
         ? fill(t.about.coursesCompleted, { count: parts.length, total: totalParts })
@@ -56,7 +56,7 @@ function CertificateCard({ cert, openKey, onOpen }: CertificateCardProps) {
       <p className="mt-1.5 leading-[1.6] text-ivory/85">{l(cert.issuer)}</p>
       {cert.trainingCenter && (
         <p className="leading-[1.6] text-sand">
-          {isRTL ? "الجهة المنفذة: " : "Training Center: "}
+          {isRTL ? "مركز التدريب: " : "Training Center: "}
           {l(cert.trainingCenter)}
         </p>
       )}

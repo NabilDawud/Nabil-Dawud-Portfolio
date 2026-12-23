@@ -15,7 +15,7 @@ export function ContactSidebar() {
     en ? "Timezone: Eastern European Time (UTC+2 / UTC+3)" : "المنطقة الزمنية: توقيت القدس (UTC+2 / UTC+3)",
     en
       ? "Available for remote software engineering contracts & full-time roles"
-      : "متاح لعقود العمل الهندسي عن بعد والوظائف بدوام كامل",
+      : "متاح للعمل عن بُعد، بعقد أو بدوام كامل",
   ];
 
   return (
@@ -24,8 +24,8 @@ export function ContactSidebar() {
         <h2 className={HEADING}>{t.contact.profilesTitle}</h2>
         <p className="mt-2 leading-[1.7] text-sand">
           {en
-            ? "Connect or review verified open-source contributions and engineering credentials."
-            : "يمكنك استعراض المساهمات البرمجية مفتوحة المصدر والحسابات المهنية المعتمدة."}
+            ? "See the code I publish on GitHub, or connect with me on LinkedIn."
+            : "شاهد الكود الذي أنشره على GitHub، أو تواصل معي على LinkedIn."}
         </p>
         <div className="mt-2 flex flex-wrap gap-x-7">
           <TextLink href={personalBrand.socials.github}>GitHub</TextLink>

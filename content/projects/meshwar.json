@@ -4,7 +4,7 @@
   "order": 2,
   "homeOrder": 2,
   "team": false,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "diagram": "mishwar",
   "phone": {
     "image": "/assets/projects/meshwar/phone/image.webp",
@@ -19,16 +19,16 @@
   },
   "tagline": {
     "en": "Offline-first transit network & private trip charter platform designed for Gaza's connectivity conditions.",
-    "ar": "شبكة مواصلات حية تعمل دون اتصال بالإنترنت ومنصة لطلب الرحلات الخاصة مصممة لتحديات الاتصال في غزة."
+    "ar": "خطّط رحلتك في غزة حتى لو انقطع الإنترنت، واطلب رحلة خاصة حين يعود."
   },
   "category": "flagship",
   "ownership": {
     "en": "Independent Build (AI-assisted engineering workflow)",
-    "ar": "بناء مستقل (بالاستعانة بأدوات هندسة البرمجيات بالذكاء الاصطناعي)"
+    "ar": "عمل فردي (بمساعدة أدوات الذكاء الاصطناعي)"
   },
   "role": {
     "en": "Product Engineering & Backend Architecture",
-    "ar": "هندسة المنتج والأنظمة الخلفية وقواعد البيانات"
+    "ar": "تصميم المنتج وبناء النظام الخلفي"
   },
   "period": {
     "en": "2024 — Present",
@@ -66,13 +66,13 @@
       "Automated CI/CD pipeline running SQLite test suites on push and deploying to Dokku"
     ],
     "ar": [
-      "تخطيط رحلات متعددة المراحل دون إنترنت بالاعتماد على التخزين المؤقت لشبكة المسارات دون الحاجة لاتصال بالشبكة بعد الحفظ الأولي",
-      "تتبع حي لمسارات ومركبات النقل مع عرض إحداثيات GPS الأخيرة ومؤشرات حداثة بيانات مقروءة (GPS Data Freshness Indicators مثل: 'آخر موقع: دوار الكويت، منذ 3 دقائق')",
-      "حدود الاتصال الحي: تتبع المركبات اللحظي، عروض أسعار الرحلات الخاصة، والمراسلة تعمل عند توفر الاتصال الخلوي",
-      "طلب رحلات خاصة مع نظام عروض أسعار تفاعلي ومزايدة فورية للسائقين",
-      "نظام مراسلة محمي الخصوصية بين الركاب والسائقين المعتمدين",
-      "تصنيف أنواع المركبات: سيارات خاصة، حافلات صغيرة، وعربات نقل ركاب (عجلة)",
-      "مسار نشر آلي (CI/CD) ينفذ اختبارات آلية عبر SQLite ويحدث النشر تلقائياً على Dokku"
+      "تخطيط رحلات بأكثر من مرحلة دون إنترنت، بعد حفظ شبكة المسارات على الهاتف أول مرة",
+      "تتبّع المركبات على الخطوط، مع آخر موقع معروف وعمره بكلمات واضحة، مثل: «آخر موقع: دوار الكويت، منذ 3 دقائق»",
+      "ما يحتاج إلى الشبكة يعمل حين تتوفر: المواقع الحية، وعروض أسعار السائقين، والمراسلة",
+      "طلب رحلة خاصة من نقطة إلى أخرى: يعرض السائقون أسعارهم، ويختار الراكب ما يناسبه",
+      "مراسلة بين الراكب والسائق المعتمد تحمي خصوصية الطرفين",
+      "أنواع المركبات كما هي في الواقع: سيارات خاصة، وحافلات صغيرة، وعربات نقل ركاب (عجلة)",
+      "اختبارات آلية عبر SQLite مع كل تحديث للكود، ثم نشر تلقائي على Dokku"
     ]
   },
   "verifiedHighlights": {
@@ -83,10 +83,10 @@
       "Deployment & testing infrastructure: FrankenPHP / Caddy application server on PHP 8.4, automated SQLite CI test suite on GitHub Actions, and Dokku deployment"
     ],
     "ar": [
-      "ملكية وهندسة متكاملة للمنتج مع خط نشر آلي واختبارات برمجية مستمرة ونشر فعلي نشط",
-      "خوارزمية بحث مسارات محلية تمكن الراكب من حساب مسار رحلته حتى عند انقطاع الإنترنت الكامل",
-      "الشفافية في بيانات التتبع: إظهار عمر الإحداثية المنقضي بدقة بدلاً من التوقعات التقريبية المضللة",
-      "بيئة التشغيل والاختبار والنشر: خادم FrankenPHP / Caddy على PHP 8.4، واختبارات SQLite في GitHub Actions، ونشر آلي عبر Dokku"
+      "بناء المنتج كاملاً من البداية إلى النشر، مع اختبارات آلية ونشر مستمر",
+      "خوارزمية بحث تعمل على هاتف الراكب، فيجد مساره حتى حين ينقطع الإنترنت بالكامل",
+      "صدق في عرض المواقع: يرى الراكب عمر آخر موقع معروف، لا وقت وصول مبنياً على التخمين",
+      "بيئة التشغيل والاختبار: خادم FrankenPHP / Caddy على PHP 8.4، واختبارات SQLite عبر GitHub Actions، ونشر على Dokku"
     ]
   },
   "architectureHighlights": {
@@ -96,22 +96,22 @@
       "Deployment & Testing Infrastructure: FrankenPHP application runner with worker mode, automated SQLite testing harness for CI, and continuous Dokku deployment"
     ],
     "ar": [
-      "تخطيط المسارات دون إنترنت: شبكة مسارات مدمجة لمحاور قطاع غزة (صلاح الدين، الرشيد) تُحفظ محلياً على جهاز المستخدم للبحث دون اتصال",
-      "تدفق بيانات الموقع الحي: مزامنة إحداثيات المركبات عند توفر الاتصال، مع بيان عمر الإحداثية المنقضي والتنبيه عند الخروج عن المسار",
-      "بيئة التشغيل والاختبار والنشر: بيئة FrankenPHP بوضع العمال، واختبارات SQLite معزولة للـ CI، ونشر آلي على منصة Dokku"
+      "تخطيط بلا إنترنت: شبكة خطوط غزة (صلاح الدين والرشيد) محفوظة على جهاز المستخدم، فيعمل البحث دون اتصال",
+      "مواقع حية بعمر واضح: تتزامن مواقع المركبات عند توفر الاتصال، مع بيان عمر كل موقع وكشف الخروج عن المسار",
+      "التشغيل والاختبار والنشر: خادم FrankenPHP بنمط Worker، واختبارات SQLite آلية، ونشر مستمر على Dokku"
     ]
   },
   "overview": {
     "en": "Mishwar is an offline-resilient transit and private charter platform designed to address the severe communication and mobility disruptions in the Gaza Strip. Built with Laravel 13, PHP 8.4, and FrankenPHP, it allows passengers to plan multi-leg transit routes even during complete mobile network outages using client-cached route graphs, while providing real-time corridor tracking, private charter bidding, and privacy-gated messaging whenever network connectivity is restored.",
-    "ar": "مشوار هي منصة نقل مقاومة لانقطاع الشبكة صُممت لمواجهة أزمة التنقل والتواصل المعقدة في قطاع غزة. بُنيت المنصة باستخدام Laravel 13 وPHP 8.4 وFrankenPHP لتمكين الركاب من تخطيط مسارات النقل حتى في ظل انقطاع الاتصال الخلوي عبر تخزين شبكة الخطوط محلياً، مع توفير تتبع لحظي للمركبات، طلب رحلات خاصة، ومراسلة آمنة عند توفر الاتصال."
+    "ar": "مشوار منصة مواصلات ورحلات خاصة صُمّمت لغزة، حيث ينقطع الاتصال وتتعطل الطرق. يخطّط الراكب رحلته كاملة من هاتفه حتى دون شبكة، لأن خريطة الخطوط محفوظة عنده. وحين يعود الاتصال، تعود معه المواقع الحية وعروض السائقين والمراسلة. بُنيت بـ Laravel 13 وPHP 8.4 وFrankenPHP."
   },
   "problem": {
     "en": "In low-connectivity and post-conflict environments, mobile networks are frequently disrupted or congested. Traditional ride-hailing apps fail completely when servers cannot be continuously reached, leaving passengers unable to plan journeys and transit drivers unable to coordinate routes or vehicle availability.",
-    "ar": "في بيئات انقطاع وتذبذب الاتصالات، تعجز تطبيقات النقل التقليدية عن العمل تماماً بمجرد فقدان الاتصال بالخادم، مما يحرم المواطنين من معرفة مسارات النقل المتاحة أو طلب رحلات خاصة آمنة."
+    "ar": "تتوقف تطبيقات النقل المعتادة تماماً حين لا تصل إلى الخادم. وفي غزة، حيث تنقطع الشبكة وتزدحم كثيراً، يبقى الراكب بلا طريقة لتخطيط رحلته، والسائق بلا طريقة لتنسيق خطّه."
   },
   "solution": {
     "en": "An offline-first architecture pre-compiling transit corridors into structured client storage, enabling zero-network multi-leg journey planning. When cellular connectivity is restored, the system synchronizes live vehicle positions with human-readable elapsed-age indicators, verifies driver corridor alignment via route drift detection, and routes private charter requests through a privacy-gated bidding flow.",
-    "ar": "معمارية قائمة على التخزين المحلي لشبكة النقل، تتيح احتساب مسارات الرحلات وتكاليفها دون الحاجة لاتصال لحظي بالإنترنت. وعند استعادة الاتصال، تقوم المنصة بمزامنة مواقع المركبات مع بيان عمر الإحداثية، واكتشاف الانحراف عن المسار، وفتح المراسلات المحمية لطلبات النقل الخاص."
+    "ar": "خطوط المواصلات محفوظة على الهاتف، فتُخطَّط الرحلة دون إنترنت. وعند عودة الاتصال، تتزامن مواقع المركبات مع بيان عمرها، ويُكشف خروج السائق عن خطّه، وتمر طلبات الرحلات الخاصة عبر عروض أسعار تحمي خصوصية الراكب."
   },
   "challenges": {
     "en": [
@@ -120,9 +120,9 @@
       "Maintaining strict user data privacy between charter requesters and prospective drivers prior to booking confirmation"
     ],
     "ar": [
-      "بناء خوارزمية بحث مسارات حتمية وخفيفة تعمل بسلاسة على أجهزة الهواتف المحدودة المواصفات",
-      "إظهار تأخر وصول إحداثيات GPS بوضوح للراكب دون تضليله ببيانات غير دقيقة أو تخمينات وصول غير مؤكدة",
-      "حماية خصوصية بيانات الاتصال بين الركاب والسائقين لحين تأكيد حجز الرحلة"
+      "خوارزمية بحث تعطي النتيجة نفسها كل مرة، وخفيفة بما يكفي لتعمل على هاتف متواضع",
+      "إخبار الراكب بتأخر بيانات الموقع بوضوح، دون مواقع مضللة أو أوقات وصول مبنية على التخمين",
+      "حماية بيانات الراكب والسائق عن بعضهما إلى أن يتأكد الحجز"
     ]
   },
   "lessonsLearned": {
@@ -132,9 +132,9 @@
       "Separating offline route search from online features (bidding and messaging) establishes clear user expectations and system boundaries"
     ],
     "ar": [
-      "القدرة على العمل دون اتصال يجب أن تُصمم منذ البداية في بنية البيانات وليس كمجرد إضافة لاحقة للـ APIs التقليدية",
-      "الشفافية في بيان عمر بيانات الموقع (عمر إحداثية GPS المنقضي) تمنح المستخدم ثقة أعلى بكثير من التوقعات التقريبية غير المؤكدة",
-      "فصل وظائف العمل دون اتصال (البحث والتخطيط) عن الوظائف المتطلبة للشبكة (المزايدة والمراسلة) يوضح حدود النظام للمستخدم"
+      "العمل دون اتصال يُصمَّم من طبقة البيانات منذ البداية، ولا يُضاف لاحقاً فوق واجهات API عادية",
+      "قول الحقيقة عن عمر المعلومة يكسب ثقة المستخدم أكثر من تقدير متفائل",
+      "حين تفصل بوضوح بين ما يعمل دون اتصال وما يحتاج إلى الشبكة، يعرف المستخدم ماذا يتوقع"
     ]
   }
 }

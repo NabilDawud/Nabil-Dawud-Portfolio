@@ -110,6 +110,14 @@ test("validateSkills: shape, and verifiedInProjects must reference known project
   const badLevel = clone(raw) as AnyRecord & { groups: AnyRecord[] };
   (badLevel.groups[0].skills as AnyRecord[])[0].level = "guru";
   assert.throws(() => validateSkills(badLevel, ids, "content/skills.json"), /level/);
+
+  const arabicName = (value: unknown) => {
+    const copy = clone(raw) as AnyRecord & { groups: AnyRecord[] };
+    (copy.groups[0].skills as AnyRecord[])[0].nameAr = value;
+    return () => validateSkills(copy, ids, "content/skills.json");
+  };
+  assert.doesNotThrow(arabicName("تصميم قواعد البيانات"));
+  assert.throws(arabicName(""), /nameAr/);
 });
 
 test("validateJourney and validateCertifications: duplicate ids and missing languages fail", () => {

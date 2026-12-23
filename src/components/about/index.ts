@@ -1,4 +1,5 @@
 export { AboutHeroSection } from "./AboutHeroSection";
+export { SkillsSection } from "./SkillsSection";
 export { AcademicCredentialsSection } from "./AcademicCredentialsSection";
 export { CertificationsGallery } from "./CertificationsGallery";
 export { CertificateLightbox } from "./CertificateLightbox";

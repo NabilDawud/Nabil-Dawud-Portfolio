@@ -86,16 +86,10 @@ export function ContactForm() {
         setErrors(data.errors);
         setSubmitStatus("error");
         setServerErrorMessage(t.contact.validationFailed);
-      } else if (response.status === 429) {
-        setSubmitStatus("error");
-        setServerErrorMessage(
-          data?.error || t.contact.errorMessage
-        );
       } else {
+        // The server's own words are English, so the page never shows them.
         setSubmitStatus("error");
-        setServerErrorMessage(
-          data?.error || t.contact.errorMessage
-        );
+        setServerErrorMessage(response.status === 429 ? t.common.tooManyMessages : t.contact.errorMessage);
       }
     } catch {
       setSubmitStatus("error");
@@ -184,7 +178,7 @@ export function ContactForm() {
           <div className="space-y-2">
             <label
               htmlFor="contact-name"
-              className="block text-[15px] font-medium text-ivory"
+              className="block text-[15px] font-semibold text-ivory"
             >
               {t.contact.nameLabel} <span className="text-coral">*</span>
             </label>
@@ -221,7 +215,7 @@ export function ContactForm() {
           <div className="space-y-2">
             <label
               htmlFor="contact-email"
-              className="block text-[15px] font-medium text-ivory"
+              className="block text-[15px] font-semibold text-ivory"
             >
               {t.contact.emailLabel} <span className="text-coral">*</span>
             </label>
@@ -262,7 +256,7 @@ export function ContactForm() {
         <div className="space-y-2">
           <label
             htmlFor="contact-subject"
-            className="block text-[15px] font-medium text-ivory"
+            className="block text-[15px] font-semibold text-ivory"
           >
             {t.contact.subjectLabel} <span className="text-coral">*</span>
           </label>
@@ -300,7 +294,7 @@ export function ContactForm() {
         <div className="space-y-2">
           <label
             htmlFor="contact-message"
-            className="block text-[15px] font-medium text-ivory"
+            className="block text-[15px] font-semibold text-ivory"
           >
             {t.contact.messageLabel} <span className="text-coral">*</span>
           </label>

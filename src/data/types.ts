@@ -85,6 +85,8 @@ export type SkillLevel = "core" | "familiar" | "workflow";
 
 export interface SkillItem {
   name: string;
+  /** For the Arabic site, when the name is a phrase. Product names (Laravel, React) don't need one. */
+  nameAr?: string;
   level: SkillLevel;
   verifiedInProjects?: string[]; // IDs of projects referencing this competency
 }
