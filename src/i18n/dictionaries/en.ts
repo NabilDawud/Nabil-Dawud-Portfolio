@@ -235,6 +235,7 @@ export const enDictionary = {
     certificationsTitle: "Verified Certifications & Training Diplomas",
     certificationsSubtitle: "Each one comes from the organization that ran the training. Open it to see the document.",
     viewCertificate: "View Certificate Document",
+    verifyCertificate: "Verify with the issuer",
     closeLightbox: "Close certificate viewer",
     prevCertificate: "Previous Certificate",
     nextCertificate: "Next Certificate",

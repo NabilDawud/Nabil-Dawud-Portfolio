@@ -65,6 +65,7 @@ test("Task 1: Certifications data helpers and dictionary contracts", () => {
     "certificationsTitle",
     "certificationsSubtitle",
     "viewCertificate",
+    "verifyCertificate",
     "closeLightbox",
     "illustrativeFallbackNotice",
     "pendingScanNotice",

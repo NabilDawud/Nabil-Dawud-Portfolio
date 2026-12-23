@@ -11,6 +11,7 @@ export interface CertificateSlide {
   grade?: Localized;
   dateRange?: Localized;
   image?: string;
+  verifyUrl?: string;
   verified: boolean;
   /** Set when the certificate belongs to a group. */
   group?: { title: Localized; number: number; count: number };

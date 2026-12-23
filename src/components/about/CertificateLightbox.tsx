@@ -6,6 +6,7 @@ import { X, ChevronLeft, ChevronRight, Award, Clock, Calendar, Building, FileChe
 import type { CertificateSlide } from "@/data/certifications-helpers";
 import { useLanguage } from "@/i18n";
 import { Badge } from "@/components/ui/Badge";
+import { TextLink } from "@/components/ui/TextLink";
 import { fill } from "@/lib/utils";
 
 export interface CertificateLightboxProps {
@@ -209,6 +210,7 @@ export function CertificateLightbox({
                 </>
               )}
             </p>
+            {cert.verifyUrl && <TextLink href={cert.verifyUrl}>{t.about.verifyCertificate}</TextLink>}
           </div>
 
           {/* Document Display: Scan or Illustrative Fallback */}

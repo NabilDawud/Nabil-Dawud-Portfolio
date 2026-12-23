@@ -1,4 +1,4 @@
-# Checks every pull request, including the ones the dashboard (/keystatic) opens.
+# Checks every pull request, and main after each change, such as a save in the dashboard (/keystatic).
 name: Tests
 
 on:

@@ -295,7 +295,7 @@
       },
       "issuer": {
         "en": "International Assembly of Contemporary Teachers (IACT)",
-        "ar": "الاتحاد الدولي للمعلمين المعاصرين (IACT)"
+        "ar": "الاتحاد الدولي للمعلم المعاصر (IACT)"
       },
       "trainingCenter": {},
       "hours": 192,
@@ -308,6 +308,7 @@
         "ar": "10 ديسمبر 2025 – 27 أكتوبر 2026"
       },
       "image": "/assets/certificates/items/5/image.webp",
+      "verifyUrl": "https://portaliact.org/?id=IACT-2026-1063",
       "verified": true
     }
   ]

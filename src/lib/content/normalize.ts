@@ -65,7 +65,7 @@ const JOURNEY_ENTRY: Shape = {
 
 const CERTIFICATION: Shape = {
   text: ["title", "issuer", "trainingCenter", "grade", "dateRange"],
-  optional: ["trainingCenter", "hours", "grade", "dateRange", "image", "totalParts"],
+  optional: ["trainingCenter", "hours", "grade", "dateRange", "image", "verifyUrl", "totalParts"],
 };
 
 const CERTIFICATE_PART: Shape = {

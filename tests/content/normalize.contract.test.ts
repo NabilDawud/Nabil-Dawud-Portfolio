@@ -76,6 +76,7 @@ test("normalizeJourney and normalizeCertifications drop empty optional fields", 
       {
         id: "c",
         hours: null,
+        verifyUrl: null,
         grade: { en: "", ar: "" },
         trainingCenter: { en: "", ar: "" },
         verified: true,
