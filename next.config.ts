@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 import { picturesVersion } from "./src/lib/pictures/version";
+import { securityHeaders } from "./src/lib/security-headers";
 
 const pictures = picturesVersion();
 
 const nextConfig: NextConfig = {
+  headers: async () => securityHeaders(),
   // Wrong addresses get src/app/global-not-found.tsx as finished HTML.
   experimental: { globalNotFound: true },
   // Every picture has this version in its address, and only that address is

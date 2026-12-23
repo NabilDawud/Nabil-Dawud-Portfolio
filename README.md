@@ -91,7 +91,7 @@ src/
     layout/              # SiteDocument (the HTML around every page), Navbar, MobileNav, Footer, LanguageSwitcher, PageHeader
     ui/                  # Button, Badge, Container, SectionHeading, TextLink
     seo/                 # JSON-LD structured data
-  lib/                   # seo, fonts, navigation, validators, rate limiter, client IP extraction
+  lib/                   # seo, fonts, navigation, validators, rate limiter, client IP extraction, security headers
   lib/github/            # Live project signals: last commit, CI, languages, demo check (daily ISR)
 scripts/                 # project:new (GitHub repository to draft project)
 tests/                   # Contract tests grouped by area; site/ goes through the pages in a browser
