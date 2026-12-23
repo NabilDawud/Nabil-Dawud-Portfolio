@@ -82,6 +82,18 @@
             "ar": "8 نوفمبر 2026"
           },
           "image": "/assets/certificates/items/2/parts/1/image.webp"
+        },
+        {
+          "title": {
+            "en": "AI Coding, Beginner Level",
+            "ar": "البرمجة بالذكاء الاصطناعي، المستوى المبتدئ"
+          },
+          "hours": 12,
+          "dateRange": {
+            "en": "9 November 2026",
+            "ar": "9 نوفمبر 2026"
+          },
+          "image": "/assets/certificates/items/2/parts/2/image.webp"
         }
       ],
       "verified": true
@@ -105,7 +117,10 @@
             "en": "Claude with the Anthropic API",
             "ar": "بناء التطبيقات مع Claude وواجهة Anthropic API"
           },
-          "dateRange": {},
+          "dateRange": {
+            "en": "16 August 2026",
+            "ar": "16 أغسطس 2026"
+          },
           "image": "/assets/certificates/items/3/parts/0/image.webp"
         },
         {
@@ -113,7 +128,10 @@
             "en": "Claude Code 101",
             "ar": "أساسيات Claude Code"
           },
-          "dateRange": {},
+          "dateRange": {
+            "en": "29 July 2026",
+            "ar": "29 يوليو 2026"
+          },
           "image": "/assets/certificates/items/3/parts/1/image.webp"
         },
         {
@@ -121,7 +139,10 @@
             "en": "Claude 101",
             "ar": "أساسيات Claude"
           },
-          "dateRange": {},
+          "dateRange": {
+            "en": "2 July 2026",
+            "ar": "2 يوليو 2026"
+          },
           "image": "/assets/certificates/items/3/parts/2/image.webp"
         },
         {
@@ -129,7 +150,10 @@
             "en": "AI Fluency: Framework & Foundations",
             "ar": "إتقان التعامل مع الذكاء الاصطناعي: الإطار والأسس"
           },
-          "dateRange": {},
+          "dateRange": {
+            "en": "29 July 2026",
+            "ar": "29 يوليو 2026"
+          },
           "image": "/assets/certificates/items/3/parts/3/image.webp"
         },
         {
@@ -137,8 +161,55 @@
             "en": "AI Fluency: AI Capabilities & Limitations",
             "ar": "إتقان التعامل مع الذكاء الاصطناعي: القدرات والحدود"
           },
-          "dateRange": {},
+          "dateRange": {
+            "en": "17 August 2026",
+            "ar": "17 أغسطس 2026"
+          },
           "image": "/assets/certificates/items/3/parts/4/image.webp"
+        },
+        {
+          "title": {
+            "en": "Claude Code in Action",
+            "ar": "Claude Code في التطبيق العملي"
+          },
+          "dateRange": {
+            "en": "1 October 2026",
+            "ar": "1 أكتوبر 2026"
+          },
+          "image": "/assets/certificates/items/3/parts/5/image.webp"
+        },
+        {
+          "title": {
+            "en": "Introduction to Model Context Protocol",
+            "ar": "مقدمة في بروتوكول سياق النموذج (MCP)"
+          },
+          "dateRange": {
+            "en": "11 October 2026",
+            "ar": "11 أكتوبر 2026"
+          },
+          "image": "/assets/certificates/items/3/parts/6/image.webp"
+        },
+        {
+          "title": {
+            "en": "Introduction to Agent Skills",
+            "ar": "مقدمة في مهارات الوكلاء (Agent Skills)"
+          },
+          "dateRange": {
+            "en": "4 October 2026",
+            "ar": "4 أكتوبر 2026"
+          },
+          "image": "/assets/certificates/items/3/parts/7/image.webp"
+        },
+        {
+          "title": {
+            "en": "Introduction to Subagents",
+            "ar": "مقدمة في الوكلاء الفرعيين (Subagents)"
+          },
+          "dateRange": {
+            "en": "8 October 2026",
+            "ar": "8 أكتوبر 2026"
+          },
+          "image": "/assets/certificates/items/3/parts/8/image.webp"
         }
       ],
       "verified": true
