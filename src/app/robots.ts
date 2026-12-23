@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // Sites that show a shared link must be able to load its picture.
+        allow: ["/", "/api/pictures/"],
         disallow: ["/api/", "/keystatic"],
       },
     ],

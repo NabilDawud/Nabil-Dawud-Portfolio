@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { cn } from "@/lib/utils";
 
 interface PhoneFrameProps {
@@ -18,7 +18,7 @@ export function PhoneFrame({ src, alt, sizes, className }: PhoneFrameProps) {
         className
       )}
     >
-      <Image
+      <Picture
         src={src}
         alt={alt}
         width={780}

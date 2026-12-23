@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { personalBrand } from "@/data/personal";
-import { shareImages, SITE_URL } from "@/lib/seo";
+import { projectShareImages, SITE_URL } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   getAllProjects,
@@ -13,6 +13,8 @@ import { getProjectSignals } from "@/lib/github/signals";
 
 // Re-render at most once a day so live GitHub/demo signals stay fresh.
 export const revalidate = 86400;
+// Projects are known at build time; any other name gets the 404 page.
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>;
@@ -68,7 +70,7 @@ export async function generateMetadata({
       description: projectTagline,
       url: `${SITE_URL}${activeCanonical}`,
       type: "article",
-      images: shareImages(isAr ? "ar" : "en"),
+      images: projectShareImages(project, isAr ? "ar" : "en"),
     },
   };
 }

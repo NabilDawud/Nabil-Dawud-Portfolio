@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useReducer } from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { useLanguage } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "../../ui/Button";
@@ -67,7 +67,7 @@ export function OrderDemo() {
           </div>
           <div aria-hidden="true" className="mt-3.5 grid grid-cols-5 gap-2">
             {Array.from({ length: SHELF_SIZE }, (_, i) => (
-              <Image
+              <Picture
                 key={i}
                 src="/assets/images/baklava.webp"
                 alt=""

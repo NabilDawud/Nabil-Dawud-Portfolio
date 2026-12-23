@@ -1,4 +1,4 @@
-// Shared browser settings for the Puppeteer-based tests and QA scripts.
+// Shared browser settings for the Puppeteer-based tests.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -34,9 +34,4 @@ export function resolveChromePath() {
     WINDOWS_CHROME,
   ];
   return system.find((p) => fs.existsSync(p)) ?? WINDOWS_CHROME;
-}
-
-/** Where QA scripts write screenshots: $QA_OUTPUT_DIR or tests/.qa-output/<name>. */
-export function qaOutputDir(name = "") {
-  return path.join(process.env.QA_OUTPUT_DIR ?? path.join("tests", ".qa-output"), name);
 }

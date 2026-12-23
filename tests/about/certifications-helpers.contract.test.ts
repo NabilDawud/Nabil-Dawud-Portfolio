@@ -45,13 +45,11 @@ test("Task 1: Certifications data helpers and dictionary contracts", () => {
 
   // 4. Bilingual dictionary parity for About page
   const requiredAboutKeys = [
-    "sectionBadge",
     "sectionTitle",
     "sectionSubtitle",
     "degreeTitle",
     "universityName",
     "facultyName",
-    "gradeLabel",
     "gradeValue",
     "curriculumTitle",
     "curriculumDescription",

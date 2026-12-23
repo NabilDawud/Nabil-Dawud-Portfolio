@@ -4,6 +4,7 @@ import { shareImages, SITE_URL } from "@/lib/seo";
 import {
   AboutHeroSection,
   SkillsSection,
+  JourneySection,
   AcademicCredentialsSection,
   CertificationsGallery,
   AiWorkflowSection,
@@ -57,16 +58,19 @@ export default function AboutPage() {
       {/* 2. Skills, backend first */}
       <SkillsSection />
 
-      {/* 3. University Degree & Tawjihi Academic Highlight */}
+      {/* 3. Team work, training and studies */}
+      <JourneySection />
+
+      {/* 4. University Degree & Tawjihi Academic Highlight */}
       <AcademicCredentialsSection />
 
-      {/* 4. Verified Certifications Gallery with Lightbox Modal */}
+      {/* 5. Verified Certifications Gallery with Lightbox Modal */}
       <CertificationsGallery />
 
-      {/* 5. Disciplined AI-Assisted Engineering Practice */}
+      {/* 6. Disciplined AI-Assisted Engineering Practice */}
       <AiWorkflowSection />
 
-      {/* 6. Beyond the Code: Operational Resilience Context */}
+      {/* 7. Beyond the Code: Operational Resilience Context */}
       <BeyondCodeSection />
     </main>
   );

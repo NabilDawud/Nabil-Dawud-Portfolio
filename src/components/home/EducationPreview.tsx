@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { getAllCertifications, getCertificateCover } from "@/data/certifications-helpers";
 import { education } from "@/data/education";
 import { useLanguage } from "@/i18n";
@@ -39,7 +39,7 @@ export function EducationPreview() {
         {shown.map((cert) => (
           <li key={cert.id}>
             {cert.cover && (
-              <Image
+              <Picture
                 src={cert.cover}
                 alt=""
                 width={700}

@@ -11,7 +11,6 @@ export const arDictionary: Dictionary = {
     contact: "تواصل معي",
     requestCv: "طلب السيرة الذاتية",
     switchLanguage: "English",
-    language: "اللغة",
     openMenu: "فتح قائمة التنقل",
     closeMenu: "إغلاق قائمة التنقل",
   },
@@ -20,21 +19,11 @@ export const arDictionary: Dictionary = {
     headlineLead: "أبني ما لا تراه،",
     headlineAccent: "ليعمل ما تراه.",
     supportingText: "مهندس برمجيات، أطوّر الأنظمة الخلفية بـ Laravel من قاعدة البيانات إلى الـ API، وأكمّلها بواجهات React.",
-    academicNote: "خريج هندسة أنظمة الحاسوب، جامعة الأزهر",
     exploreWork: "شاهد أعمالي",
     requestCv: "طلب السيرة الذاتية",
-    location: "غزة، فلسطين",
   },
   focus: {
     homeTitle: "مجالات عملي",
-    sectionBadge: "مجالات عملي",
-    sectionTitle: "ما أعمل عليه",
-    sectionSubtitle: "مهارات بنيتها في مشاريع حقيقية يمكنك فتحها.",
-    levels: {
-      core: "أساسي",
-      familiar: "أستخدمه",
-      workflow: "أدوات العمل",
-    },
   },
   projects: {
     homeTitle: "المشاريع",
@@ -44,7 +33,6 @@ export const arDictionary: Dictionary = {
     readCase: "اقرأ كيف بُني",
     openStore: "افتح المتجر",
     code: "GitHub",
-    built: "بُني باستخدام",
     filterLabel: "تصفية المشاريع",
     cues: {
       storefront: "جرّب تنفيذ طلب بنفسك",
@@ -157,16 +145,12 @@ export const arDictionary: Dictionary = {
       ],
       approved: "تمت الموافقة",
     },
-    sectionBadge: "أعمال مختارة",
-    sectionTitle: "أنظمة بُنيت لظروف حقيقية",
-    sectionSubtitle: "مشاريع تعمل دون اتصال، وواجهات برمجية واضحة، وأنظمة خلفية يُعتمد عليها.",
     viewAll: "كل المشاريع",
     nextProject: "المشروع التالي",
     prevProject: "المشروع السابق",
     noProjectsFound: "لا توجد مشاريع في هذا التصنيف.",
     showAll: "اعرض كل المشاريع",
     liveDemo: "جرّبه الآن",
-    sourceCode: "مستودع GitHub",
     cicdPipeline: "النشر الآلي (CI/CD)",
     signals: {
       lastCommit: "آخر تحديث للكود",
@@ -208,7 +192,6 @@ export const arDictionary: Dictionary = {
     },
   },
   journey: {
-    sectionBadge: "مسيرتي",
     sectionTitle: "مسيرتي في العمل والتعلّم",
     sectionSubtitle: "عمل ضمن فرق، وتدريب متخصص، ودراسة هندسية.",
     viewFullStory: "تعرّف عليّ أكثر",
@@ -219,7 +202,6 @@ export const arDictionary: Dictionary = {
     },
   },
   about: {
-    sectionBadge: "نبذة عني",
     sectionTitle: "مهندس يبني أنظمة تصمد",
     sectionSubtitle: "مهندس أنظمة حاسوب من غزة. أبني أنظمة خلفية قوية وواجهات برمجية واضحة، وأصمّمها لتبقى نافعة حين يضعف الاتصال.",
     skillsTitle: "مهاراتي",
@@ -227,7 +209,6 @@ export const arDictionary: Dictionary = {
     degreeTitle: "هندسة أنظمة الحاسوب",
     universityName: "جامعة الأزهر",
     facultyName: "كلية الهندسة وتكنولوجيا المعلومات",
-    gradeLabel: "تقدير التخرج",
     gradeValue: "91.44% — ممتاز",
     curriculumTitle: "خمس سنوات من دراسة الهندسة",
     curriculumDescription: "درست معمارية الحاسوب، وأنظمة التشغيل، وتصميم الخوارزميات، وقواعد البيانات، وشبكات الاتصال، ومبادئ هندسة البرمجيات.",
@@ -261,7 +242,6 @@ export const arDictionary: Dictionary = {
     ctaTitle: "لديك فكرة؟ لنبنِها معاً.",
     ctaText: "متاح لوظائف الأنظمة الخلفية وFull Stack، وللعمل ضمن فرق التطوير.",
     ctaButton: "راسلني",
-    sectionBadge: "تواصل معي",
     sectionTitle: "لنبنِ معاً شيئاً يدوم",
     sectionSubtitle: "متاح لوظائف الأنظمة الخلفية، وللعمل ضمن فريق، ولتصميم أنظمة تكبر مع مشروعك.",
     formTitle: "أرسل رسالة",
@@ -291,7 +271,6 @@ export const arDictionary: Dictionary = {
   },
   footer: {
     rights: "جميع الحقوق محفوظة.",
-    location: "غزة، فلسطين",
   },
   cvRequest: {
     modalTitle: "طلب السيرة الذاتية",
@@ -311,17 +290,6 @@ export const arDictionary: Dictionary = {
     successMessage: "شكراً لاهتمامك! سأراجع طلبك بنفسي وأتواصل معك قريباً.",
     closeButton: "إغلاق",
     errorGeneric: "حدث خلل من جهتي ولم يُرسل طلبك. حاول مرة أخرى بعد دقائق.",
-    errors: {
-      nameRequired: "الاسم الكامل مطلوب",
-      nameMin: "يجب أن يتكون الاسم من حرفين على الأقل",
-      nameMax: "يجب ألا يتجاوز الاسم 100 حرف",
-      emailRequired: "البريد الإلكتروني مطلوب",
-      emailInvalid: "يرجى إدخال عنوان بريد إلكتروني صالح",
-      purposeRequired: "سبب الطلب مطلوب",
-      purposeMin: "يجب أن يتكون سبب الطلب من 5 أحرف على الأقل",
-      purposeMax: "يجب ألا يتجاوز سبب الطلب 500 حرف",
-      organizationMax: "يجب ألا تتجاوز المؤسسة 100 حرف",
-    },
   },
   missing: {
     tabTitle: "الصفحة غير موجودة",
@@ -331,10 +299,6 @@ export const arDictionary: Dictionary = {
     home: "الصفحة الرئيسية",
   },
   common: {
-    loading: "جارٍ التحميل...",
     tooManyMessages: "أرسلت عدة رسائل في وقت قصير. انتظر قليلاً، ثم حاول مرة أخرى.",
-    error: "حدث خطأ غير متوقع.",
-    readMore: "المزيد",
-    close: "إغلاق",
   },
 };

@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import type { Project, ProjectPicture } from "@/data/types";
 import { useLanguage } from "@/i18n";
 import { nightUrl } from "@/lib/pictures/urls";
@@ -28,7 +28,7 @@ function Screen({ picture, mode, sizes, className }: { picture: ProjectPicture; 
   const { src } = screenFor(picture, locale);
   const night = mode === "night";
   return (
-    <Image
+    <Picture
       src={night ? nightUrl(src) : src}
       alt={night ? "" : l(picture.alt)}
       fill

@@ -44,7 +44,7 @@ The site renders without any environment variables. Only the two email routes (`
 
 GitHub Actions runs lint, types, the build and all the tests on every pull request and on `main` (`.github/workflows/tests.yml`).
 
-The contract tests that mention `TEST_BASE_URL` launch a real browser. They need a running site (`TEST_BASE_URL`, default `http://localhost:3000`). Chrome is found through `CHROME_PATH`, else the newest Playwright Chromium in `~/.cache/ms-playwright`, else a system install (`tests/support/browser-env.mjs`). The `tests/browser-qa*.mjs` scripts are manual QA runs that write screenshots to `QA_OUTPUT_DIR` (default `tests/.qa-output/`).
+The contract tests that mention `TEST_BASE_URL` launch a real browser. They need a running site (`TEST_BASE_URL`, default `http://localhost:3000`). Chrome is found through `CHROME_PATH`, else the newest Playwright Chromium in `~/.cache/ms-playwright`, else a system install (`tests/support/browser-env.mjs`). `tests/site/` opens every page of the sitemap in both languages and four screen sizes, and goes through the filter, the certificate viewer and the contact form.
 
 ## Environment variables
 
@@ -75,9 +75,12 @@ src/
     api/keystatic/       # Dashboard API
     api/contact/         # Contact form -> Resend (honeypot, size guard, rate limit)
     api/cv-request/      # CV request -> email to the owner; approve/ sends the CV after they confirm
+    global-not-found.tsx # The 404 page of every wrong address, in the visitor's language
+    fonts.css            # The site's own fonts (files in assets/fonts/)
     robots.ts, sitemap.ts
   proxy.ts               # Locale routing: "/" is English (rewritten to /en), "/ar/*" is Arabic, "/en/*" redirects to clean URLs
   data/                  # Types, facades over content/, plus personal.ts and education.ts
+  lib/pictures/          # Pictures made at build time: gold versions, portrait in words, shared links; the pictures' version
   lib/content/           # Content loader (server only), normalizer, validator, dashboard guard
   i18n/                  # Locale config, LanguageProvider, UI dictionaries (en.ts / ar.ts)
   components/
@@ -85,13 +88,13 @@ src/
     light/               # The light: hero stage, beam, floor light, dust (styles in app/light.css)
     projects/art/        # Drawings of the project tiles, picked by the content field `diagram`
     projects/demos/      # Demos on the project pages (order, network switch)
-    layout/              # Navbar, MobileNav, Footer, LanguageSwitcher, PageHeader
+    layout/              # SiteDocument (the HTML around every page), Navbar, MobileNav, Footer, LanguageSwitcher, PageHeader
     ui/                  # Button, Badge, Container, SectionHeading, TextLink
     seo/                 # JSON-LD structured data
-  lib/                   # seo, navigation, validators, rate limiter, client IP extraction
+  lib/                   # seo, fonts, navigation, validators, rate limiter, client IP extraction
   lib/github/            # Live project signals: last commit, CI, languages, demo check (daily ISR)
 scripts/                 # project:new (GitHub repository to draft project)
-tests/                   # Contract tests grouped by area, plus browser QA scripts
+tests/                   # Contract tests grouped by area; site/ goes through the pages in a browser
 docs/                    # Handoff report, content guide, superpowers plans/specs
 ```
 
@@ -99,6 +102,8 @@ docs/                    # Handoff report, content guide, superpowers plans/spec
 
 - English uses clean URLs (`/`, `/projects/meshwar`). `src/proxy.ts` rewrites them internally to `/en/...` so they match `app/[locale]/`.
 - Arabic lives under `/ar/...` and renders right to left.
+- A wrong address gets `src/app/global-not-found.tsx`: finished HTML with status 404. `src/proxy.ts` tells it the language in the `x-locale` header.
+- Each language preloads only its own fonts (`src/lib/fonts.ts`). The language button loads the other language's fonts before it switches.
 - Any `/en/...` URL gets a 308 redirect to its clean form, so no page has two English URLs.
 - Content strings are `Localized<T>` objects (`{ en, ar }`) in `src/data/`. Interface strings live in `src/i18n/dictionaries/`. In client components, `useLanguage()` returns `t` (dictionary) and `l()` (picks the active language from a `Localized` value).
 

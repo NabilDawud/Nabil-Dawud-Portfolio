@@ -106,7 +106,7 @@ To have the case study drafted as well, ask Claude Code to "add this project: <r
 6. Optional: add truth-constraint assertions for the project in `tests/projects/data-integrity.contract.test.ts`, as the audited projects have.
 7. Check: `npm test`, `npx tsc --noEmit`, `npm run lint`. Then open `/projects/<slug>` and `/ar/projects/<slug>` in the dev server and check both directions on a phone-sized screen.
 
-The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so a new project doesn't break them. The two manual QA scripts `tests/browser-qa-projects.mjs` and `tests/browser-qa-milestone-8.mjs` still expect 5 cards; update them when you add a project.
+The pinned counts in `tests/projects/*` are scoped to the 5 audited projects, so a new project doesn't break them. The browser tests in `tests/site/` read the pages from the sitemap, so a new project is checked by itself.
 
 ## Pictures
 
@@ -124,6 +124,8 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 - **Limits:** PNG, JPG, WebP or AVIF, 4 MB at most. `next build` stops with the file name if a picture is missing or too large; on Vercel the previous deploy stays live.
 - **Description:** one sentence in both languages for people who can't see the picture. A certificate uses its title.
 - **Arabic screens:** if the app has an Arabic version, add it as "Picture for the Arabic site". Without one, the Arabic site shows the first picture.
+- **Shared links:** each project page has its own picture for WhatsApp, LinkedIn and others, in both languages, made from its name and pictures (`src/lib/pictures/share.ts`). A project without pictures shows its name and the light. WhatsApp and LinkedIn keep the old picture of a link they already know for some days.
+- **Replacing a picture:** the new one shows up right after the deploy. Every picture has a version in its address that changes with the files (`src/lib/pictures/version.ts`). In components, use `Picture` from `src/components/ui/Picture.tsx`, not `next/image`. On your own computer, start `npm run dev` again to see a replaced picture.
 - **Made for you:** the gold version of a project picture, the portrait drawn with words, and its shadow are made during the build (`src/lib/pictures/`), so one upload is enough. The words are ready-made sheets in `src/assets/portrait/`.
 
 ## A new drawing or demo
@@ -135,7 +137,7 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 
 ## Editing other content
 
-- **Skills, journey, certifications**: edit the JSON in `content/`. IDs must be unique. Some tests under `tests/about/` and `tests/home/` check specific entries.
+- **Skills, journey, certifications**: edit the JSON in `content/`. IDs must be unique. The journey is told in full on the About page; the home page shows only the names. A period is shown when it has a date or a year in it. Some tests under `tests/about/` and `tests/home/` check specific entries.
 - **"What I work on"** on the home page: `src/data/focus.ts`. The projects under each item are not typed in; they come from `verifiedInProjects` in `content/skills.json`.
 - **CV**: requests arrive by email, and you approve them from there (see "CV requests" below). The PDF must not be in this repository, because it is public. `cvConfig.isAvailable` in `personal.ts` controls a public download button and stays `false`.
 - **ND mark, tab icon and share pictures**: the mark is drawn once, in `src/app/icon.svg`. After a change to it, the portrait or the light, run the site and then `npm run brand:pictures`; it remakes `favicon.ico`, `apple-icon.png` and `public/assets/images/share-{en,ar}.jpg`. Do not edit those by hand.
