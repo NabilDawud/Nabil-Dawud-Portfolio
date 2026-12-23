@@ -30,7 +30,8 @@ export function MobileNav({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
 
-  // Manage body scroll locking and Escape key dismissal
+  // Body scroll lock and focus. Only opening and closing may run this again, or
+  // the focus jumps back to the close button.
   useEffect(() => {
     if (!isOpen) {
       if (wasOpenRef.current) {
@@ -49,6 +50,16 @@ export function MobileNav({
       closeButtonRef.current?.focus();
     }, 50);
 
+    return () => {
+      clearTimeout(focusTimer);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, triggerRef]);
+
+  // Escape closes the drawer
+  useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
@@ -57,12 +68,8 @@ export function MobileNav({
 
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => {
-      clearTimeout(focusTimer);
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen, onClose, triggerRef]);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   // Keyboard focus trap inside drawer (Tab and Shift+Tab)
   const handleDrawerKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
