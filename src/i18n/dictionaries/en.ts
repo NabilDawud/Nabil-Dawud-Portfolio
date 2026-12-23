@@ -208,12 +208,12 @@ export const enDictionary = {
   journey: {
     sectionBadge: "Professional Journey",
     sectionTitle: "Practical Engineering, Training & Education",
-    sectionSubtitle: "A transparent timeline of hands-on project collaboration, specialized training, and academic foundations.",
+    sectionSubtitle: "Work in teams, focused training, and an engineering degree.",
     viewFullStory: "More About Me",
     types: {
-      experience: "Practical Team Experience",
-      program: "Professional Training Program",
-      education: "Academic Foundation",
+      experience: "Team project",
+      program: "Training program",
+      education: "University degree",
     },
   },
   about: {
