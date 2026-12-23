@@ -27,8 +27,37 @@ const FACES: Record<Locale, { fonts: string[]; letter: string }> = {
   },
 };
 
+/** Browser only: are the fonts of a language's first view already here? */
+export function hasFonts(locale: Locale): boolean {
+  const { fonts, letter } = FACES[locale];
+  return fonts.every((font) => document.fonts.check(font, letter));
+}
+
 /** Browser only: gets a language's fonts before the page switches to it. Never fails. */
 export async function loadFonts(locale: Locale): Promise<void> {
   const { fonts, letter } = FACES[locale];
   await Promise.allSettled(fonts.map((font) => document.fonts.load(font, letter)));
+}
+
+/**
+ * Browser only: gets a language's fonts quietly once the page has finished
+ * loading, so they never slow down the first view. Returns a function that
+ * calls it off. Visitors who save data don't get them until they ask.
+ */
+export function loadFontsLater(locale: Locale): () => void {
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+  if (connection?.saveData) return () => {};
+
+  let timer: ReturnType<typeof setTimeout>;
+  // A moment after the page is done, so its own last work goes first.
+  const start = () => {
+    timer = setTimeout(() => void loadFonts(locale), 300);
+  };
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+
+  return () => {
+    window.removeEventListener("load", start);
+    clearTimeout(timer);
+  };
 }
