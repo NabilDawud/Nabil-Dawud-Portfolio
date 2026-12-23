@@ -7,6 +7,7 @@ import { Certification } from "@/data/types";
 import { useLanguage } from "@/i18n";
 import { fill } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/TextLink";
 import { AboutSection } from "./AboutSection";
 import { CertificateLightbox } from "./CertificateLightbox";
 import { CertificateSlider } from "./CertificateSlider";
@@ -65,16 +66,19 @@ function CertificateCard({ cert, openKey, onOpen }: CertificateCardProps) {
           <li key={fact}>{fact}</li>
         ))}
       </ul>
-      <Button
-        id={`btn-cert-${cert.id}`}
-        onClick={() => onOpen(key)}
-        aria-haspopup="dialog"
-        aria-expanded={openKey === key}
-        variant="outline"
-        className="mt-auto min-h-[50px] self-start rounded-xl px-[22px] text-base"
-      >
-        {t.about.viewCertificate}
-      </Button>
+      <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Button
+          id={`btn-cert-${cert.id}`}
+          onClick={() => onOpen(key)}
+          aria-haspopup="dialog"
+          aria-expanded={openKey === key}
+          variant="outline"
+          className="min-h-[50px] rounded-xl px-[22px] text-base"
+        >
+          {t.about.viewCertificate}
+        </Button>
+        {cert.verifyUrl && <TextLink href={cert.verifyUrl}>{t.about.verifyCertificate}</TextLink>}
+      </div>
     </li>
   );
 }

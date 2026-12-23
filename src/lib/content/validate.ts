@@ -91,6 +91,12 @@ class Checker {
     }
   }
 
+  httpsUrl(obj: Rec, key: string, path: string) {
+    const v = obj[key];
+    if (v === undefined) return;
+    if (typeof v !== "string" || !/^https:\/\/[^\s]+$/.test(v)) this.add(`${path} must be an https URL`);
+  }
+
   stringList(v: unknown, path: string) {
     if (!Array.isArray(v)) return this.add(`${path} must be a list`);
     v.forEach((item, i) => {
@@ -177,13 +183,7 @@ export function validateProject(raw: unknown, file: string): Project {
     for (const key of Object.keys(raw.links)) {
       if (!(LINK_KEYS as readonly string[]).includes(key)) c.add(`unknown field "links.${key}"`);
     }
-    for (const key of LINK_KEYS) {
-      const url = raw.links[key];
-      if (url === undefined) continue;
-      if (typeof url !== "string" || !/^https:\/\/[^\s]+$/.test(url)) {
-        c.add(`links.${key} must be an https URL`);
-      }
-    }
+    for (const key of LINK_KEYS) c.httpsUrl(raw.links, key, `links.${key}`);
   }
 
   c.stringList(raw.techStack, "techStack");
@@ -373,6 +373,7 @@ export function validateCertifications(raw: unknown, file: string): Certificatio
     c.localized(item, "grade", `${path}.grade`, { optional: true });
     c.localized(item, "dateRange", `${path}.dateRange`, { optional: true });
     c.picture(item, "image", `${path}.image`, { optional: true });
+    c.httpsUrl(item, "verifyUrl", `${path}.verifyUrl`);
     c.number(item, "totalParts", `${path}.totalParts`, { optional: true });
     checkCertificateParts(c, item, path);
     c.boolean(item, "verified", `${path}.verified`);

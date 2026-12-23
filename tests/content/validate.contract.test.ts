@@ -139,6 +139,12 @@ test("validateJourney and validateCertifications: duplicate ids and missing lang
   const noDate = clone(certs);
   delete (noDate.items[0] as { dateRange?: unknown }).dateRange;
   assert.doesNotThrow(() => validateCertifications(noDate, "content/certifications.json"), "some certificates show no date");
+
+  const withLink = (verifyUrl: unknown) => ({ items: [{ ...clone(certs.items[0]), verifyUrl }] });
+  assert.doesNotThrow(() => validateCertifications(withLink("https://example.org/?id=A-1"), "content/certifications.json"));
+  for (const bad of ["http://example.org", "example.org", "javascript:alert(1)", ""]) {
+    assert.throws(() => validateCertifications(withLink(bad), "content/certifications.json"), /items\[0\]\.verifyUrl/);
+  }
 });
 
 test("Pictures need an address under /assets and a description in both languages", () => {

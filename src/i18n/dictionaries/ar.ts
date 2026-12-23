@@ -237,6 +237,7 @@ export const arDictionary: Dictionary = {
     certificationsTitle: "شهاداتي وتدريباتي",
     certificationsSubtitle: "كل شهادة من الجهة التي قدّمت التدريب. افتحها لترى الوثيقة نفسها.",
     viewCertificate: "شاهد الشهادة",
+    verifyCertificate: "تحقّق منها لدى الجهة المانحة",
     closeLightbox: "إغلاق الشهادة",
     prevCertificate: "الشهادة السابقة",
     nextCertificate: "الشهادة التالية",

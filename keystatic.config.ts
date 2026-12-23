@@ -269,6 +269,11 @@ const certifications = singleton({
         grade: localized("Grade", { description: OPTIONAL_HINT }),
         dateRange: localized("Dates", { description: OPTIONAL_HINT }),
         image: certificateScan({ hint: "Leave empty for a group. " }),
+        verifyUrl: fields.url({
+          label: "Checking page",
+          description:
+            "A link that opens this certificate on the issuer's own website. Open it first and make sure it shows no private details. Leave empty to hide.",
+        }),
         totalParts: fields.integer({
           label: "Group: courses in the whole program",
           description: "For a program you haven't finished, such as 24. The site then shows \"5 of 24 courses completed\". Leave empty to hide.",

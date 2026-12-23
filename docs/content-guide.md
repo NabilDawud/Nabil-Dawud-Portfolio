@@ -117,7 +117,7 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 | Portrait | Profile → Portrait | PNG or WebP with a **transparent background**, about 1150 × 1050, face in the upper middle (center at about 49% across and 27% of the width down) |
 | Project, wide | Projects → Wide picture | A real screen, about 1240 × 730 |
 | Project, phone | Projects → Phone picture | A real phone screen, about 780 × 1690 |
-| Certificate | Profile → Certifications | A scan or photo, landscape (7:5 fits the cards exactly). The first four in the list are on the home page, all are on the About page |
+| Certificate | Profile → Certifications | A scan or photo, landscape (7:5 fits the cards exactly). The first four in the list are on the home page, all are on the About page. **Checking page** adds a "Verify with the issuer" link; open it first and make sure it shows no private details |
 | Degree, Tawjihi | Files in `public/assets/education/`, named in `src/data/education.ts` | Scans with private details covered: the birth date on the degree; the birth date, ID number, student number and codes on the Tawjihi. The degree's verification code is visible on purpose. Not in the dashboard |
 
 - **Uploads are public.** They are saved in a public repository and stay in its history. Cover ID numbers, phone numbers and other private details before uploading, and use demo data in screenshots.

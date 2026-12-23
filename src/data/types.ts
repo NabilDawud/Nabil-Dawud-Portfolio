@@ -147,6 +147,8 @@ export interface Certification {
   dateRange?: Localized;
   /** Scan of the certificate; without it the site shows the details only. */
   image?: string;
+  /** Opens this certificate on the issuer's own checking page. */
+  verifyUrl?: string;
   /** How many courses the whole program has, when it isn't finished yet. */
   totalParts?: number;
   /** Certificates that share this card; visitors slide through them. */
