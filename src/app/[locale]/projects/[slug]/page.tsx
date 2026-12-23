@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { personalBrand } from "@/data/personal";
-import { shareImages, SITE_URL } from "@/lib/seo";
+import { projectShareImages, SITE_URL } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   getAllProjects,
@@ -70,7 +70,7 @@ export async function generateMetadata({
       description: projectTagline,
       url: `${SITE_URL}${activeCanonical}`,
       type: "article",
-      images: shareImages(isAr ? "ar" : "en"),
+      images: projectShareImages(project, isAr ? "ar" : "en"),
     },
   };
 }

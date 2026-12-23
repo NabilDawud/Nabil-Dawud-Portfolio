@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { X, ChevronLeft, ChevronRight, Award, Clock, Calendar, Building, FileCheck } from "lucide-react";
 import type { CertificateSlide } from "@/data/certifications-helpers";
 import { useLanguage } from "@/i18n";
@@ -222,7 +222,7 @@ export function CertificateLightbox({
                 rel="noopener"
                 className="flex cursor-zoom-in flex-col items-center gap-3 text-sm font-medium text-sand hover:text-champagne-bright"
               >
-                <Image
+                <Picture
                   key={cert.key}
                   src={cert.image!}
                   alt={l(cert.title)}
