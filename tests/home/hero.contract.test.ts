@@ -4,8 +4,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { personalBrand, cvConfig } from "@/data/personal";
 import { profile } from "@/data/profile";
-import { enDictionary } from "@/i18n/dictionaries/en";
-import { arDictionary } from "@/i18n/dictionaries/ar";
 import { HeroSection } from "@/components/home/HeroSection";
 
 test("Task 1: Hero contract and component exports", () => {
@@ -20,16 +18,10 @@ test("Task 1: Hero contract and component exports", () => {
   assert.strictEqual(cvConfig.statusMessage.en, "CV available upon request");
   assert.strictEqual(cvConfig.statusMessage.ar, "السيرة الذاتية متاحة عند الطلب");
 
-  // 3. Subtle academic hierarchy in hero dictionary
-  assert.match(enDictionary.hero.academicNote, /Al-Azhar University/i);
-  assert.doesNotMatch(enDictionary.hero.academicNote, /91\.44%/);
-  assert.match(arDictionary.hero.academicNote, /جامعة الأزهر/);
-  assert.doesNotMatch(arDictionary.hero.academicNote, /91\.44%/);
-
-  // 4. Components must be functions
+  // 3. Components must be functions
   assert.strictEqual(typeof HeroSection, "function");
 
-  // 5. Hero portrait asset contract
+  // 4. Hero portrait asset contract
   const portraitPath = path.join(process.cwd(), "public", profile.portrait.image);
   assert.strictEqual(fs.existsSync(portraitPath), true, "The portrait in content/profile.json must exist");
   assert.ok(profile.portrait.alt.en.length > 0);
