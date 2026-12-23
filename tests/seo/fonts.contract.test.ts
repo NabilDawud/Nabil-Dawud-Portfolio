@@ -51,7 +51,7 @@ const otherFontsReady = (locale: string) =>
 test("A phone first downloads only the fonts it shows, then the other language's, and none twice", async () => {
   const browser = await puppeteer.launch({ executablePath: resolveChromePath(), args: ["--no-sandbox"] });
   try {
-    // An English page still needs one Arabic file at once, for the word on its language button.
+    // An English page still needs one Arabic file at once, for the word on its language link.
     for (const [path, others, allowed, next, later] of [
       ["/", /arabic|alexandria/, ["ibm-plex-sans-arabic-arabic-400"], "ar", ["alexandria-arabic", "ibm-plex-sans-arabic-arabic-600"]],
       ["/ar", /geist|jakarta/, [], "en", ["geist-latin", "plus-jakarta-sans-latin"]],
@@ -81,7 +81,7 @@ test("A visitor who saves data gets the other language's fonts only on asking fo
     await page.goto(base, { waitUntil: "load" });
     await new Promise((done) => setTimeout(done, 3000));
     assert.strictEqual(await page.evaluate(otherFontsReady, "ar"), false);
-    await page.focus('header button[lang="ar"]');
+    await page.focus('header a[lang="ar"]');
     await page.waitForFunction(otherFontsReady, { polling: 100, timeout: 15000 }, "ar");
   } finally {
     await browser.close();
@@ -104,7 +104,7 @@ test("The other language's fonts are ready when the page switches to it", async 
           }).observe(document.documentElement, { attributes: true });
         })
     );
-    await page.click('header button[lang="ar"]');
+    await page.click('header a[lang="ar"]');
     assert.strictEqual(await ready, true);
   } finally {
     await browser.close();
@@ -118,7 +118,7 @@ test("With the fonts there, the text changes within the click, without a pause",
     await page.goto(base, { waitUntil: "load" });
     await page.waitForFunction(otherFontsReady, { polling: 100, timeout: 15000 }, "ar");
     const heading = await page.evaluate(async () => {
-      document.querySelector<HTMLButtonElement>('header button[lang="ar"]')!.click();
+      document.querySelector<HTMLAnchorElement>('header a[lang="ar"]')!.click();
       // Only what belongs to the click itself runs here: no timers, no new tasks.
       for (let i = 0; i < 50; i++) await null;
       return document.querySelector("h1")?.textContent;
@@ -129,16 +129,16 @@ test("With the fonts there, the text changes within the click, without a pause",
   }
 });
 
-test("A double click on the language button switches once", async () => {
+test("A double click on the language link switches once", async () => {
   const browser = await puppeteer.launch({ executablePath: resolveChromePath(), args: ["--no-sandbox"] });
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 800 });
     await page.goto(base, { waitUntil: "networkidle0" });
     await page.evaluate(() => {
-      const button = document.querySelector<HTMLButtonElement>('header button[lang="ar"]')!;
-      button.click();
-      button.click();
+      const link = document.querySelector<HTMLAnchorElement>('header a[lang="ar"]')!;
+      link.click();
+      link.click();
     });
     // Not waiting for frames: the test browser's first tab sometimes stops drawing.
     await page.waitForFunction(() => location.pathname === "/ar", { polling: 100 });

@@ -36,15 +36,12 @@ test("Language Switcher Stability Regression: Toggling with pre-existing localSt
     // Step 2: Click the actual language switcher once (en -> ar)
     // -------------------------------------------------------------
     const switchedToAr = await page.evaluate(() => {
-      const btn = Array.from(document.querySelectorAll("button")).find((b) => {
-        const label = b.getAttribute("aria-label");
-        return label === "عربي" || label === "English";
-      });
-      if (!btn) return false;
-      btn.click();
+      const link = document.querySelector<HTMLAnchorElement>("header a[lang]");
+      if (!link) return false;
+      link.click();
       return true;
     });
-    assert.strictEqual(switchedToAr, true, "Language switcher button must exist and be clicked");
+    assert.strictEqual(switchedToAr, true, "The language link must exist and be clicked");
     await page.waitForFunction(() => window.location.pathname.startsWith("/ar"), { timeout: 10000 });
 
     // -------------------------------------------------------------
@@ -95,15 +92,12 @@ test("Language Switcher Stability Regression: Toggling with pre-existing localSt
     // Step 5: Reverse direction — click once (ar -> en)
     // -------------------------------------------------------------
     const switchedToEn = await page.evaluate(() => {
-      const btn = Array.from(document.querySelectorAll("button")).find((b) => {
-        const label = b.getAttribute("aria-label");
-        return label === "عربي" || label === "English";
-      });
-      if (!btn) return false;
-      btn.click();
+      const link = document.querySelector<HTMLAnchorElement>("header a[lang]");
+      if (!link) return false;
+      link.click();
       return true;
     });
-    assert.strictEqual(switchedToEn, true, "Language switcher button must exist and be clicked for reverse switch");
+    assert.strictEqual(switchedToEn, true, "The language link must exist and be clicked for reverse switch");
     await page.waitForFunction(() => !window.location.pathname.startsWith("/ar"), { timeout: 10000 });
 
     // -------------------------------------------------------------

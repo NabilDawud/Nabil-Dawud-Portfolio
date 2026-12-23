@@ -103,7 +103,7 @@ docs/                    # Handoff report, content guide, superpowers plans/spec
 - English uses clean URLs (`/`, `/projects/meshwar`). `src/proxy.ts` rewrites them internally to `/en/...` so they match `app/[locale]/`.
 - Arabic lives under `/ar/...` and renders right to left.
 - A wrong address gets `src/app/global-not-found.tsx`: finished HTML with status 404. `src/proxy.ts` tells it the language in the `x-locale` header.
-- Each language preloads only its own fonts (`src/lib/fonts.ts`). The language button loads the other language's fonts before it switches.
+- Each language preloads only its own fonts (`src/lib/fonts.ts`). The other language's fonts come once the page has loaded. The language switch is a real link, so it also works before the scripts arrive.
 - Any `/en/...` URL gets a 308 redirect to its clean form, so no page has two English URLs.
 - Content strings are `Localized<T>` objects (`{ en, ar }`) in `src/data/`. Interface strings live in `src/i18n/dictionaries/`. In client components, `useLanguage()` returns `t` (dictionary) and `l()` (picks the active language from a `Localized` value).
 
