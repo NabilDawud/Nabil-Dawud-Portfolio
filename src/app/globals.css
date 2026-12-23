@@ -58,10 +58,10 @@
   --color-awning-dark: #1A1813;
   --color-shop: #3B3222;
 
-  --font-display: var(--font-display);
-  --font-display-ar: var(--font-display-ar);
-  --font-sans: var(--font-sans);
-  --font-sans-ar: var(--font-sans-ar);
+  --font-display: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback";
+  --font-display-ar: "Alexandria", "Alexandria Fallback";
+  --font-sans: "Geist", "Geist Fallback";
+  --font-sans-ar: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Fallback";
 }
 
 :root {

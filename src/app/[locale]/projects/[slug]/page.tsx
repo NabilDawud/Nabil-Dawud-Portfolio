@@ -13,6 +13,8 @@ import { getProjectSignals } from "@/lib/github/signals";
 
 // Re-render at most once a day so live GitHub/demo signals stay fresh.
 export const revalidate = 86400;
+// Projects are known at build time; any other name gets the 404 page.
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>;
