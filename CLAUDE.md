@@ -19,6 +19,7 @@ Bilingual (en / ar) Next.js 16 portfolio. Start with `README.md` for stack and s
 - **New projects**: use the `add-project` skill, or `npm run project:new -- <repo-url>` for just the draft. Projects stay `published: false` until the owner reviews them.
 - **Truthfulness**: content is audited, and tests in `tests/projects/data-integrity.contract.test.ts` enforce wording limits. Don't invent metrics, features or links. Use `status` and `disclaimers`.
 - **Privacy**: no plaintext email or `mailto:` in client code or data.
+- **Security headers**: `src/lib/security-headers.ts`. The pages may load nothing from other sites; a script, picture or font from elsewhere is blocked until it is added there. The dashboard has looser rules, the CV approval page its own.
 - **Design tokens**: colors are in `src/app/globals.css` under `@theme` (obsidian, graphite, champagne, teal, ivory, sand). Reuse them; don't add raw hex values in components.
 - **The light**: `src/app/light.css` and `src/components/light/`. One lamp, moved with CSS variables (`--lx`, `--ly`, `--lr`); project drawings are picked by the content field `diagram`, never by project ID.
 - **Motion**: respect `prefers-reduced-motion` (`tests/milestone-8/reduced-motion`).
