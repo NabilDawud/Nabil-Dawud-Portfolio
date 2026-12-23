@@ -1,4 +1,5 @@
-import type { Locale, Localized } from "@/data/types";
+import type { Locale, Localized, Project } from "@/data/types";
+import { shareUrl } from "@/lib/pictures/urls";
 
 export const SITE_URL = "https://nabil-dawud.vercel.app";
 
@@ -22,6 +23,19 @@ export function shareImages(locale: Locale) {
       width: 1200,
       height: 630,
       alt: locale === "ar" ? "نبيل داود، مهندس برمجيات" : "Nabil Dawud, Software Engineer",
+      type: "image/jpeg",
+    },
+  ];
+}
+
+/** The picture of a project's own link. Made at build time from its content. */
+export function projectShareImages(project: Project, locale: Locale) {
+  return [
+    {
+      url: `${SITE_URL}${shareUrl(project.slug, locale)}`,
+      width: 1200,
+      height: 630,
+      alt: `${project.title[locale]}${locale === "ar" ? "، نبيل داود" : ", Nabil Dawud"}`,
       type: "image/jpeg",
     },
   ];

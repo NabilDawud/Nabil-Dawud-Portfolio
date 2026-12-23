@@ -172,7 +172,10 @@
     background-clip: text;
   }
 
+  /* No layer of its own: Safari cuts the shine only to text in the same layer. */
   .hero-copy {
+    position: static;
+    z-index: auto;
     width: 100%;
     max-width: 1200px;
     padding: 0;

@@ -134,7 +134,7 @@ test("SEO Contract Gate 7: Robots exclusion standard and crawl directives", () =
   const rules = Array.isArray(robotsData.rules) ? robotsData.rules[0] : robotsData.rules;
   assert.ok(rules);
   assert.strictEqual(rules.userAgent, "*");
-  assert.strictEqual(rules.allow, "/");
+  assert.deepStrictEqual(rules.allow, ["/", "/api/pictures/"], "Shared links need their pictures");
 
   const disallows = Array.isArray(rules.disallow) ? rules.disallow : [rules.disallow];
   assert.ok(disallows.includes("/api/"), "Robots must disallow /api/");

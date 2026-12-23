@@ -1,5 +1,5 @@
 import React from "react";
-import { dust } from "./dust";
+import { dust } from "./motes";
 import { Dust } from "./Dust";
 
 const MOTES = dust(12, 5);

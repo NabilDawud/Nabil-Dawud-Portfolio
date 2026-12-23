@@ -36,7 +36,8 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [serverErrorMessage, setServerErrorMessage] = useState("");
 
-  // Manage body scroll lock and focus restoration
+  // Body scroll lock and focus. Only isOpen may run this again, or the focus
+  // jumps out of the field a person is typing in.
   useEffect(() => {
     if (!isOpen) {
       if (previouslyFocusedElementRef.current) {
@@ -55,6 +56,16 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
       );
       firstInput?.focus();
     }, 50);
+
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  // Escape and the focus trap
+  useEffect(() => {
+    if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -89,11 +100,7 @@ export function CVRequestModal({ isOpen, onClose }: CVRequestModalProps) {
 
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => {
-      clearTimeout(timer);
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
   const handleChange = (

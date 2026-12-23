@@ -1,5 +1,5 @@
 import React from "react";
-import type { Mote } from "./dust";
+import type { Mote } from "./motes";
 
 interface DustProps {
   motes: Mote[];

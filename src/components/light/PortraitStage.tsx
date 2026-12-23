@@ -1,9 +1,9 @@
 import React from "react";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { profile } from "@/data/profile";
 import { useLanguage } from "@/i18n";
 import { portraitUrl } from "@/lib/pictures/urls";
-import { dust } from "./dust";
+import { dust } from "./motes";
 import { Dust } from "./Dust";
 
 const MOTES = dust(44, 11);
@@ -42,7 +42,7 @@ export function PortraitStage({ stageRef, portraitRef }: PortraitStageProps) {
         </div>
       </div>
       <div className="layer lit">
-        <Image
+        <Picture
           src={profile.portrait.image}
           alt={l(profile.portrait.alt)}
           width={1147}
