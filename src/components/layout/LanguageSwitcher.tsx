@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/i18n";
-import { loadFonts } from "@/lib/fonts";
+import { hasFonts, loadFonts, loadFontsLater } from "@/lib/fonts";
 import { getEquivalentPath } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -15,11 +16,14 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   const router = useRouter();
   const nextLocale = locale === "en" ? "ar" : "en";
 
+  // The other language's fonts come after the page has loaded. Pointing at the button
+  // gets them too, for a quick click or a visitor who saves data.
+  useEffect(() => loadFontsLater(nextLocale), [nextLocale]);
   const warmUp = () => void loadFonts(nextLocale);
 
   const handleToggle = async () => {
     // Switch once the fonts are here, so the text doesn't change shape afterwards.
-    await Promise.race([loadFonts(nextLocale), new Promise((done) => setTimeout(done, FONT_WAIT))]);
+    if (!hasFonts(nextLocale)) await Promise.race([loadFonts(nextLocale), new Promise((done) => setTimeout(done, FONT_WAIT))]);
     const targetUrl = getEquivalentPath(pathname || "/", nextLocale);
     try {
       localStorage.setItem("nabildawud_portfolio_locale", nextLocale);
