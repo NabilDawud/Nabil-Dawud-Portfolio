@@ -2,11 +2,12 @@
 
 import { personalBrand } from "@/data";
 import { useLanguage } from "@/i18n";
+import { localizePath } from "@/lib/navigation";
 import { Container } from "../ui/Container";
 import { TextLink } from "../ui/TextLink";
 
 export function Footer() {
-  const { t, l } = useLanguage();
+  const { t, l, locale } = useLanguage();
 
   return (
     <footer className="mt-auto border-t border-border-subtle pb-8 pt-6">
@@ -14,6 +15,9 @@ export function Footer() {
         <p className="me-auto max-md:basis-full">
           &copy; {new Date().getFullYear()} {l(personalBrand.name)}. {t.footer.rights}
         </p>
+        <TextLink href={localizePath("/privacy", locale)} className="text-sand">
+          {t.footer.privacy}
+        </TextLink>
         <TextLink href={personalBrand.socials.github} className="text-sand">
           GitHub
         </TextLink>

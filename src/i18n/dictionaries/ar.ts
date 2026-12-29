@@ -271,6 +271,7 @@ export const arDictionary: Dictionary = {
   },
   footer: {
     rights: "جميع الحقوق محفوظة.",
+    privacy: "الخصوصية",
   },
   cvRequest: {
     modalTitle: "طلب السيرة الذاتية",

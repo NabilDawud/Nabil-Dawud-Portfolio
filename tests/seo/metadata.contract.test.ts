@@ -8,6 +8,7 @@ import { generateMetadata as generateHomeMetadata } from "@/app/[locale]/page";
 import { generateMetadata as generateAboutMetadata } from "@/app/[locale]/about/page";
 import { generateMetadata as generateProjectsMetadata } from "@/app/[locale]/projects/page";
 import { generateMetadata as generateContactMetadata } from "@/app/[locale]/contact/page";
+import { generateMetadata as generatePrivacyMetadata } from "@/app/[locale]/privacy/page";
 import { generateMetadata as generateCaseStudyMetadata } from "@/app/[locale]/projects/[slug]/page";
 import { getAllProjects } from "@/lib/content/projects";
 import { config, proxy } from "@/proxy";
@@ -21,6 +22,7 @@ test("SEO Contract Gate 1 & 2: Self-referencing canonicals across English and Ar
     { name: "About", fn: generateAboutMetadata, enCanonical: "/about", arCanonical: "/ar/about" },
     { name: "Projects", fn: generateProjectsMetadata, enCanonical: "/projects", arCanonical: "/ar/projects" },
     { name: "Contact", fn: generateContactMetadata, enCanonical: "/contact", arCanonical: "/ar/contact" },
+    { name: "Privacy", fn: generatePrivacyMetadata, enCanonical: "/privacy", arCanonical: "/ar/privacy" },
   ];
 
   for (const route of routes) {
@@ -80,7 +82,7 @@ test("SEO Contract Gate 5: Inner page titles do not duplicate brand template", a
 });
 
 test("Arabic pages have Arabic titles and descriptions, in search results and on shared links", async () => {
-  const pages = [generateHomeMetadata, generateAboutMetadata, generateProjectsMetadata, generateContactMetadata];
+  const pages = [generateHomeMetadata, generateAboutMetadata, generateProjectsMetadata, generateContactMetadata, generatePrivacyMetadata];
   const all = await Promise.all(pages.map((page) => page({ params: Promise.resolve({ locale: "ar" }) })));
   for (const project of getAllProjects()) {
     all.push(await generateCaseStudyMetadata({ params: Promise.resolve({ locale: "ar", slug: project.slug }) }));
@@ -99,8 +101,8 @@ test("SEO Contract Gate 6: Valid, indexable sitemap with every public route and 
   const entries = sitemap();
   assert.strictEqual(
     entries.length,
-    4 + getAllProjects().length,
-    "Sitemap must contain the 4 core pages and every published project, nothing else"
+    5 + getAllProjects().length,
+    "Sitemap must contain the 5 core pages and every published project, nothing else"
   );
 
   const expectedPaths = [
@@ -108,6 +110,7 @@ test("SEO Contract Gate 6: Valid, indexable sitemap with every public route and 
     "https://nabil-dawud.vercel.app/about",
     "https://nabil-dawud.vercel.app/projects",
     "https://nabil-dawud.vercel.app/contact",
+    "https://nabil-dawud.vercel.app/privacy",
     "https://nabil-dawud.vercel.app/projects/meshwar",
     "https://nabil-dawud.vercel.app/projects/masar",
     "https://nabil-dawud.vercel.app/projects/apartment-marketplace",

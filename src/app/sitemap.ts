@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PRIVACY_DATE } from "@/data/privacy";
 import { getAllProjects } from "@/lib/content/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", date: textDate, priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/projects", date: listDate, priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/contact", date: textDate, priority: 0.7, changeFrequency: "yearly" as const },
+    { path: "/privacy", date: PRIVACY_DATE, priority: 0.2, changeFrequency: "yearly" as const },
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticPages.map((page) => ({
