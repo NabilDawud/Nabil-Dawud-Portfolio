@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Beam } from "../light";
 import { Container } from "../ui/Container";

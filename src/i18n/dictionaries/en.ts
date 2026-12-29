@@ -269,6 +269,7 @@ export const enDictionary = {
   },
   footer: {
     rights: "All rights reserved.",
+    privacy: "Privacy",
   },
   cvRequest: {
     modalTitle: "Request CV",
