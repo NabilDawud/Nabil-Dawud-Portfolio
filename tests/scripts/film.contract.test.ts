@@ -24,11 +24,12 @@ function setUp({ covers = ["ar", "en"] } = {}) {
   for (const name of ["shop-loop.mp4", "shop-loop-en.mp4"]) fs.copyFileSync(SILENT, path.join(folder, name));
   for (const locale of covers) fs.writeFileSync(path.join(folder, "covers", `cover-${locale}.webp`), `cover ${locale}`);
 
-  // Copies a ready film to its last argument; without sound when asked to.
+  // Copies a ready film to its last argument, without sound when asked to, and
+  // writes down what it was asked.
   const ffmpeg = path.join(dir, "ffmpeg");
   fs.writeFileSync(
     ffmpeg,
-    `#!/bin/sh\nfor last; do :; done\ncase " $* " in *" -an "*) cp "${SILENT}" "$last";; *) cp "${FILM}" "$last";; esac\n`,
+    `#!/bin/sh\necho "$*" >> "${dir}/asked"\nfor last; do :; done\ncase " $* " in *" -an "*) cp "${SILENT}" "$last";; *) cp "${FILM}" "$last";; esac\n`,
     { mode: 0o755 }
   );
 
@@ -39,6 +40,7 @@ function setUp({ covers = ["ar", "en"] } = {}) {
     read: () => JSON.parse(fs.readFileSync(file, "utf8")),
     write: (project: unknown) => fs.writeFileSync(file, `${JSON.stringify(project, null, 2)}\n`),
     run: (options = {}) => prepareFilm("orbit", folder, { root, ffmpeg, today: "2026-12-30", ...options }),
+    asked: () => fs.readFileSync(path.join(dir, "asked"), "utf8").trim().split("\n"),
     /** Everything in the site's folder, to prove that nothing was written. */
     files: () => fs.readdirSync(root, { recursive: true }).map(String).sort(),
     [Symbol.dispose]: () => fs.rmSync(dir, { recursive: true }),
@@ -93,6 +95,17 @@ test("The command makes the six files, takes the covers and fills in the film", 
   const picture = (src: string) => fs.readFileSync(path.join(site.root, "public", src), "utf8");
   assert.strictEqual(picture(cover.image), "cover en");
   assert.strictEqual(picture(cover.imageAr), "cover ar");
+});
+
+test("The pictures stay with the voice", async () => {
+  using site = setUp();
+  await site.run();
+  // Of 60 pictures a second, 30 stay. Left alone, ffmpeg drops the others only
+  // when it is already late, and every picture comes 50 ms after its sound.
+  for (const command of site.asked()) {
+    const early = Number(/ -r 30 .*-frame_drop_threshold (\S+) /.exec(command)?.[1]);
+    assert.ok(early > 0 && early <= 0.5, command);
+  }
 });
 
 test("New fields stand where the dashboard puts them", async () => {
@@ -164,7 +177,7 @@ test("The films on the site are ready for the web", () => {
       for (const f of [full, small]) assert.ok(Math.abs(f.seconds - film!.seconds[locale]) <= 1, `${where}: length`);
       assert.ok(small.megabytes < full.megabytes, `${where}: the small one is smaller`);
       assert.ok(full.megabytes < 30, `${where}: ${full.megabytes} MB`);
-      assert.ok(loop.megabytes < 1.5, `${where}: loop of ${loop.megabytes} MB`);
+      assert.ok(loop.megabytes < 1, `${where}: loop of ${loop.megabytes} MB`);
     }
   }
 });

@@ -132,7 +132,9 @@ export async function prepareFilm(
         const source = inFolder({ film, loop }[from][locale]);
         log(`Making ${name} …`);
         await runFfmpeg(program, [
-          ...["-i", source, "-vf", `scale=-2:${height}:flags=lanczos`, "-r", "30"],
+          ...["-i", source, "-vf", `scale=-2:${height}:flags=lanczos`],
+          // Without the threshold, every picture comes 50 ms after its sound.
+          ...["-r", "30", "-frame_drop_threshold", "0.25"],
           ...["-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", ...args],
           ...["-movflags", "+faststart", path.join(work, name)],
         ]);
