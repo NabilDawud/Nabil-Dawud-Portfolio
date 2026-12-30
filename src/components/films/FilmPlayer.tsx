@@ -42,7 +42,8 @@ function leaveFullScreen(video: AppleVideo) {
 export function FilmEnd({ project, onAgain }: { project: FilmProject; onAgain: () => void }) {
   const { t } = useLanguage();
   const { liveDemo } = project.links;
-  const size = "lg:min-h-[54px] lg:rounded-xl lg:px-[26px] lg:text-base";
+  // Lower on the narrowest phones, where they would cover the address in the film.
+  const size = "max-[359px]:h-8 lg:min-h-[54px] lg:rounded-xl lg:px-[26px] lg:text-base";
   return (
     <>
       {liveDemo && (
@@ -135,7 +136,7 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
             ref={end}
             // Under the last words of the film, which stand on the side its language starts from.
             dir={getDirection(shown)}
-            className="absolute inset-x-0 bottom-0 flex flex-wrap gap-2.5 px-[7%] pb-1 sm:pb-[2.5%]"
+            className="absolute inset-x-0 bottom-0 flex flex-wrap gap-2 ps-[7%] pe-2 pb-1 sm:gap-2.5 sm:pb-[2.5%]"
           >
             <FilmEnd project={project} onAgain={start} />
           </div>

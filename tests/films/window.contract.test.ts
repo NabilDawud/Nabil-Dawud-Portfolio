@@ -8,7 +8,7 @@ import type { Locale } from "@/data/types";
 import { LanguageProvider, arDictionary, enDictionary } from "@/i18n";
 import { getHomeProjects } from "@/lib/content/projects";
 import { filmLength, hasFilm } from "@/lib/films";
-import { base, card, heard, launch, listen, named, plays, press, visit as open, wait } from "../support/film-page";
+import { base, card, heard, jumpTo, launch, listen, named, plays, press, visit as open, wait } from "../support/film-page";
 
 const dictionaries = { en: enDictionary, ar: arDictionary };
 const homeProjects = getHomeProjects();
@@ -129,6 +129,25 @@ test("While the film is open, the page behind it stays where it is", async () =>
   assert.strictEqual(await page.evaluate(() => scrollY), before);
   await page.close();
 });
+
+for (const locale of ["en", "ar"] as const) {
+  test(`On every screen the window keeps off the edges, and its end fits in one row (${locale})`, async () => {
+    const { page } = await visit(locale === "en" ? "/projects" : "/ar/projects");
+    await press(page, watchLink(locale));
+    await plays(page, file(locale));
+    await jumpTo(page, 0.5);
+    await page.waitForSelector(named("button", dictionaries[locale].projects.film.again), { visible: true, timeout: 20_000 });
+    for (const [width, height] of [[1440, 900], [1024, 1366], [768, 1024], [844, 390], [390, 844], [320, 640]]) {
+      await page.setViewport({ width, height });
+      const words = await page.$$eval("dialog[open] :is(p, a, button)", (all) => all.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+      const nearest = Math.min(...words.flatMap(({ left, right }) => [left, width - right]));
+      assert.ok(nearest >= 8, `${width}x${height}: ${nearest.toFixed(1)} px from the edge`);
+      const end = await page.$$eval("dialog[open] video ~ div :is(a, button)", (all) => all.map((e) => Math.round(e.getBoundingClientRect().top)));
+      assert.deepStrictEqual([end.length, new Set(end).size], [2, 1], `${width}x${height}: two buttons in one row`);
+    }
+    await page.close();
+  });
+}
 
 test("Before the scripts arrive, the button leads to YouTube", async () => {
   const page = await browser.newPage();

@@ -44,7 +44,7 @@ function FilmWindow({ project, href, player, onClose }: WatchFilmProps & { playe
       }}
       className="size-full max-h-none max-w-none overflow-y-auto bg-obsidian/97 text-ivory transition-opacity duration-300 open:flex starting:opacity-0"
     >
-      <div className="m-auto w-[min(100vw,1280px,calc((100dvh-7.5rem)*16/9))] py-2">
+      <div className="m-auto w-[min(100vw,calc((100dvh-7.5rem)*16/9))] py-2 sm:w-[min(calc(100vw-4rem),1280px,calc((100dvh-7.5rem)*16/9))]">
         <div className="flex items-center justify-between gap-4 px-5 sm:px-0">
           <p className="font-display text-xl font-bold">{l(project.title)}</p>
           <button

@@ -52,7 +52,7 @@ export function CaseStudyHeader({ project, fromParam, signals, onWatch }: CaseSt
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_330px] lg:items-end lg:gap-x-14">
           <div>
             <h1
-              className={`mt-[18px] font-display font-bold leading-[1.02] tracking-[-0.035em] text-balance text-champagne-bright lg:mt-5 rtl:leading-[1.35] rtl:tracking-normal ${scale}`}
+              className={`mt-[18px] font-display font-bold leading-[1.02] tracking-[-0.035em] text-balance text-champagne-bright lg:mt-5 rtl:leading-[1.35] rtl:tracking-normal rtl:sm:mt-7 rtl:lg:mt-9 ${scale}`}
             >
               {title}
             </h1>

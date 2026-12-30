@@ -63,21 +63,21 @@ export function BookingDemo({ project }: { project: Project }) {
 
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_116px_minmax(0,1fr)]">
                 <Side icon={Smartphone} name={demo.phoneName} className="rounded-[26px] border-2 border-edge">
-                  <div className="mt-3 flex items-end justify-between gap-3 border-b border-border-subtle pb-3 leading-[1.5] text-ivory">
+                  <div className="mt-3 border-b border-border-subtle pb-3 leading-[1.5] text-ivory">
                     <ul className="relative space-y-1.5 ps-6 before:absolute before:bottom-3 before:start-[5px] before:top-3 before:border-s-2 before:border-champagne">
                       {[demo.from, demo.to].map((stop, i) => (
                         <li
                           key={stop}
                           className={cn(
-                            "before:absolute before:start-0 before:mt-1.5 before:size-3 before:rounded-full before:border-2 before:border-champagne",
-                            i === 0 ? "before:bg-graphite-elevated" : "before:bg-champagne"
+                            "text-balance before:absolute before:start-0 before:mt-1.5 before:size-3 before:rounded-full before:border-2 before:border-champagne",
+                            i === 0 ? "before:bg-graphite-elevated" : "flex items-baseline justify-between gap-3 before:bg-champagne"
                           )}
                         >
                           {stop}
+                          {i > 0 && <span className="font-semibold text-champagne-bright">{demo.fare}</span>}
                         </li>
                       ))}
                     </ul>
-                    <p className="font-semibold text-champagne-bright">{demo.fare}</p>
                   </div>
                   <p className={cn("mt-3 font-display text-xl font-semibold leading-[1.4] transition-colors duration-300", tone)}>
                     <span key={sent} className={cn("flex items-center gap-2", sent > 0 && !lost && "bump [--after:1.35s]")}>
