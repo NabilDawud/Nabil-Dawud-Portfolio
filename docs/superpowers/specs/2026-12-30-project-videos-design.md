@@ -166,10 +166,13 @@ The phone pictures on both pages become the ones from the newest version of the 
 | File | For | Size |
 | --- | --- | --- |
 | `public/films/<slug>/<language>.mp4` | Computers and tablets, 1080p | 20 to 25 MB |
-| `public/films/<slug>/<language>-small.mp4` | Phones and slow connections (3g and slower), 720p | about 10 MB |
+| `public/films/<slug>/<language>-small.mp4` | Phones, 720p | about 10 MB |
+| `public/films/<slug>/<language>-tiny.mp4` | Slow connections (3g and slower) and visitors who save data, 480p | about 5 MB |
 | `public/films/<slug>/<language>-loop.mp4` | The cards, silent, 10 seconds | under 1 MB |
 
 - H.264 with 30 pictures a second plays in every browser. A second, newer format would save traffic but double the files in the repository.
+- The tiny file came later, when the owner tried the site on their own slow internet. The small one plays well at 700 kbit/s, but at 400 it stopped 12 to 16 times. The tiny one has a strict limit of 350 kbit/s, picture and sound together. 540p with the same limit was hardly sharper.
+- Safari and Firefox don't tell how fast the internet is. There, phones get the small file and computers the full one.
 - They are outside `public/assets`, because that folder is read completely each time the site starts.
 - Browsers may keep them for a year. A replaced film gets a new address, like the pictures.
 

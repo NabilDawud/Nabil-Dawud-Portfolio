@@ -14,6 +14,7 @@ import { ContentValidationError } from "./validate";
 export const FILM_FILES = ["en", "ar"].flatMap((locale) => [
   `${locale}.mp4`,
   `${locale}-small.mp4`,
+  `${locale}-tiny.mp4`,
   `${locale}-loop.mp4`,
 ]);
 

@@ -70,7 +70,7 @@ test("The reader sees when a film has to be loaded to the end before it starts",
   }
 });
 
-test("The command makes the six files, takes the covers and fills in the film", async () => {
+test("The command makes the eight files, takes the covers and fills in the film", async () => {
   using site = setUp();
   const before = site.read();
   const { files, missingLinks } = await site.run();
@@ -105,6 +105,19 @@ test("The pictures stay with the voice", async () => {
   for (const command of site.asked()) {
     const early = Number(/ -r 30 .*-frame_drop_threshold (\S+) /.exec(command)?.[1]);
     assert.ok(early > 0 && early <= 0.5, command);
+  }
+});
+
+test("The tiny film never needs more than a slow line gives, not even in a busy scene", async () => {
+  using site = setUp();
+  await site.run();
+  const commands = site.asked().filter((command) => command.endsWith("-tiny.mp4"));
+  assert.strictEqual(commands.length, 2);
+  for (const command of commands) {
+    const kbps = (option: string) => Number(new RegExp(` ${option} (\\d+)k `).exec(command)?.[1]);
+    assert.ok(kbps("-maxrate") + kbps("-b:a") <= 350, command);
+    // What a busy scene may borrow: less than three seconds of a line with 400 kbit/s.
+    assert.ok(kbps("-bufsize") <= 1_000, command);
   }
 });
 
@@ -169,14 +182,16 @@ test("The films on the site are ready for the web", () => {
         const file = path.join("public/films", slug, `${locale}${size}.mp4`);
         return { ...readFilm(file), megabytes: fs.statSync(file).size / 1e6 };
       };
-      const [full, small, loop] = ["", "-small", "-loop"].map(made);
+      const [full, small, tiny, loop] = ["", "-small", "-tiny", "-loop"].map(made);
       const where = `${slug}, ${locale}`;
-      for (const f of [full, small, loop]) assert.ok(f.startsFast, `${where}: starts before it is loaded`);
-      assert.deepStrictEqual([full.height, small.height, loop.height], [1080, 720, 720], where);
-      assert.deepStrictEqual([full.sound, small.sound, loop.sound], [true, true, false], where);
-      for (const f of [full, small]) assert.ok(Math.abs(f.seconds - film!.seconds[locale]) <= 1, `${where}: length`);
+      for (const f of [full, small, tiny, loop]) assert.ok(f.startsFast, `${where}: starts before it is loaded`);
+      assert.deepStrictEqual([full.height, small.height, tiny.height, loop.height], [1080, 720, 480, 720], where);
+      assert.deepStrictEqual([full.sound, small.sound, tiny.sound, loop.sound], [true, true, true, false], where);
+      for (const f of [full, small, tiny]) assert.ok(Math.abs(f.seconds - film!.seconds[locale]) <= 1, `${where}: length`);
       assert.ok(small.megabytes < full.megabytes, `${where}: the small one is smaller`);
       assert.ok(full.megabytes < 30, `${where}: ${full.megabytes} MB`);
+      const kbps = (tiny.megabytes * 8_000) / tiny.seconds;
+      assert.ok(kbps < 360, `${where}: the tiny one needs ${kbps.toFixed(0)} kbit/s`);
       assert.ok(loop.megabytes < 1, `${where}: loop of ${loop.megabytes} MB`);
     }
   }

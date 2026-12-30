@@ -67,6 +67,39 @@ test("A phone gets the small file", async () => {
   await page.close();
 });
 
+test("The tiny films sound like the small ones, not louder", async () => {
+  const { page } = await visit("/privacy", { ready: "main" });
+  for (const { slug } of getHomeProjects().filter(hasFilm)) {
+    for (const locale of ["en", "ar"]) {
+      const [small, tiny] = await page.evaluate(
+        (files) =>
+          Promise.all(
+            files.map(async (file) => {
+              const bytes = await (await fetch(file)).arrayBuffer();
+              const sound = await new OfflineAudioContext(1, 1, 48_000).decodeAudioData(bytes);
+              const sides = Array.from({ length: sound.numberOfChannels }, (_, i) => sound.getChannelData(i));
+              let sum = 0;
+              let peak = 0;
+              for (let i = 0; i < sound.length; i += 5) {
+                const level = sides.reduce((all, side) => all + side[i], 0) / sides.length;
+                sum += level ** 2;
+                peak = Math.max(peak, Math.abs(level));
+              }
+              return { loudness: Math.sqrt((sum * 5) / sound.length), peak };
+            })
+          ),
+        ["small", "tiny"].map((size) => `/films/${slug}/${locale}-${size}.mp4`)
+      );
+      const where = `${slug}, ${locale}: ${JSON.stringify({ small, tiny })}`;
+      assert.ok(small.loudness > 0.01, `there is no sound: ${where}`);
+      assert.ok(Math.abs(tiny.loudness / small.loudness - 1) < 0.1, where);
+      // More than 1 is cut off, which can be heard. The encoder itself goes a little over it.
+      assert.ok(tiny.peak < 1.1, where);
+    }
+  }
+  await page.close();
+});
+
 test("At the end come the live app and watching again", async () => {
   const { page } = await visit("/");
   await press(page, watchLink());

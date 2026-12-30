@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
-import { filmLength, filmUrl, hasFilm } from "@/lib/films";
+import { filmLength, filmSize, filmUrl, hasFilm } from "@/lib/films";
 import { normalizeProject } from "@/lib/content/normalize";
 import { getAllProjects } from "@/lib/content/projects";
 import { ContentValidationError, validateProject } from "@/lib/content/validate";
@@ -74,7 +74,37 @@ test("Each file of a film has its own address, with the version", () => {
   const dukkanak = { slug: "dukkanak", film };
   assert.strictEqual(filmUrl(dukkanak, "en", "full"), "/films/dukkanak/en.mp4?v=3f2a9c1b");
   assert.strictEqual(filmUrl(dukkanak, "ar", "small"), "/films/dukkanak/ar-small.mp4?v=3f2a9c1b");
+  assert.strictEqual(filmUrl(dukkanak, "en", "tiny"), "/films/dukkanak/en-tiny.mp4?v=3f2a9c1b");
   assert.strictEqual(filmUrl(dukkanak, "ar", "loop"), "/films/dukkanak/ar-loop.mp4?v=3f2a9c1b");
+});
+
+test("Slow internet gets the tiny film, other phones the small one, and everybody else the full one", (t) => {
+  const visitor = (device: "phone" | "computer", connection?: { effectiveType?: string; saveData?: boolean }, reducedData = false) => {
+    const matches = (query: string) => (query.includes("coarse") ? device === "phone" : query.includes("reduced-data") && reducedData);
+    const here = {
+      window: { matchMedia: (query: string) => ({ matches: matches(query) }) },
+      screen: device === "phone" ? { width: 844, height: 390 } : { width: 1366, height: 768 },
+      navigator: { connection },
+    };
+    for (const [name, value] of Object.entries(here)) Object.defineProperty(globalThis, name, { value, configurable: true });
+    return filmSize();
+  };
+  const before = ["window", "screen", "navigator"].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)] as const);
+  t.after(() => {
+    for (const [name, had] of before) {
+      if (had) Object.defineProperty(globalThis, name, had);
+      else Reflect.deleteProperty(globalThis, name);
+    }
+  });
+
+  // Safari and Firefox don't tell how fast the internet is.
+  assert.deepStrictEqual([visitor("computer"), visitor("phone")], ["full", "small"]);
+  assert.deepStrictEqual([visitor("computer", { effectiveType: "4g" }), visitor("phone", { effectiveType: "4g" })], ["full", "small"]);
+  for (const device of ["computer", "phone"] as const) {
+    for (const effectiveType of ["3g", "2g", "slow-2g"]) assert.strictEqual(visitor(device, { effectiveType }), "tiny", `${device}, ${effectiveType}`);
+    assert.strictEqual(visitor(device, { effectiveType: "4g", saveData: true }), "tiny", `${device} that saves data`);
+    assert.strictEqual(visitor(device, undefined, true), "tiny", `${device} that asks for less data`);
+  }
 });
 
 test("A length reads like on a clock", () => {

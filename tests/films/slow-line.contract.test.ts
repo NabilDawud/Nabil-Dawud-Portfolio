@@ -287,7 +287,7 @@ const thirdGeneration = async (page: Page) => {
   await page.emulateNetworkConditions({ download: 625_000, upload: 625_000, latency: 400 });
 };
 
-test("On 3g the cards move, a computer gets the small film, and it does not share the line with the card", async () => {
+test("On 3g the cards move, a computer gets the tiny film, and it does not share the line with the card", async () => {
   await visit("/", { prepare: thirdGeneration });
   assert.strictEqual(await page.evaluate("navigator.connection.effectiveType"), "3g");
   line.kbps = STUCK;
@@ -295,16 +295,28 @@ test("On 3g the cards move, a computer gets the small film, and it does not shar
   const loop = file("en-loop");
   await until(async () => line.of(loop).some((answer) => answer.sent > 0), Boolean, "the card stays a picture");
   await press(page, watchLink());
-  await until(async () => line.of(file("en-small")).length, (count) => count > 0, "the small film is not loaded");
+  await until(async () => line.of(file("en-tiny")).length, (count) => count > 0, "the tiny film is not loaded");
   await until(async () => line.of(loop).some((answer) => answer.open), (open) => !open, "the card goes on loading behind the film", 5_000);
   line.kbps = FINE;
-  await plays(page, file("en-small"));
+  await plays(page, file("en-tiny"));
   await page.keyboard.press("Escape");
   await until(
     () => page.$eval(`${card(slug)} video`, (video) => !video.paused && video.currentTime > 0),
     Boolean,
     "the card does not move again after the film"
   );
+});
+
+test("At 400 kbit/s, the slow end of 3g, the film plays on and hardly ever stops", async () => {
+  await visit("/", { prepare: thirdGeneration });
+  line.kbps = 400;
+  await press(page, watchLink());
+  await page.waitForFunction(() => document.querySelector<HTMLVideoElement>("dialog video")!.currentTime > 0.1, { timeout: 20_000 });
+  const from = await time(page);
+  await wait(15_000);
+  const played = (await time(page)) - from;
+  assert.ok(played > 12, `in 15 seconds, ${played.toFixed(1)} seconds of the film were seen`);
+  assert.strictEqual(await page.$(ALERT), null);
 });
 
 test("On 3g a card that was left for another page stops loading", async () => {

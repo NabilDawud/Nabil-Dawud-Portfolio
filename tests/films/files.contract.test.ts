@@ -31,10 +31,10 @@ test("A film without its files stops the build and says what to do", () => {
   }
 });
 
-test("Each language has a full film, a small one and a loop", () => {
+test("Each language has a full film, a small one, a tiny one and a loop", () => {
   assert.deepStrictEqual(
     [...FILM_FILES].sort(),
-    ["ar-loop.mp4", "ar-small.mp4", "ar.mp4", "en-loop.mp4", "en-small.mp4", "en.mp4"]
+    ["ar-loop.mp4", "ar-small.mp4", "ar-tiny.mp4", "ar.mp4", "en-loop.mp4", "en-small.mp4", "en-tiny.mp4", "en.mp4"]
   );
 });
 
