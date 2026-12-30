@@ -99,7 +99,7 @@ Points 1 to 7 are what the owner approved. Lines that start with **My call** wer
 - The language switch starts the other film from its beginning. "Watch on YouTube" always leads to the language that is shown.
 - A project without a live app ends with "Watch again" alone.
 - The film leaves full screen at the end, so that the two buttons are seen.
-- When a film cannot be loaded, the page says so and points to YouTube.
+- When a film cannot be loaded, the page says so and points to YouTube. It also says so when a film is stuck for 15 seconds, because Safari never reports a lost connection. Trying again goes on where the film stopped.
 
 ### 5.4 Texts
 

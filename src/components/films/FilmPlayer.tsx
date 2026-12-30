@@ -30,6 +30,9 @@ interface FilmPlayerProps {
 /** While a film is loading, its cover is still there. */
 type FilmState = "idle" | "loading" | "started" | "ended" | "failed";
 
+/** So long a film may wait for its next pictures. Then the visitor can try again; Safari itself never says that something is wrong. */
+const PATIENCE = 15_000;
+
 /** iPhones have their own full screen for videos. */
 type AppleVideo = HTMLVideoElement & { webkitDisplayingFullscreen?: boolean; webkitExitFullscreen?: () => void };
 
@@ -67,7 +70,9 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   const words = t.projects.film;
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const end = useRef<HTMLDivElement>(null);
+  /** What the visitor can do when the film is over or gets stuck. */
+  const choices = useRef<HTMLDivElement>(null);
+  const waiting = useRef(0);
   /** Where the internet broke, in seconds: trying again goes on from there, also after a try that came too early. */
   const brokeAt = useRef(0);
   const [shown, setShown] = useState<Locale>(locale);
@@ -100,23 +105,34 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   useEffect(() => {
     const film = video.current;
     return () => {
+      clearTimeout(waiting.current);
       film?.removeAttribute("src");
       film?.load();
     };
   }, []);
 
-  const onEnded = () => {
+  const stop = (reason: "ended" | "failed") => {
     const film = video.current;
     if (!film) return;
+    clearTimeout(waiting.current);
     leaveFullScreen(film);
     const hasFocus = document.activeElement === film;
-    flushSync(() => setState("ended"));
+    flushSync(() => setState(reason));
     // Not when the visitor is already reading somewhere else.
-    if (hasFocus) end.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+    if (hasFocus) choices.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
   };
-  const onError = () => {
+  const fail = () => {
     brokeAt.current = video.current?.currentTime || brokeAt.current;
-    setState("failed");
+    stop("failed");
+  };
+  const onWaiting = () => {
+    clearTimeout(waiting.current);
+    waiting.current = window.setTimeout(fail, PATIENCE);
+  };
+  const onPlaying = () => {
+    clearTimeout(waiting.current);
+    // Also when the pictures came after all.
+    setState("started");
   };
   const pause = () => video.current?.pause();
 
@@ -135,14 +151,17 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
           tabIndex={isRunning ? 0 : -1}
           aria-label={l(project.title)}
           onLoadedData={() => setState("started")}
-          onEnded={onEnded}
-          onError={onError}
+          onWaiting={onWaiting}
+          onPlaying={onPlaying}
+          onPause={() => clearTimeout(waiting.current)}
+          onEnded={() => stop("ended")}
+          onError={fail}
           className={cn("absolute inset-0 size-full", (state === "idle" || state === "failed") && "invisible")}
         />
         {state === "idle" && <WatchLink project={project} onWatch={start} large />}
         {state === "ended" && (
           <div
-            ref={end}
+            ref={choices}
             // Under the last words of the film, which stand on the side its language starts from.
             dir={getDirection(shown)}
             className="absolute inset-x-0 bottom-0 flex flex-wrap gap-2 ps-[7%] pe-2 pb-1 sm:gap-2.5 sm:pb-[2.5%]"
@@ -151,7 +170,7 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
           </div>
         )}
         {state === "failed" && (
-          <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-obsidian/90 px-5 text-center">
+          <div ref={choices} role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-obsidian/90 px-5 text-center">
             <p className="text-lg text-ivory">{words.failed}</p>
             <Button onClick={start} variant="outline" className="min-h-11">
               {words.retry}

@@ -1,7 +1,7 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert";
 import React from "react";
-import type { Browser, Page } from "puppeteer-core";
+import type { Browser, HTTPRequest, Page } from "puppeteer-core";
 import { renderToString } from "react-dom/server";
 import { FilmEnd, FilmPlayer } from "@/components/films/FilmPlayer";
 import { WatchLink } from "@/components/films/WatchLink";
@@ -86,59 +86,108 @@ test("At the end come the live app and watching again", async () => {
   await page.close();
 });
 
-/** A home page that gets no films while `internet.broken` is true. */
-async function visitWithInternet(internet: { broken: boolean }) {
-  const { page } = await visit("/", {
-    prepare: async (page) => {
+/** What the films get: their files, an error, or no answer at all. */
+class Internet {
+  state: "on" | "broken" | "silent" = "on";
+  private unanswered: HTTPRequest[] = [];
+
+  async visit(...scripts: string[]) {
+    const prepare = async (page: Page) => {
+      for (const script of scripts) await page.evaluateOnNewDocument(script);
       await page.setRequestInterception(true);
-      page.on("request", (request) =>
-        internet.broken && new URL(request.url()).pathname.startsWith("/films/") ? request.respond({ status: 404 }) : request.continue()
-      );
-    },
-  });
-  return page;
+      page.on("request", (request) => {
+        if (this.state === "on" || !new URL(request.url()).pathname.startsWith("/films/")) return void request.continue();
+        if (this.state === "broken") return void request.respond({ status: 404 });
+        this.unanswered.push(request);
+      });
+    };
+    return (await visit("/", { prepare })).page;
+  }
+
+  /** The answers come after all. */
+  comesBack() {
+    this.state = "on";
+    // A request that the page has given up cannot be answered.
+    for (const request of this.unanswered.splice(0)) request.continue().catch(() => {});
+  }
 }
-const failure = (page: Page) => page.waitForSelector('dialog [role="alert"]', { visible: true, timeout: 10_000 });
+
+const ALERT = 'dialog [role="alert"]';
+const failure = (page: Page) => page.waitForSelector(ALERT, { visible: true, timeout: 10_000 });
+
+/** The film plays, and this is where it does. */
+async function goesOn(page: Page, secondsBeforeTheEnd: number) {
+  await plays(page, file("en"));
+  const left = film.seconds.en - (await time(page));
+  assert.ok(left > secondsBeforeTheEnd - 15 && left < secondsBeforeTheEnd + 1, `${left} seconds are left, not ${secondsBeforeTheEnd}`);
+  assert.strictEqual(await page.$(ALERT), null);
+}
 
 test("When the film cannot be loaded, the window says so, points to YouTube and can try again", async () => {
-  const internet = { broken: true };
-  const page = await visitWithInternet(internet);
+  const internet = new Internet();
+  const page = await internet.visit();
+  internet.state = "broken";
   await press(page, watchLink());
   const alert = await failure(page);
   assert.match(await alert!.evaluate((element) => element.textContent ?? ""), new RegExp(words.failed));
   assert.ok(await page.$(named("link", words.youtube)));
-  internet.broken = false;
+  internet.state = "on";
   await press(page, named("button", words.retry));
   await plays(page, file("en"));
-  assert.strictEqual(await page.$('dialog [role="alert"]'), null);
+  assert.strictEqual(await page.$(ALERT), null);
   await page.close();
 });
 
 test("When the internet breaks in the middle, trying again goes on where the film stopped", async () => {
-  const internet = { broken: false };
-  const page = await visitWithInternet(internet);
+  const internet = new Internet();
+  const page = await internet.visit();
   await press(page, watchLink());
   await plays(page, file("en"));
-  internet.broken = true;
+  internet.state = "broken";
   await jumpTo(page, 50);
   await failure(page);
   // The first try comes too early.
   await press(page, named("button", words.retry));
   await failure(page);
-  internet.broken = false;
+  internet.state = "on";
   await press(page, named("button", words.retry));
-  await plays(page, file("en"));
-  const left = film.seconds.en - (await time(page));
-  assert.ok(left > 35 && left < 51, `${left} seconds are left, not 50`);
+  await goesOn(page, 50);
 
   // The other language still starts from its beginning.
-  internet.broken = true;
+  internet.state = "broken";
   await jumpTo(page, 20);
   await failure(page);
-  internet.broken = false;
+  internet.state = "on";
   await press(page, named("button", "العربية"));
   await plays(page, file("ar"));
   assert.ok((await time(page)) < 15);
+  await page.close();
+});
+
+test("A film that gets stuck without an error, as in Safari, does not stay silent", async () => {
+  const internet = new Internet();
+  // Long waits are ten times shorter here.
+  const page = await internet.visit(`{
+    const { setTimeout } = window;
+    window.setTimeout = (run, ms, ...rest) => setTimeout(run, ms >= 10_000 ? ms / 10 : ms, ...rest);
+  }`);
+  await press(page, watchLink());
+  await plays(page, file("en"));
+  await page.$eval("dialog video", (video) => video.requestFullscreen());
+  internet.state = "silent";
+  await jumpTo(page, 50);
+  await failure(page);
+  assert.strictEqual(await page.evaluate(() => document.fullscreenElement), null, "the message can be seen");
+  assert.strictEqual(await page.evaluate(() => document.activeElement?.textContent), words.retry, "the keyboard is on the button");
+  internet.comesBack();
+  await goesOn(page, 50);
+
+  internet.state = "silent";
+  await jumpTo(page, 25);
+  await failure(page);
+  internet.state = "on";
+  await press(page, named("button", words.retry));
+  await goesOn(page, 25);
   await page.close();
 });
 
