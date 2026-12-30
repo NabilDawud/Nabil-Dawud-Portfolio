@@ -63,7 +63,7 @@ export function CaseStudyHeader({ project, fromParam, signals, fadeLight }: Case
         <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
           {liveDemo && (
             <Button href={liveDemo} external variant="primary" size="lg">
-              {project.diagram === "storefront" ? t.projects.openStore : t.projects.liveDemo}
+              {t.projects.liveDemo}
             </Button>
           )}
           {github && <TextLink href={github}>{t.projects.code}</TextLink>}

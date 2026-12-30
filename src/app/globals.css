@@ -110,6 +110,11 @@ body {
   outline-offset: 3px;
 }
 
+/* The page behind an open window stays where it is. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 ::selection {
   background-color: rgba(183, 164, 119, 0.3);
   color: #F4F1E9;

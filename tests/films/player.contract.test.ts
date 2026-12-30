@@ -1,0 +1,113 @@
+import test, { after, before } from "node:test";
+import assert from "node:assert";
+import React from "react";
+import type { Browser } from "puppeteer-core";
+import { renderToString } from "react-dom/server";
+import { FilmEnd, FilmPlayer } from "@/components/films/FilmPlayer";
+import { WatchLink } from "@/components/films/WatchLink";
+import type { FilmProject, Locale } from "@/data/types";
+import { LanguageProvider, enDictionary } from "@/i18n";
+import { getHomeProjects } from "@/lib/content/projects";
+import { hasFilm } from "@/lib/films";
+import { card, jumpTo, launch, named, plays, press, time, visit as open } from "../support/film-page";
+
+const homeProjects = getHomeProjects();
+const project = homeProjects.filter(hasFilm).find((p) => p.links.liveDemo && p.film.youtube.en && p.film.youtube.ar)!;
+const { film, links, slug } = project;
+const words = enDictionary.projects.film;
+
+let browser: Browser;
+before(async () => {
+  browser = await launch();
+});
+after(() => browser.close());
+
+const visit = (path: string, options?: Parameters<typeof open>[2]) => open(browser, path, options);
+const file = (name: string) => `/films/${slug}/${name}.mp4`;
+const watchLink = (locale: Locale = "en") => `${card(slug)} a[href="${film.youtube[locale]}"]`;
+
+test("The other language starts from the beginning", async () => {
+  const { page } = await visit("/");
+  await press(page, watchLink());
+  await plays(page, file("en"));
+  await jumpTo(page, 30);
+  await press(page, named("button", "العربية"));
+  await plays(page, file("ar"));
+  assert.ok((await time(page)) < 15);
+  assert.deepStrictEqual(
+    await page.$$eval("dialog button[aria-pressed]", (buttons) => buttons.map((b) => [b.lang, b.ariaPressed])),
+    [["en", "false"], ["ar", "true"]]
+  );
+  const youtube = await page.waitForSelector(named("link", words.youtube));
+  assert.strictEqual(await youtube!.evaluate((link) => (link as HTMLAnchorElement).href), film.youtube.ar);
+  await page.close();
+});
+
+test("A phone gets the small file", async () => {
+  const { page } = await visit("/", { phone: true });
+  await page.$eval(watchLink(), (link) => link.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.tap(watchLink());
+  await plays(page, file("en-small"));
+  assert.ok(await page.$eval("dialog video", (video) => video.playsInline));
+  await page.close();
+});
+
+test("At the end come the live app and watching again", async () => {
+  const { page } = await visit("/");
+  await press(page, watchLink());
+  await plays(page, file("en"));
+  await page.$eval("dialog video", (video) => video.requestFullscreen());
+  await jumpTo(page, 0.5);
+  const live = await page.waitForSelector(named("link", enDictionary.projects.liveDemo), { visible: true, timeout: 10_000 });
+  assert.deepStrictEqual(
+    await live!.evaluate((link) => [link.getAttribute("href"), link.getAttribute("target"), link === document.activeElement]),
+    [links.liveDemo, "_blank", true]
+  );
+  assert.strictEqual(await page.evaluate(() => document.fullscreenElement), null);
+  await press(page, named("button", words.again));
+  await plays(page, file("en"));
+  assert.ok((await time(page)) < 15);
+  assert.strictEqual(await page.$(named("link", enDictionary.projects.liveDemo)), null);
+  await page.close();
+});
+
+test("When the film cannot be loaded, the window says so, points to YouTube and can try again", async () => {
+  let broken = true;
+  const { page } = await visit("/", {
+    prepare: async (page) => {
+      await page.setRequestInterception(true);
+      page.on("request", (request) =>
+        broken && new URL(request.url()).pathname.startsWith("/films/") ? request.respond({ status: 404 }) : request.continue()
+      );
+    },
+  });
+  await press(page, watchLink());
+  const alert = await page.waitForSelector('dialog [role="alert"]', { visible: true, timeout: 10_000 });
+  assert.match(await alert!.evaluate((element) => element.textContent ?? ""), new RegExp(words.failed));
+  assert.ok(await page.$(named("link", words.youtube)));
+  broken = false;
+  await press(page, named("button", words.retry));
+  await plays(page, file("en"));
+  assert.strictEqual(await page.$('dialog [role="alert"]'), null);
+  await page.close();
+});
+
+type ProviderProps = React.ComponentProps<typeof LanguageProvider>;
+const render = (child: React.ReactElement) =>
+  renderToString(React.createElement(LanguageProvider, { initialLocale: "en" } as ProviderProps, child));
+const nothing = () => {};
+
+test("A project without a live app ends with watching again alone", () => {
+  const html = render(React.createElement(FilmEnd, { project: { ...project, links: {} }, onAgain: nothing }));
+  assert.ok(html.includes(words.again));
+  assert.ok(!html.includes("<a "), html);
+});
+
+test("Without a YouTube link nothing points to YouTube", () => {
+  const alone: FilmProject = { ...project, film: { ...film, youtube: {} } };
+  const html =
+    render(React.createElement(WatchLink, { project: alone, onWatch: nothing })) +
+    render(React.createElement(FilmPlayer, { project: alone } as React.ComponentProps<typeof FilmPlayer>));
+  assert.doesNotMatch(html, /youtu/i);
+  assert.match(html, /<button[^>]*>.*Watch the video/);
+});

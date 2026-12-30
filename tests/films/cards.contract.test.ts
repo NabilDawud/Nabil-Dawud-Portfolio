@@ -1,49 +1,21 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert";
-import puppeteer, { type Browser, type Page } from "puppeteer-core";
+import type { Browser, Page } from "puppeteer-core";
 import { arDictionary, enDictionary } from "@/i18n";
 import { getHomeProjects } from "@/lib/content/projects";
 import { hasFilm } from "@/lib/films";
-import { resolveChromePath } from "../support/browser-env.mjs";
-
-// Needs a running site: TEST_BASE_URL=http://localhost:3000
-const base = process.env.TEST_BASE_URL ?? "http://localhost:3000";
+import { card, launch, visit as open, wait } from "../support/film-page";
 
 const [first, second] = getHomeProjects().filter(hasFilm).map((project) => project.slug);
-const card = (slug: string) => `article:has(.tile-open[href$="/projects/${slug}"])`;
 const { stopLoops, playLoops } = enDictionary.projects.film;
 
 let browser: Browser;
 before(async () => {
-  browser = await puppeteer.launch({ executablePath: resolveChromePath(), args: ["--no-sandbox"] });
+  browser = await launch();
 });
 after(() => browser.close());
 
-interface Visit {
-  page: Page;
-  /** Every request for a film or a loop, without the version. */
-  films: string[];
-  errors: string[];
-}
-
-async function visit(path: string, { phone = false, prepare }: { phone?: boolean; prepare?: (page: Page) => Promise<unknown> } = {}): Promise<Visit> {
-  const page = await browser.newPage();
-  const films: string[] = [];
-  const errors: string[] = [];
-  page.on("request", (request) => {
-    const { pathname } = new URL(request.url());
-    if (pathname.startsWith("/films/")) films.push(pathname);
-  });
-  page.on("pageerror", (error) => errors.push(String(error)));
-  await page.setViewport(phone ? { width: 390, height: 844, isMobile: true, hasTouch: true } : { width: 1440, height: 900 });
-  await prepare?.(page);
-  await page.goto(base + path, { waitUntil: "load" });
-  await page.waitForFunction(() => {
-    const link = document.querySelector("article .tile-open");
-    return link && Object.keys(link).some((key) => key.startsWith("__reactProps"));
-  });
-  return { page, films, errors };
-}
+const visit = (path: string, options?: Parameters<typeof open>[2]) => open(browser, path, options);
 
 const plays = (page: Page, slug: string) =>
   page.waitForFunction(
@@ -65,7 +37,6 @@ const rests = (page: Page, slug: string) =>
   );
 const bringToMiddle = (page: Page, slug: string) =>
   page.$eval(`${card(slug)} .tile-picture`, (picture) => picture.scrollIntoView({ block: "center", behavior: "instant" }));
-const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 test("Looking at the home page downloads no video", async () => {
   const { page, films, errors } = await visit("/");
@@ -104,9 +75,11 @@ test("No card is so narrow that it cuts the words in its film", async () => {
 
 test("A pointer that only passes over a card downloads nothing", async () => {
   const { page, films } = await visit("/");
-  await bringToMiddle(page, first);
-  await page.hover(`${card(first)} .tile-picture`);
-  await page.mouse.move(2, 2);
+  // Both at once, so that a busy computer can't turn passing over into staying.
+  await page.$eval(card(first), (tile) => {
+    tile.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+    tile.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" }));
+  });
   await wait(500);
   assert.deepStrictEqual(films, []);
   await page.close();

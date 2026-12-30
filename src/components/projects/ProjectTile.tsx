@@ -8,7 +8,7 @@ import { useLanguage } from "@/i18n";
 import { hasFilm } from "@/lib/films";
 import { localizePath } from "@/lib/navigation";
 import { cn, commaDash } from "@/lib/utils";
-import { LoopButton } from "../films/LoopButton";
+import { LoopButton, WatchFilm } from "../films";
 import { ProjectArt, hasArt } from "./art/ProjectArt";
 import { SignalChips } from "./ProjectSignals";
 
@@ -53,6 +53,8 @@ export function ProjectTile({
   const { t, l, locale } = useLanguage();
   const large = size === "large";
   const query = fromFilter && fromFilter !== "all" ? `?from=${encodeURIComponent(fromFilter)}` : "";
+  const href = localizePath(`/projects/${project.slug}${query}`, locale);
+  const main = "narrow:basis-full wide:me-auto";
   const small =
     "relative z-2 inline-flex min-h-11 items-center text-[15px] text-sand underline decoration-edge underline-offset-[5px] hover:text-ivory";
 
@@ -83,7 +85,7 @@ export function ProjectTile({
             locale === "ar" && "leading-[1.4] xl:leading-[1.4]"
           )}
         >
-          <Link href={localizePath(`/projects/${project.slug}${query}`, locale)} className="tile-open">
+          <Link href={href} className="tile-open">
             {l(project.title)}
           </Link>
         </Heading>
@@ -95,15 +97,21 @@ export function ProjectTile({
         </p>
         <SignalChips signals={signals} variant="compact" className="mt-3" />
         <div className="mt-auto flex flex-wrap items-center gap-x-[22px] pt-2 lg:pt-3.5">
-          <span
-            aria-hidden="true"
-            className="tile-cue inline-flex min-h-11 items-center text-[17px] font-semibold text-champagne-bright narrow:basis-full wide:me-auto lg:text-lg"
-          >
-            {t.projects.readCase}
-          </span>
+          {hasFilm(project) ? (
+            <div className={main}>
+              <WatchFilm project={project} href={href} />
+            </div>
+          ) : (
+            <span
+              aria-hidden="true"
+              className={cn("tile-cue inline-flex min-h-11 items-center text-[17px] font-semibold text-champagne-bright lg:text-lg", main)}
+            >
+              {t.projects.readCase}
+            </span>
+          )}
           {project.links.liveDemo && (
             <a href={project.links.liveDemo} target="_blank" rel="noopener noreferrer" className={small}>
-              {project.diagram === "storefront" ? t.projects.openStore : t.projects.liveDemo}
+              {t.projects.liveDemo}
             </a>
           )}
           {project.links.github && (

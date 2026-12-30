@@ -28,6 +28,15 @@ export function savesData(): boolean {
   );
 }
 
+/**
+ * Browser only: phones get the small file, whichever way they are held. A small
+ * laptop screen with enlarged text is not a phone, so the screen alone won't do.
+ */
+export function filmSize(): FilmSize {
+  const isPhone = window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700;
+  return isPhone || savesData() ? "small" : "full";
+}
+
 /** 121 → "2:01" */
 export function filmLength(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
