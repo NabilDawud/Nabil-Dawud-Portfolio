@@ -139,3 +139,16 @@ test("Nothing moves behind an open film", () => {
   assert.strictEqual(now(), "", "letting go twice counts once");
   again();
 });
+
+test("When a film opens, the cards hear it, so that an unfinished loop leaves the line to the film", () => {
+  const loops = createLoops();
+  const heard: string[] = [];
+  loops.whenHeld(() => heard.push("a"));
+  const leave = loops.whenHeld(() => heard.push("b"));
+  const release = loops.hold();
+  assert.deepStrictEqual(heard, ["a", "b"]);
+  release();
+  leave();
+  loops.hold();
+  assert.deepStrictEqual(heard, ["a", "b", "a"]);
+});

@@ -18,23 +18,33 @@ export function filmUrl(project: Pick<FilmProject, "slug" | "film">, locale: Loc
   return `/films/${project.slug}/${name}.mp4?v=${project.film.version}`;
 }
 
-/** Browser only: the visitor asked to save data, or the connection is slow. */
+/** Safari and Firefox don't tell. */
+const connection = () =>
+  (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+
+/** Browser only: the visitor asked to save data, or the connection is too slow for anything extra. */
 export function savesData(): boolean {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
   return (
-    Boolean(connection?.saveData) ||
-    ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "") ||
+    Boolean(connection()?.saveData) ||
+    ["slow-2g", "2g"].includes(connection()?.effectiveType ?? "") ||
     window.matchMedia("(prefers-reduced-data: reduce)").matches
   );
 }
 
 /**
- * Browser only: phones get the small file, whichever way they are held. A small
- * laptop screen with enlarged text is not a phone, so the screen alone won't do.
+ * Browser only: phones get the small file, whichever way they are held, and so
+ * do slow connections. A small laptop screen with enlarged text is not a phone,
+ * so the screen alone won't do.
  */
 export function filmSize(): FilmSize {
   const isPhone = window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700;
-  return isPhone || savesData() ? "small" : "full";
+  return isPhone || savesData() || connection()?.effectiveType === "3g" ? "small" : "full";
+}
+
+/** Browser only: ends the download too, which goes on when a video is only paused or taken off the page. */
+export function unload(video: HTMLVideoElement): void {
+  video.removeAttribute("src");
+  video.load();
 }
 
 /** 121 → "2:01" */

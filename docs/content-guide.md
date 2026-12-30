@@ -160,7 +160,7 @@ From them the command makes six files in `public/films/<slug>/`: for each langua
 - **A new version of a video:** run the command again. Visitors get the new one at once.
 - **Changing only a YouTube link:** dashboard → Save. A language without a link shows no "Watch on YouTube", and the video still plays here.
 - **Private details:** the videos are public, like the pictures. Demo data only, and no phone numbers.
-- **What visitors download:** nothing before they press play, except the silent part (under 1 MB) of the cards they look at. It stays off for visitors who save data or turned movement off, and everyone can stop it with the button on the picture.
+- **What visitors download:** nothing before they press play, except the silent part (under 1 MB) of the cards they look at. It stays off for visitors who save data, are on very slow internet (2g) or turned movement off, and everyone can stop it with the button on the picture.
 - **A missing file stops the build** with its name, as with pictures. On Vercel the previous deploy stays live.
 - **If the files ever get too large for GitHub or Vercel** (GitHub refuses a single file over 100 MB): put the folder `public/films` in a public store such as Vercel Blob, change the address in `filmUrl()` (`src/lib/films.ts`), and allow that address as `media-src` in `src/lib/security-headers.ts`.
 

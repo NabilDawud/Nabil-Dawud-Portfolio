@@ -9,7 +9,7 @@ import type { FilmProject, Locale } from "@/data/types";
 import { LanguageProvider, enDictionary } from "@/i18n";
 import { getHomeProjects } from "@/lib/content/projects";
 import { hasFilm } from "@/lib/films";
-import { card, jumpTo, launch, named, plays, press, time, visit as open } from "../support/film-page";
+import { card, hurry, jumpTo, launch, named, plays, press, time, visit as open } from "../support/film-page";
 
 const homeProjects = getHomeProjects();
 const project = homeProjects.filter(hasFilm).find((p) => p.links.liveDemo && p.film.youtube.en && p.film.youtube.ar)!;
@@ -91,9 +91,9 @@ class Internet {
   state: "on" | "broken" | "silent" = "on";
   private unanswered: HTTPRequest[] = [];
 
-  async visit(...scripts: string[]) {
+  async visit(before?: (page: Page) => Promise<unknown>) {
     const prepare = async (page: Page) => {
-      for (const script of scripts) await page.evaluateOnNewDocument(script);
+      await before?.(page);
       await page.setRequestInterception(true);
       page.on("request", (request) => {
         if (this.state === "on" || !new URL(request.url()).pathname.startsWith("/films/")) return void request.continue();
@@ -130,7 +130,7 @@ test("When the film cannot be loaded, the window says so, points to YouTube and 
   await press(page, watchLink());
   const alert = await failure(page);
   assert.match(await alert!.evaluate((element) => element.textContent ?? ""), new RegExp(words.failed));
-  assert.ok(await page.$(named("link", words.youtube)));
+  assert.strictEqual(await page.$eval(`${ALERT} a`, (link) => (link as HTMLAnchorElement).href), film.youtube.en);
   internet.state = "on";
   await press(page, named("button", words.retry));
   await plays(page, file("en"));
@@ -166,11 +166,7 @@ test("When the internet breaks in the middle, trying again goes on where the fil
 
 test("A film that gets stuck without an error, as in Safari, does not stay silent", async () => {
   const internet = new Internet();
-  // Long waits are ten times shorter here.
-  const page = await internet.visit(`{
-    const { setTimeout } = window;
-    window.setTimeout = (run, ms, ...rest) => setTimeout(run, ms >= 10_000 ? ms / 10 : ms, ...rest);
-  }`);
+  const page = await internet.visit(hurry);
   await press(page, watchLink());
   await plays(page, file("en"));
   await page.$eval("dialog video", (video) => video.requestFullscreen());
@@ -179,7 +175,9 @@ test("A film that gets stuck without an error, as in Safari, does not stay silen
   await failure(page);
   assert.strictEqual(await page.evaluate(() => document.fullscreenElement), null, "the message can be seen");
   assert.strictEqual(await page.evaluate(() => document.activeElement?.textContent), words.retry, "the keyboard is on the button");
+  assert.strictEqual(await page.$eval("dialog video", (video) => video.networkState), 0, "nothing is loaded any more");
   internet.comesBack();
+  await press(page, named("button", words.retry));
   await goesOn(page, 50);
 
   internet.state = "silent";

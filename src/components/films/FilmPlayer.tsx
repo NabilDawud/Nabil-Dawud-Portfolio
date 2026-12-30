@@ -2,13 +2,15 @@
 
 import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { Loader2 } from "lucide-react";
 import type { FilmProject, Locale } from "@/data/types";
 import { getDirection, localeNames, supportedLocales, useLanguage } from "@/i18n";
-import { filmSize, filmUrl } from "@/lib/films";
+import { filmSize, filmUrl, unload } from "@/lib/films";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/Button";
 import { TextLink } from "../ui/TextLink";
 import { WatchLink } from "./WatchLink";
+import { createPatience, type Waiting } from "./patience";
 
 export interface FilmPlayerHandle {
   /** Call it while a press is being handled, or the browser refuses the sound. */
@@ -29,9 +31,6 @@ interface FilmPlayerProps {
 
 /** While a film is loading, its cover is still there. */
 type FilmState = "idle" | "loading" | "started" | "ended" | "failed";
-
-/** So long a film may wait for its next pictures. Then the visitor can try again; Safari itself never says that something is wrong. */
-const PATIENCE = 15_000;
 
 /** iPhones have their own full screen for videos. */
 type AppleVideo = HTMLVideoElement & { webkitDisplayingFullscreen?: boolean; webkitExitFullscreen?: () => void };
@@ -70,16 +69,39 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   const words = t.projects.film;
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  /** What the visitor can do when the film is over or gets stuck. */
+  /** What the visitor can do when the film is over or was given up. */
   const choices = useRef<HTMLDivElement>(null);
-  const waiting = useRef(0);
-  /** Where the internet broke, in seconds: trying again goes on from there, also after a try that came too early. */
+  /** What the visitor reads while the film waits. */
+  const message = useRef<HTMLDivElement>(null);
+  /** Where the film was given up, in seconds: trying again goes on from there, also after a try that came too early. */
   const brokeAt = useRef(0);
   const [shown, setShown] = useState<Locale>(locale);
   const [state, setState] = useState<FilmState>("idle");
+  const [waiting, setWaiting] = useState<Waiting>("no");
+  const [patience] = useState(() => createPatience(setWaiting));
   const youtube = project.film.youtube[shown];
   const isRunning = state === "loading" || state === "started";
   const isCovered = state !== "started" && state !== "ended";
+
+  const stop = (reason: "ended" | "failed") => {
+    const film = video.current;
+    if (!film) return;
+    leaveFullScreen(film);
+    const hasFocus = document.activeElement === film || message.current?.contains(document.activeElement);
+    flushSync(() => {
+      patience.clear();
+      setState(reason);
+    });
+    // Not when the visitor is already reading somewhere else.
+    if (hasFocus) choices.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+  };
+  const fail = () => {
+    const film = video.current;
+    if (!film) return;
+    brokeAt.current = film.currentTime || brokeAt.current;
+    stop("failed");
+    unload(film);
+  };
 
   const play = (language: Locale) => {
     const film = video.current;
@@ -87,8 +109,12 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
     if (state !== "failed" || language !== shown) brokeAt.current = 0;
     // The time is in the address, because Safari does not take one before it knows the film.
     film.src = filmUrl(project, language, filmSize()) + (brokeAt.current ? `#t=${brokeAt.current}` : "");
-    // Refused or replaced by the next film: the controls are there, and a real failure is an error event.
-    film.play().catch(() => {});
+    // Some browsers don't say that they wait for the first pictures.
+    patience.clear();
+    patience.wait(fail);
+    // Refused: the visitor can press the browser's own play button. Replaced by the next film: that one plays.
+    // A real failure is an error event.
+    film.play().catch(() => film.paused && patience.rest());
     setShown(language);
     setState("loading");
     // Only as far as needed: a film that can be seen completely does not move.
@@ -105,34 +131,23 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   useEffect(() => {
     const film = video.current;
     return () => {
-      clearTimeout(waiting.current);
-      film?.removeAttribute("src");
-      film?.load();
+      patience.clear();
+      if (film) unload(film);
     };
-  }, []);
+  }, [patience]);
 
-  const stop = (reason: "ended" | "failed") => {
-    const film = video.current;
-    if (!film) return;
-    clearTimeout(waiting.current);
-    leaveFullScreen(film);
-    const hasFocus = document.activeElement === film;
-    flushSync(() => setState(reason));
-    // Not when the visitor is already reading somewhere else.
-    if (hasFocus) choices.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
-  };
-  const fail = () => {
-    brokeAt.current = video.current?.currentTime || brokeAt.current;
-    stop("failed");
-  };
-  const onWaiting = () => {
-    clearTimeout(waiting.current);
-    waiting.current = window.setTimeout(fail, PATIENCE);
+  /** The message goes; the keyboard may be on its link. */
+  const keepFocus = () => {
+    if (message.current?.contains(document.activeElement)) video.current?.focus({ preventScroll: true });
   };
   const onPlaying = () => {
-    clearTimeout(waiting.current);
-    // Also when the pictures came after all.
+    keepFocus();
+    patience.clear();
     setState("started");
+  };
+  const onPause = () => {
+    keepFocus();
+    patience.rest();
   };
   const pause = () => video.current?.pause();
 
@@ -145,19 +160,44 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
         </div>
         <video
           ref={video}
-          controls={isRunning}
+          // Not while the first pictures are on their way: Chrome would lay a grey box over the cover.
+          controls={state === "started" || (state === "loading" && waiting === "no")}
           playsInline
           preload="none"
           tabIndex={isRunning ? 0 : -1}
           aria-label={l(project.title)}
           onLoadedData={() => setState("started")}
-          onWaiting={onWaiting}
+          onWaiting={() => patience.wait(fail)}
           onPlaying={onPlaying}
-          onPause={() => clearTimeout(waiting.current)}
+          onPause={onPause}
           onEnded={() => stop("ended")}
           onError={fail}
           className={cn("absolute inset-0 size-full", (state === "idle" || state === "failed") && "invisible")}
         />
+        <div
+          ref={message}
+          role="status"
+          className={cn(
+            "pointer-events-none absolute inset-0 flex justify-center p-2 sm:p-4",
+            // On the film, the middle and the bottom belong to the browser's own controls.
+            isCovered ? "items-center" : "items-start"
+          )}
+        >
+          {waiting !== "no" && (
+            // Not for a film that only takes a breath.
+            <div className="flex flex-col items-center rounded-xl bg-obsidian/90 px-4 text-center text-[15px] text-ivory transition-opacity delay-300 duration-300 sm:text-base starting:opacity-0">
+              <p className="flex items-center gap-2.5 py-2">
+                <Loader2 aria-hidden="true" className="size-5 shrink-0 animate-spin text-champagne-bright" />
+                {waiting === "slow" ? words.slow : words.loading}
+              </p>
+              {waiting === "slow" && youtube && (
+                <TextLink href={youtube} onClick={pause} className="pointer-events-auto -mt-1.5">
+                  {words.youtube}
+                </TextLink>
+              )}
+            </div>
+          )}
+        </div>
         {state === "idle" && <WatchLink project={project} onWatch={start} large />}
         {state === "ended" && (
           <div
@@ -172,9 +212,12 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
         {state === "failed" && (
           <div ref={choices} role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-obsidian/90 px-5 text-center">
             <p className="text-lg text-ivory">{words.failed}</p>
-            <Button onClick={start} variant="outline" className="min-h-11">
-              {words.retry}
-            </Button>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+              <Button onClick={start} variant="outline" className="min-h-11">
+                {words.retry}
+              </Button>
+              {youtube && <TextLink href={youtube}>{words.youtube}</TextLink>}
+            </div>
           </div>
         )}
       </div>

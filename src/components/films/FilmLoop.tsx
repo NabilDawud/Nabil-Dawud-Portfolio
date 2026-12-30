@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { FilmProject } from "@/data/types";
 import { useLanguage } from "@/i18n";
-import { filmUrl, savesData } from "@/lib/films";
+import { filmUrl, savesData, unload } from "@/lib/films";
 import { loops, REST_MS, type Loop } from "./loops";
 
 /** Where the light opens by scrolling; the same as in light.css. */
@@ -40,6 +40,13 @@ export function FilmLoop({ project }: { project: FilmProject }) {
         setIsPlaying(false);
       },
     };
+
+    // On a slow line, a film that opens needs all of it. What is complete is kept.
+    const leaveTheLine = loops.whenHeld(() => {
+      const { buffered, duration } = film;
+      const isComplete = buffered.length > 0 && buffered.end(buffered.length - 1) > duration - 0.5;
+      if (film.hasAttribute("src") && !isComplete) unload(film);
+    });
 
     // What keeps the light of this card open right now.
     const reasons = new Set<"pointer" | "keyboard" | "scroll">();
@@ -92,7 +99,8 @@ export function FilmLoop({ project }: { project: FilmProject }) {
       middle.disconnect();
       clearTimeout(timer);
       loops.leave(loop);
-      film.removeAttribute("src");
+      leaveTheLine();
+      unload(film);
     };
   }, [src]);
 

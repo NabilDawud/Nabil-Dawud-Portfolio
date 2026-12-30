@@ -165,7 +165,8 @@ const connection = (value: { saveData: boolean; effectiveType: string }) => (pag
 for (const [who, prepare] of [
   ["turned movement off", (page: Page) => page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])],
   ["saves data", connection({ saveData: true, effectiveType: "4g" })],
-  ["has a slow connection", connection({ saveData: false, effectiveType: "3g" })],
+  ["has a very slow connection (2g)", connection({ saveData: false, effectiveType: "2g" })],
+  ["has a very slow connection (slow-2g)", connection({ saveData: false, effectiveType: "slow-2g" })],
 ] as const) {
   test(`For a visitor who ${who}, a card stays a picture`, async () => {
     const { page, films } = await visit("/", { phone: true, prepare });

@@ -22,6 +22,7 @@ export function createLoops() {
   /** In view, in the order of their turns. */
   const inView: Loop[] = [];
   const listeners = new Set<() => void>();
+  const holdListeners = new Set<() => void>();
   /** Has the turn; it plays, or it starts in a moment. */
   let playing: Loop | undefined;
   let start: ReturnType<typeof setTimeout> | undefined;
@@ -67,6 +68,7 @@ export function createLoops() {
     hold(): () => void {
       holds++;
       update();
+      holdListeners.forEach((listener) => listener());
       let released = false;
       return () => {
         if (released) return;
@@ -74,6 +76,11 @@ export function createLoops() {
         holds--;
         update();
       };
+    },
+    /** Runs `listener` each time a film opens, until the result is called. */
+    whenHeld(listener: () => void): () => void {
+      holdListeners.add(listener);
+      return () => void holdListeners.delete(listener);
     },
     /** The visitor's button, for all cards until the page is loaded again. */
     toggle() {

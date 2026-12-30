@@ -45,12 +45,14 @@ interface VisitOptions {
   prepare?: (page: Page) => Promise<unknown>;
   /** Something that React brings to life. */
   ready?: string;
+  /** Another way to the site, like a slow line. */
+  site?: string;
 }
 
 export async function visit(
   browser: Browser,
   path: string,
-  { phone = false, tablet = false, prepare, ready = "article .tile-open" }: VisitOptions = {}
+  { phone = false, tablet = false, prepare, ready = "article .tile-open", site = base }: VisitOptions = {}
 ): Promise<Visit> {
   const page = await browser.newPage();
   const films: string[] = [];
@@ -62,7 +64,7 @@ export async function visit(
   page.on("pageerror", (error) => errors.push(String(error)));
   await page.setViewport(SCREENS[phone ? "phone" : tablet ? "tablet" : "computer"]);
   await prepare?.(page);
-  await page.goto(base + path, { waitUntil: "load" });
+  await page.goto(site + path, { waitUntil: "load" });
   await page.waitForFunction(
     (selector) => {
       const element = document.querySelector(selector);
@@ -88,6 +90,13 @@ export const listen = (page: Page) =>
 
 /** How many videos can be heard right now. Needs `listen`. */
 export const heard = (page: Page) => page.evaluate("heard()") as Promise<number>;
+
+/** Use as `prepare`: the seconds that a film may wait pass ten times faster. */
+export const hurry = (page: Page) =>
+  page.evaluateOnNewDocument(`{
+    const { setInterval } = window;
+    window.setInterval = (run, ms, ...rest) => setInterval(run, ms === 1000 ? 100 : ms, ...rest);
+  }`);
 
 /** Something on the page, found the way a screen reader names it. */
 export const named = (role: "button" | "link", name: string, within = "dialog[open]") =>

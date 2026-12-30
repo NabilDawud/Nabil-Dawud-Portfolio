@@ -63,7 +63,7 @@ Points 1 to 7 are what the owner approved. Lines that start with **My call** wer
 - A project with a film shows its cover: in gold in the dark, in its real colours in the light.
 - When the light opens, the silent loop plays inside it, in the language of the page. On a computer the light opens under the mouse or with the keyboard. On a phone it opens while scrolling, when the picture is near the middle of the screen.
 - A small button on the picture stops the loop.
-- Visitors who save data or turned movement off see only the picture.
+- Visitors who save data, are on very slow internet (2g) or turned movement off see only the picture.
 
 **My calls**
 
@@ -99,7 +99,10 @@ Points 1 to 7 are what the owner approved. Lines that start with **My call** wer
 - The language switch starts the other film from its beginning. "Watch on YouTube" always leads to the language that is shown.
 - A project without a live app ends with "Watch again" alone.
 - The film leaves full screen at the end, so that the two buttons are seen.
-- When a film cannot be loaded, the page says so and points to YouTube. It also says so when a film is stuck for 15 seconds, because Safari never reports a lost connection. Trying again goes on where the film stopped.
+- When a film cannot be loaded, the page says so at once, points to YouTube and offers to try again.
+- While a film waits for its next pictures, it says that it is loading. After 15 seconds it says that the internet is slow and points to YouTube, but goes on loading. After 60 seconds the download ends and the visitor can try again; Safari never reports a lost connection by itself. Only waiting counts: not a pause, and it starts again from zero when the film plays.
+- Trying again goes on where the film stopped. What was downloaded is used again if the browser kept it.
+- When a film opens in the window, a card that is still downloading its loop stops, so that the film has the whole line.
 
 ### 5.4 Texts
 
@@ -162,7 +165,7 @@ The phone pictures on both pages become the ones from the newest version of the 
 | File | For | Size |
 | --- | --- | --- |
 | `public/films/<slug>/<language>.mp4` | Computers and tablets, 1080p | 20 to 25 MB |
-| `public/films/<slug>/<language>-small.mp4` | Phones and slow connections, 720p | about 10 MB |
+| `public/films/<slug>/<language>-small.mp4` | Phones and slow connections (3g and slower), 720p | about 10 MB |
 | `public/films/<slug>/<language>-loop.mp4` | The cards, silent, 10 seconds | under 1 MB |
 
 - H.264 with 30 pictures a second plays in every browser. A second, newer format would save traffic but double the files in the repository.

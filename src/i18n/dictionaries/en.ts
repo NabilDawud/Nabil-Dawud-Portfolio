@@ -37,6 +37,8 @@ export const enDictionary = {
       again: "Watch again",
       close: "Close the video",
       language: "Language of the video",
+      loading: "Loading…",
+      slow: "The internet is slow. The video is still loading.",
       failed: "The video could not be loaded.",
       retry: "Try again",
       stopLoops: "Stop the moving pictures",

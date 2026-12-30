@@ -39,6 +39,8 @@ export const arDictionary: Dictionary = {
       again: "شاهده مرة أخرى",
       close: "أغلق الفيديو",
       language: "لغة الفيديو",
+      loading: "يتم التحميل…",
+      slow: "الإنترنت بطيء. الفيديو ما زال قيد التحميل.",
       failed: "تعذّر تحميل الفيديو.",
       retry: "حاول مرة أخرى",
       stopLoops: "أوقف الصور المتحركة",
