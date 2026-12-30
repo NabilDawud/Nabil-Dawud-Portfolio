@@ -26,6 +26,21 @@ const visit = (path: string, options?: Parameters<typeof open>[2]) => open(brows
 const file = (name: string) => `/films/${slug}/${name}.mp4`;
 const watchLink = (locale: Locale = "en") => `${card(slug)} a[href="${film.youtube[locale]}"]`;
 
+test("A film that starts can be seen when it gets the keyboard, or Safari leaves the keyboard where it was", async () => {
+  // Chrome also gives the focus to a hidden film.
+  const remember = `addEventListener("focusin", ({ target }) => {
+    if (target.tagName === "VIDEO") window.focused = getComputedStyle(target).visibility;
+  })`;
+  const places = [["/", watchLink()], [`/projects/${slug}`, `.page-head a[href="${film.youtube.en}"]`]];
+  for (const [path, button] of places) {
+    const { page } = await visit(path, { ready: button, prepare: (page) => page.evaluateOnNewDocument(remember) });
+    await press(page, button);
+    await page.waitForFunction(() => document.activeElement?.tagName === "VIDEO", { timeout: 10_000 });
+    assert.strictEqual(await page.evaluate("focused"), "visible", path);
+    await page.close();
+  }
+});
+
 test("The other language starts from the beginning", async () => {
   const { page } = await visit("/");
   await press(page, watchLink());

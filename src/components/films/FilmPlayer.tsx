@@ -90,7 +90,8 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
     frame.current?.scrollIntoView({ block: "nearest" });
   };
   const start = () => {
-    play(shown);
+    // Safari gives the focus only to a film that can be seen.
+    flushSync(() => play(shown));
     video.current?.focus({ preventScroll: true });
   };
   useImperativeHandle(ref, () => ({ start }));
