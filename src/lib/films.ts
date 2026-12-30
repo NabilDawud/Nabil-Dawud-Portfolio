@@ -18,6 +18,16 @@ export function filmUrl(project: Pick<FilmProject, "slug" | "film">, locale: Loc
   return `/films/${project.slug}/${name}.mp4?v=${project.film.version}`;
 }
 
+/** Browser only: the visitor asked to save data, or the connection is slow. */
+export function savesData(): boolean {
+  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+  return (
+    Boolean(connection?.saveData) ||
+    ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "") ||
+    window.matchMedia("(prefers-reduced-data: reduce)").matches
+  );
+}
+
 /** 121 → "2:01" */
 export function filmLength(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;

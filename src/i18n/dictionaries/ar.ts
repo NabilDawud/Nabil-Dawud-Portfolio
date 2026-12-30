@@ -34,10 +34,9 @@ export const arDictionary: Dictionary = {
     openStore: "افتح المتجر",
     code: "GitHub",
     filterLabel: "تصفية المشاريع",
-    cues: {
-      storefront: "جرّب تنفيذ طلب بنفسك",
-      mishwar: "افصل الشبكة",
-      approvals: "اقرأ كيف بُني",
+    film: {
+      stopLoops: "أوقف الصور المتحركة",
+      playLoops: "شغّل الصور المتحركة",
     },
     orderDemo: {
       title: "جرّب تنفيذ طلب بنفسك",

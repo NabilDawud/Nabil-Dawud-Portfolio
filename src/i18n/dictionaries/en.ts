@@ -32,10 +32,9 @@ export const enDictionary = {
     openStore: "Open the live store",
     code: "GitHub",
     filterLabel: "Filter projects",
-    cues: {
-      storefront: "Run an order yourself",
-      mishwar: "Switch the network off",
-      approvals: "Read the case study",
+    film: {
+      stopLoops: "Stop the moving pictures",
+      playLoops: "Play the moving pictures",
     },
     orderDemo: {
       title: "Run an order yourself",

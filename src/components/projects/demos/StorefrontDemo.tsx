@@ -15,7 +15,7 @@ export function StorefrontDemo({ project }: { project: Project }) {
   return (
     <div>
       <div className="[container-type:inline-size]">
-        <Awning wide />
+        <Awning />
       </div>
       <div className="-mt-5 bg-linear-to-b from-awning-dark via-graphite-card via-30% to-obsidian pt-14 lg:-mt-10 lg:pt-28">
         <Container>

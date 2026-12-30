@@ -633,28 +633,36 @@
 }
 
 .tile:hover .lamp,
-.tile:focus-within .lamp {
+.tile:has(:focus-visible) .lamp {
   --r: 170cqmax !important;
 }
 
-/* First position of the light on the drawings; they scale to fit the box. */
-.at-storefront {
-  --at-x: 56cqw;
-  --at-y: 41cqh;
-  --at-r: 39cqh;
+/* The silent loop of a film lies in the light, over the cover. */
+.film-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s;
 }
 
-[dir="rtl"] .at-storefront {
-  --at-x: 44cqw;
+.film-loop[data-playing] {
+  opacity: 1;
 }
 
-.at-mishwar {
-  --s: min(calc((100cqw - 12px) / 890), calc((100cqh - 18px) / 800));
-  --at-x: calc(50cqw - 125 * var(--s));
-  --at-y: calc(50cqh + 9px + 75 * var(--s));
-  --at-r: calc(302 * var(--s));
+/* Its button is there while something moves, or could move again. */
+.loop-button {
+  visibility: hidden;
 }
 
+.tile:has(.film-loop[data-playing]) .loop-button,
+.tile:has(.film-loop[data-lit]) .loop-button[data-stopped] {
+  visibility: visible;
+}
+
+/* First position of the light on the drawing; it scales to fit the box. */
 .at-approvals {
   --s: min(calc(100cqw / 350), calc(100cqh / 300));
   --at-x: calc(50cqw + 101 * var(--s) * var(--dir, 1));
@@ -667,11 +675,6 @@
 }
 
 @media (min-width: 640px) and (max-width: 767px), (min-width: 1024px) {
-  .at-storefront {
-    --at-y: 61cqh;
-    --at-r: 55cqh;
-  }
-
   .at-approvals {
     --s: min(calc(100cqw / 679), calc(100cqh / 344));
     --at-x: calc(50cqw + 212.5 * var(--s) * var(--dir, 1));
@@ -755,6 +758,13 @@
   }
 }
 
+/* A browser that can't do that opens the light together with the loop. */
+@supports not (animation-timeline: view()) {
+  .tile:has(.film-loop[data-playing]) .lamp {
+    --r: 170cqmax;
+  }
+}
+
 @keyframes open-lamp {
   to {
     --r: 170cqmax;
@@ -789,12 +799,11 @@
   --wave: var(--color-border-subtle);
 }
 
-/* The shop awning above a storefront picture. */
+/* The shop awning above the storefront demo. */
 .awning {
-  --w: calc(100cqw / 13);
-  --drop: 22px;
-  position: absolute;
-  inset: 0 0 auto;
+  --w: 39px;
+  --drop: 34px;
+  position: relative;
   z-index: 2;
   filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.6));
 }
@@ -812,26 +821,8 @@
       var(--w) calc(var(--w) / 2 + 1px) repeat-x;
 }
 
-.art-night .awning > div {
-  --r1: var(--color-awning-night);
-  --r2: var(--color-awning-dark);
-}
-
-@media (min-width: 640px) and (max-width: 767px), (min-width: 1024px) {
-  .awning {
-    --w: calc(100cqw / 15);
-    --drop: 38px;
-  }
-}
-
-.awning.awning-wide {
-  --w: 39px;
-  --drop: 34px;
-  position: relative;
-}
-
 @media (min-width: 1024px) {
-  .awning.awning-wide {
+  .awning {
     --w: 80px;
     --drop: 58px;
   }

@@ -5,13 +5,16 @@ import Link from "next/link";
 import type { Project } from "@/data/types";
 import type { ProjectSignals } from "@/lib/github/signals";
 import { useLanguage } from "@/i18n";
+import { hasFilm } from "@/lib/films";
 import { localizePath } from "@/lib/navigation";
 import { cn, commaDash } from "@/lib/utils";
+import { LoopButton } from "../films/LoopButton";
 import { ProjectArt, hasArt } from "./art/ProjectArt";
 import { SignalChips } from "./ProjectSignals";
 
 interface ProjectTileProps {
   project: Project;
+  /** Size of the project's name. */
   size?: "large" | "medium";
   /** Heading level that fits the page outline. */
   as?: "h2" | "h3";
@@ -50,7 +53,6 @@ export function ProjectTile({
   const { t, l, locale } = useLanguage();
   const large = size === "large";
   const query = fromFilter && fromFilter !== "all" ? `?from=${encodeURIComponent(fromFilter)}` : "";
-  const cue = project.diagram ? t.projects.cues[project.diagram] : t.projects.readCase;
   const small =
     "relative z-2 inline-flex min-h-11 items-center text-[15px] text-sand underline decoration-edge underline-offset-[5px] hover:text-ivory";
 
@@ -63,7 +65,8 @@ export function ProjectTile({
       <ProjectArt
         project={project}
         sizes={sizes}
-        className={large ? "lg:h-[min(420px,33vw)]" : "lg:h-[min(344px,27vw)]"}
+        loop
+        className="lg:h-[min(344px,27vw)]"
       />
       <div
         className={cn(
@@ -84,6 +87,7 @@ export function ProjectTile({
             {l(project.title)}
           </Link>
         </Heading>
+        {hasFilm(project) && <LoopButton className="absolute end-1.5 top-1.5 z-2 lg:end-2.5 lg:top-2.5" />}
         <p className="mt-2 text-base leading-[1.55] text-pretty text-ivory/85 lg:mt-2.5 lg:text-[17px]">{l(project.tagline)}</p>
         <p className="mt-2 text-[15px] leading-[1.55] text-sand">
           {commaDash(l(project.role), locale)}
@@ -95,7 +99,7 @@ export function ProjectTile({
             aria-hidden="true"
             className="tile-cue inline-flex min-h-11 items-center text-[17px] font-semibold text-champagne-bright narrow:basis-full wide:me-auto lg:text-lg"
           >
-            {cue}
+            {t.projects.readCase}
           </span>
           {project.links.liveDemo && (
             <a href={project.links.liveDemo} target="_blank" rel="noopener noreferrer" className={small}>
