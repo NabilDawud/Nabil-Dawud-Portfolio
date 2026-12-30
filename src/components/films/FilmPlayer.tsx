@@ -68,6 +68,8 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const end = useRef<HTMLDivElement>(null);
+  /** Where the internet broke, in seconds: trying again goes on from there, also after a try that came too early. */
+  const brokeAt = useRef(0);
   const [shown, setShown] = useState<Locale>(locale);
   const [state, setState] = useState<FilmState>("idle");
   const youtube = project.film.youtube[shown];
@@ -77,7 +79,9 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   const play = (language: Locale) => {
     const film = video.current;
     if (!film) return;
-    film.src = filmUrl(project, language, filmSize());
+    if (state !== "failed" || language !== shown) brokeAt.current = 0;
+    // The time is in the address, because Safari does not take one before it knows the film.
+    film.src = filmUrl(project, language, filmSize()) + (brokeAt.current ? `#t=${brokeAt.current}` : "");
     // Refused or replaced by the next film: the controls are there, and a real failure is an error event.
     film.play().catch(() => {});
     setShown(language);
@@ -109,6 +113,10 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
     // Not when the visitor is already reading somewhere else.
     if (hasFocus) end.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
   };
+  const onError = () => {
+    brokeAt.current = video.current?.currentTime || brokeAt.current;
+    setState("failed");
+  };
   const pause = () => video.current?.pause();
 
   return (
@@ -127,7 +135,7 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
           aria-label={l(project.title)}
           onLoadedData={() => setState("started")}
           onEnded={onEnded}
-          onError={() => setState("failed")}
+          onError={onError}
           className={cn("absolute inset-0 size-full", (state === "idle" || state === "failed") && "invisible")}
         />
         {state === "idle" && <WatchLink project={project} onWatch={start} large />}
