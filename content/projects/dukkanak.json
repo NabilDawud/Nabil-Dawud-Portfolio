@@ -76,7 +76,7 @@
   "keyFeatures": {
     "en": [
       "A public directory of stores with search, categories and sorting, where the administration approves every store before it appears",
-      "A cart without an account, one for each store, kept when the guest signs in",
+      "A cart without an account, for one store at a time, which moves to the guest's account when they sign in",
       "Payment by transfer to the store's own account, with the receipt inside the order",
       "A rejected receipt comes with its reason, and with 30 minutes to send a new one",
       "Products with one choice, such as size or flavour, each with its own price and stock",
@@ -88,7 +88,7 @@
     ],
     "ar": [
       "دليل عام للمتاجر مع البحث والتصنيفات والترتيب، والإدارة توافق على كل متجر قبل أن يظهر",
-      "سلة دون حساب، واحدة لكل متجر، وتبقى كما هي حين يسجّل الزائر دخوله",
+      "سلة دون حساب، لمتجر واحد في كل مرة، وتنتقل إلى حساب الزائر حين يسجّل دخوله",
       "الدفع بالتحويل إلى حساب المتجر نفسه، والإيصال داخل الطلب",
       "الإيصال المرفوض يصل معه السبب، و30 دقيقة لإرسال غيره",
       "منتجات بخيار واحد كالحجم أو النكهة، لكل خيار سعره ومخزونه",

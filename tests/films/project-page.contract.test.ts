@@ -6,7 +6,7 @@ import { arDictionary, enDictionary } from "@/i18n";
 import { getAllProjects } from "@/lib/content/projects";
 import { filmLength, hasFilm } from "@/lib/films";
 import { filmData, SITE_URL } from "@/lib/seo";
-import { base, launch, named, plays, press, visit as open, wait } from "../support/film-page";
+import { base, jumpTo, launch, named, plays, press, time, visit as open, wait } from "../support/film-page";
 
 const dictionaries = { en: enDictionary, ar: arDictionary };
 const withFilm = getAllProjects().filter(hasFilm);
@@ -46,6 +46,26 @@ for (const locale of ["en", "ar"] as const) {
     await page.close();
   });
 }
+
+test("Pressed again, the button in the header goes on with the film and does not begin again", async () => {
+  const { page } = await visit("en");
+  const button = `.page-head a[href="${film.youtube.en}"]`;
+  await press(page, button);
+  await plays(page, `/films/${slug}/en.mp4`, FILM);
+  await jumpTo(page, 60, FILM);
+  const from = film.seconds.en - 61;
+  for (const paused of [false, true]) {
+    if (paused) await page.$eval(`${FILM} video`, (video) => video.pause());
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await press(page, button);
+    await wait(500);
+    await plays(page, `/films/${slug}/en.mp4`, FILM);
+    assert.ok((await time(page, FILM)) > from, `${paused ? "paused" : "playing"}: it plays from ${await time(page, FILM)}`);
+    await inView(page);
+    assert.strictEqual(await page.evaluate(() => document.activeElement?.tagName), "VIDEO");
+  }
+  await page.close();
+});
 
 test("The large play button starts it in place, and a small screen shows all of it", async () => {
   const { page } = await visit("en", (p) => p.setViewport({ width: 1366, height: 633 }));

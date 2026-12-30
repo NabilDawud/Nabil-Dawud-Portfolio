@@ -191,6 +191,33 @@ test("A browser that says late or never that the film waits is not needed", asyn
   await plays(page, file("en"));
 });
 
+test("A film that only twitches gets no new time", async () => {
+  // On a very slow line Chrome shows half a second every 20 seconds, and would go on like that for hours.
+  await visit();
+  line.kbps = FINE;
+  await press(page, watchLink());
+  await plays(page, file("en"));
+  line.kbps = STUCK;
+  await jumpTo(page, 60);
+  await says(words.slow);
+  await page.evaluate(`{
+    window.film = document.querySelector("dialog video");
+    const now = film.currentTime + 0.5;
+    Object.defineProperty(film, "currentTime", { get: () => now, configurable: true });
+    Object.defineProperty(film, "readyState", { get: () => 3, configurable: true });
+    film.dispatchEvent(new Event("timeupdate"));
+  }`);
+  await saysNothing();
+  await page.evaluate(`{
+    delete film.currentTime;
+    delete film.readyState;
+    film.dispatchEvent(new Event("waiting"));
+  }`);
+  await until(message, Boolean, "it does not say that it waits");
+  assert.ok((await message()).startsWith(words.slow), `the time began again: ${await message()}`);
+  await failure();
+});
+
 test("A film that the visitor pauses is not given up", async () => {
   await visit();
   line.kbps = STUCK;

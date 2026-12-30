@@ -31,7 +31,7 @@ export function createPatience(show: (waiting: Waiting) => void) {
         if (seconds === GIVE_UP_SECONDS) giveUp();
       }, 1000);
     },
-    /** The visitor pauses. */
+    /** The visitor pauses, or the film only twitches. */
     rest,
     /** The film plays, or it is over. */
     clear() {

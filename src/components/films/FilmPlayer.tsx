@@ -131,8 +131,14 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
     frame.current?.scrollIntoView({ block: "nearest" });
   };
   const start = () => {
-    // Safari gives the focus only to a film that can be seen.
-    flushSync(() => play(shown));
+    if (isRunning) {
+      // The button in the header of the page, pressed again: the film goes on, and nothing is loaded twice.
+      video.current?.play().catch(() => {});
+      frame.current?.scrollIntoView({ block: "nearest" });
+    } else {
+      // Safari gives the focus only to a film that can be seen.
+      flushSync(() => play(shown));
+    }
     video.current?.focus({ preventScroll: true });
   };
   useImperativeHandle(ref, () => ({ start }));
@@ -156,9 +162,12 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
    */
   const onTimeUpdate = () => {
     const film = video.current;
-    if (!film || film.readyState < 2 || Math.abs(film.currentTime - standsAt.current) < 0.1) return;
+    const moved = Math.abs((film?.currentTime ?? 0) - standsAt.current);
+    if (!film || film.readyState < 2 || moved < 0.1) return;
     keepFocus();
-    patience.clear();
+    // On a very slow line Chrome shows half a second now and then. That is not playing, or it would go on for hours.
+    if (moved < 1) patience.rest();
+    else patience.clear();
     setState((now) => (now === "loading" ? "started" : now));
   };
   const onPause = () => {

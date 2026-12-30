@@ -9,7 +9,13 @@ export const base = process.env.TEST_BASE_URL ?? "http://localhost:3000";
 /** Chrome asks the computer whether it has a mouse, and GitHub's computers have none. A phone or a tablet page stays a touch screen. */
 const MOUSE = "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4";
 
-export const launch = () => puppeteer.launch({ executablePath: resolveChromePath(), args: ["--no-sandbox", MOUSE] });
+/** Without a screen, Chrome hides its scrollbars. */
+export const launch = ({ scrollbars = false } = {}) =>
+  puppeteer.launch({
+    executablePath: resolveChromePath(),
+    args: ["--no-sandbox", MOUSE],
+    ignoreDefaultArgs: scrollbars ? ["--hide-scrollbars"] : [],
+  });
 
 export const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -121,6 +127,13 @@ export async function plays(page: Page, wanted: string, within = "dialog[open]")
       film !== null && film.file === wanted && !film.paused && !film.muted && film.volume > 0 && film.currentTime > 0.1 && film.visibility === "visible",
     `${wanted} does not play`
   );
+  // The player sees it with the film's next sign, up to a quarter of a second later. No visitor is faster than that.
+  await page.$eval(`${within} video`, async (video) => {
+    await new Promise((done) => {
+      video.addEventListener("timeupdate", done, { once: true });
+      setTimeout(done, 1_000);
+    });
+  });
 }
 
 export const jumpTo = (page: Page, secondsBeforeTheEnd: number, within = "dialog[open]") =>

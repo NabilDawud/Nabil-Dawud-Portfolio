@@ -110,6 +110,12 @@ test("The texts of the three filmed projects tell the story of their video, in b
   }
 });
 
+test("Dukkanak's cart belongs to one store at a time, and moves to the account", () => {
+  const { keyFeatures } = projects.find((p) => p.slug === "dukkanak")!;
+  assert.ok(keyFeatures.en.some((line) => /cart/i.test(line) && /one store at a time/.test(line) && /account/.test(line)));
+  assert.ok(keyFeatures.ar.some((line) => line.includes("سلة") && line.includes("لمتجر واحد في كل مرة") && line.includes("حساب")));
+});
+
 test("Nothing says that GitHub deploys a project: it checks every change, and the owner starts the deployment", () => {
   const mishwar = projects.find((p) => p.slug === "meshwar");
   assert.doesNotMatch(

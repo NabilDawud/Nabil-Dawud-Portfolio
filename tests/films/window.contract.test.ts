@@ -130,6 +130,21 @@ test("While the film is open, the page behind it stays where it is", async () =>
   await page.close();
 });
 
+test("When the scrollbar goes, the page behind the film does not move sideways", async () => {
+  const withScrollbars = await launch({ scrollbars: true });
+  try {
+    const { page } = await open(withScrollbars, "/");
+    const places = () => page.$$eval("header a, article", (all) => all.map((one) => one.getBoundingClientRect().x));
+    assert.ok(await page.evaluate(() => document.documentElement.clientWidth < innerWidth), "there is no scrollbar");
+    const before = await places();
+    await press(page, watchLink());
+    await plays(page, file("en"));
+    assert.deepStrictEqual(await places(), before);
+  } finally {
+    await withScrollbars.close();
+  }
+});
+
 for (const locale of ["en", "ar"] as const) {
   test(`On every screen the window keeps off the edges, and its end fits in one row (${locale})`, async () => {
     const { page } = await visit(locale === "en" ? "/projects" : "/ar/projects");
