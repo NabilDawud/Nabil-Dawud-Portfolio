@@ -6,7 +6,10 @@ import { resolveChromePath } from "./browser-env.mjs";
 
 export const base = process.env.TEST_BASE_URL ?? "http://localhost:3000";
 
-export const launch = () => puppeteer.launch({ executablePath: resolveChromePath(), args: ["--no-sandbox"] });
+/** Chrome asks the computer whether it has a mouse, and GitHub's computers have none. A phone or a tablet page stays a touch screen. */
+const MOUSE = "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4";
+
+export const launch = () => puppeteer.launch({ executablePath: resolveChromePath(), args: ["--no-sandbox", MOUSE] });
 
 export const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -29,8 +32,15 @@ export interface Visit {
   errors: string[];
 }
 
+const SCREENS = {
+  computer: { width: 1440, height: 900 },
+  tablet: { width: 1180, height: 820, isMobile: true, hasTouch: true },
+  phone: { width: 390, height: 844, isMobile: true, hasTouch: true },
+};
+
 interface VisitOptions {
   phone?: boolean;
+  tablet?: boolean;
   /** Runs before the page is opened. */
   prepare?: (page: Page) => Promise<unknown>;
   /** Something that React brings to life. */
@@ -40,7 +50,7 @@ interface VisitOptions {
 export async function visit(
   browser: Browser,
   path: string,
-  { phone = false, prepare, ready = "article .tile-open" }: VisitOptions = {}
+  { phone = false, tablet = false, prepare, ready = "article .tile-open" }: VisitOptions = {}
 ): Promise<Visit> {
   const page = await browser.newPage();
   const films: string[] = [];
@@ -50,7 +60,7 @@ export async function visit(
     if (pathname.startsWith("/films/")) films.push(pathname);
   });
   page.on("pageerror", (error) => errors.push(String(error)));
-  await page.setViewport(phone ? { width: 390, height: 844, isMobile: true, hasTouch: true } : { width: 1440, height: 900 });
+  await page.setViewport(SCREENS[phone ? "phone" : tablet ? "tablet" : "computer"]);
   await prepare?.(page);
   await page.goto(base + path, { waitUntil: "load" });
   await page.waitForFunction(

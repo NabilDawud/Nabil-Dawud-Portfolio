@@ -1,8 +1,10 @@
-import test from "node:test";
+import test, { mock } from "node:test";
 import assert from "node:assert";
-import { createLoops, type Loop } from "@/components/films/loops";
+import { createLoops, REST_MS, type Loop } from "@/components/films/loops";
 
-/** Loops that only remember whether they play. */
+mock.timers.enable({ apis: ["setTimeout"] });
+
+/** Loops that only remember whether they play. `now` looks a moment later. */
 function tiles(...names: string[]) {
   const playing = new Set<string>();
   const plays: string[] = [];
@@ -13,7 +15,11 @@ function tiles(...names: string[]) {
     },
     pause: () => playing.delete(name),
   }));
-  return { made, plays, now: () => [...playing].join("+") };
+  const now = () => {
+    mock.timers.tick(REST_MS);
+    return [...playing].join("+");
+  };
+  return { made, plays, now };
 }
 
 test("Only one loop plays at a time; the next one starts when it leaves", () => {
@@ -26,6 +32,34 @@ test("Only one loop plays at a time; the next one starts when it leaves", () => 
   assert.strictEqual(now(), "b");
   loops.leave(b);
   assert.strictEqual(now(), "");
+});
+
+test("A card that only passes by while scrolling starts nothing", () => {
+  const loops = createLoops();
+  const { made: [a], plays, now } = tiles("a");
+  loops.want(a);
+  mock.timers.tick(REST_MS - 1);
+  loops.leave(a);
+  assert.deepStrictEqual([now(), plays], ["", []]);
+});
+
+test("When a whole row leaves the screen, its second card does not start", () => {
+  const loops = createLoops();
+  const { made: [a, b], plays, now } = tiles("a", "b");
+  loops.want(a);
+  loops.want(b);
+  assert.strictEqual(now(), "a");
+  loops.leave(a);
+  loops.leave(b);
+  assert.deepStrictEqual([now(), plays], ["", ["a"]]);
+});
+
+test("Under the pointer or the keyboard a loop starts at once", () => {
+  const loops = createLoops();
+  const { made: [a, b], plays } = tiles("a", "b");
+  loops.want(a);
+  loops.want(b, true);
+  assert.deepStrictEqual(plays, ["b"]);
 });
 
 test("The one under the pointer goes first", () => {
@@ -68,6 +102,7 @@ test("Under the pointer a loop starts again and does not give its turn away", ()
   const loops = createLoops();
   const { made: [a, b], plays, now } = tiles("a", "b");
   loops.want(a);
+  assert.strictEqual(now(), "a");
   loops.want(b, true);
   loops.ended(b);
   assert.deepStrictEqual([now(), plays.join("")], ["b", "abb"]);

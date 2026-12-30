@@ -67,7 +67,7 @@ Points 1 to 7 are what the owner approved. Lines that start with **My call** wer
 
 **My calls**
 
-- The loop is downloaded only when it is about to play. It fades in when its first picture is ready and fades out with the light, so the card never flashes.
+- The loop is downloaded only when it is about to play, and not for a card that only passes by, under the pointer or while scrolling. It fades in when its first picture is ready and fades out with the light, so the card never flashes.
 - Only one loop plays at a time.
 - The stop button stops the loops on every card, until the page is loaded again. It is not remembered on the visitor's device, because the privacy page lists everything that is.
 - Slow connections (2G and 3G, where the browser tells us) count as saving data.

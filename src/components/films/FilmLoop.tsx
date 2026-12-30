@@ -4,13 +4,10 @@ import React, { useEffect, useRef, useState } from "react";
 import type { FilmProject } from "@/data/types";
 import { useLanguage } from "@/i18n";
 import { filmUrl, savesData } from "@/lib/films";
-import { loops, type Loop } from "./loops";
+import { loops, REST_MS, type Loop } from "./loops";
 
 /** Where the light opens by scrolling; the same as in light.css. */
 const SCROLL_LIGHT = "(hover: none), (max-width: 1023px)";
-
-/** A pointer that only passes over a card should download nothing. */
-const REST_MS = 150;
 
 const wantsStillness = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || savesData();
 

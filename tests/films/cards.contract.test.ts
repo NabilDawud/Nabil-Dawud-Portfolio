@@ -34,17 +34,25 @@ const rests = (page: Page, slug: string) =>
 const bringToMiddle = (page: Page, slug: string) =>
   page.$eval(`${card(slug)} .tile-picture`, (picture) => picture.scrollIntoView({ block: "center", behavior: "instant" }));
 
-test("Looking at the home page downloads no video", async () => {
-  const { page, films, errors } = await visit("/");
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
-      scrollTo({ top: y, behavior: "instant" });
-      await new Promise((done) => setTimeout(done, 60));
-    }
+for (const phone of [false, true]) {
+  test(`Scrolling through the home page downloads no video (${phone ? "phone" : "computer"})`, async () => {
+    // The cards wait ten times longer here, so that a busy computer can't turn passing by into staying.
+    const prepare = (page: Page) =>
+      page.evaluateOnNewDocument(`{
+        const { setTimeout } = window;
+        window.setTimeout = (run, ms, ...rest) => setTimeout(run, ms >= 100 ? ms * 10 : ms, ...rest);
+      }`);
+    const { page, films, errors } = await visit("/", { phone, prepare });
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+        scrollTo({ top: y, behavior: "instant" });
+        await new Promise((done) => setTimeout(done, 60));
+      }
+    });
+    assert.deepStrictEqual([films, errors], [[], []]);
+    await page.close();
   });
-  assert.deepStrictEqual([films, errors], [[], []]);
-  await page.close();
-});
+}
 
 test("The pointer on a card plays its silent loop, and leaving stops it", async () => {
   const { page, films } = await visit("/");
@@ -109,6 +117,22 @@ test("On a phone the loop plays in the middle of the screen, one at a time", asy
   await plays(page, second);
   await rests(page, first);
   assert.deepStrictEqual([...new Set(films)], [`/films/${first}/en-loop.mp4`, `/films/${second}/en-loop.mp4`]);
+  await page.close();
+});
+
+test("On a tablet one card of a row plays, and leaving the row downloads nothing more", async () => {
+  const { page, films } = await visit("/", { tablet: true });
+  const playing = () =>
+    page.$$eval(".film-loop", (all) => (all as HTMLVideoElement[]).filter((loop) => !loop.paused && loop.currentTime > 0).length);
+  await bringToMiddle(page, first);
+  const [one, other] = [await look(page, first)(), await look(page, second)()];
+  assert.strictEqual(one.top, other.top, "the two cards are side by side");
+  // Either of the two may begin.
+  await until(playing, (count) => count === 1, "no loop plays");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await until(playing, (count) => count === 0, "a loop does not rest");
+  await wait(400);
+  assert.strictEqual(new Set(films).size, 1, films.join());
   await page.close();
 });
 

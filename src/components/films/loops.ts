@@ -8,6 +8,9 @@ export interface Loop {
   pause(): void;
 }
 
+/** A card that only passes by, under the pointer or while scrolling, should download nothing. */
+export const REST_MS = 150;
+
 const remove = (list: Loop[], loop: Loop) => {
   const at = list.indexOf(loop);
   if (at >= 0) list.splice(at, 1);
@@ -19,7 +22,9 @@ export function createLoops() {
   /** In view, in the order of their turns. */
   const inView: Loop[] = [];
   const listeners = new Set<() => void>();
+  /** Has the turn; it plays, or it starts in a moment. */
   let playing: Loop | undefined;
+  let start: ReturnType<typeof setTimeout> | undefined;
   let holds = 0;
   let stopped = false;
 
@@ -27,9 +32,14 @@ export function createLoops() {
   const update = () => {
     const loop = next();
     if (loop === playing) return;
+    clearTimeout(start);
     playing?.pause();
     playing = loop;
-    loop?.play();
+    if (!loop) return;
+    // A card in view starts a moment later: it may only pass by, or be the second one of a
+    // row that is just leaving the screen, which gets the turn only to lose it.
+    if (near.includes(loop)) loop.play();
+    else start = setTimeout(() => loop.play(), REST_MS);
   };
 
   return {
