@@ -6,12 +6,35 @@
   "team": false,
   "updatedAt": "2026-12-23",
   "diagram": "mishwar",
+  "cover": {
+    "image": "/assets/projects/meshwar/cover/image.webp",
+    "alt": {
+      "en": "Mishwar's map of the Gaza coast, with yellow car signs along the coastal road",
+      "ar": "خريطة مشوار لساحل غزة، وعليها علامات صفراء للسيارات على طريق البحر"
+    },
+    "light": {
+      "x": 41,
+      "y": 53
+    }
+  },
   "phone": {
     "image": "/assets/projects/meshwar/phone/image.webp",
     "alt": {
       "en": "Mishwar trip planner on a phone, showing two routes while offline",
       "ar": "مخطط رحلات مشوار على الهاتف يعرض مسارين دون اتصال"
     }
+  },
+  "film": {
+    "youtube": {
+      "en": "https://youtu.be/pgnAf16Zwuk",
+      "ar": "https://youtu.be/lSM2PG0UsBU"
+    },
+    "seconds": {
+      "en": 115,
+      "ar": 122
+    },
+    "date": "2026-12-30",
+    "version": "46899614"
   },
   "title": {
     "en": "Mishwar",

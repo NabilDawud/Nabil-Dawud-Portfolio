@@ -10,13 +10,25 @@
     "image": "/assets/projects/apartment-marketplace/cover/image.webp",
     "imageAr": "/assets/projects/apartment-marketplace/cover/imageAr.webp",
     "alt": {
-      "en": "The Apartment Maintenance Marketplace home page",
-      "ar": "الصفحة الرئيسية لسوق صيانة الشقق"
+      "en": "Siyana's home screen: an apartment building at dusk with one lit window, number 7, and the words \"1 thing is waiting for you\"",
+      "ar": "الشاشة الرئيسية في «صيانة»: بناية سكنية وقت الغروب، فيها نافذة واحدة مضيئة رقمها 7، وعبارة «أمر واحد بانتظارك»"
     },
     "light": {
-      "x": 74,
-      "y": 52
+      "x": 78,
+      "y": 51
     }
+  },
+  "film": {
+    "youtube": {
+      "en": "https://youtu.be/aFxmmwReJrI",
+      "ar": "https://youtu.be/5KCyGAoccHo"
+    },
+    "seconds": {
+      "en": 117,
+      "ar": 120
+    },
+    "date": "2026-12-30",
+    "version": "407388dd"
   },
   "title": {
     "en": "Apartment Maintenance Marketplace",

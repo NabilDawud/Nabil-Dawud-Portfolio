@@ -8,9 +8,14 @@
   "diagram": "storefront",
   "cover": {
     "image": "/assets/projects/dukkanak/cover/image.webp",
+    "imageAr": "/assets/projects/dukkanak/cover/imageAr.webp",
     "alt": {
-      "en": "The Rimawi Bakery store on Dukkanak, showing breads and sweets with prices",
-      "ar": "متجر مخبز الريماوي على دكّانك مع المخبوزات والحلويات وأسعارها"
+      "en": "Huda's store on Dukkanak, with an embroidered banner and logo and the delivery fee the store sets",
+      "ar": "متجر هدى على دكّانك: غلاف وشعار من التطريز، ورسوم توصيل يحددها المتجر"
+    },
+    "light": {
+      "x": 11,
+      "y": 67
     }
   },
   "phone": {
@@ -19,6 +24,18 @@
       "en": "The same store on a phone, in Arabic",
       "ar": "المتجر نفسه على الهاتف"
     }
+  },
+  "film": {
+    "youtube": {
+      "en": "https://youtu.be/lzxJ6BnMavQ",
+      "ar": "https://youtu.be/6_gdR_IhFyM"
+    },
+    "seconds": {
+      "en": 121,
+      "ar": 144
+    },
+    "date": "2026-12-30",
+    "version": "65afb7a3"
   },
   "title": {
     "en": "Dukkanak",
