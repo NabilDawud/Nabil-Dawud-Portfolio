@@ -5,6 +5,9 @@ import { projects } from "@/data/projects";
 import { education } from "@/data/education";
 import { certifications } from "@/data/certifications";
 import { journeyEntries } from "@/data/journey";
+import { focusAreas } from "@/data/focus";
+import { enDictionary } from "@/i18n/dictionaries/en";
+import { arDictionary } from "@/i18n/dictionaries/ar";
 
 test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
   // 1. All 5 verified projects present with exact canonical slugs
@@ -61,7 +64,7 @@ test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
   const masarHighlights = JSON.stringify(masar.verifiedHighlights);
   assert.match(masarHighlights, /TaskWorkflow|task|module/i);
 
-  // 4. Apartment Maintenance Marketplace: Multi-role without unverified RBAC
+  // 4. Siyana: Multi-role without unverified RBAC
   const apartment = projects.find((p) => p.slug === "apartment-marketplace")!;
   assert.match(apartment.ownership.en, /Full Stack/i);
   const apartmentText = JSON.stringify(apartment);
@@ -93,6 +96,43 @@ test("Project Data Integrity Contract: Audit and Truth Constraints", () => {
   assert.match(issuesText, /Hierarchical Issue Routing & Status Workflow/i);
   assert.doesNotMatch(issuesText, /Hierarchical State Machine/i);
   assert.match(issuesText, /Spatie/i);
+});
+
+test("The texts of the three filmed projects tell the story of their video, in both languages", () => {
+  for (const [slug, inEnglish, inArabic] of [
+    ["apartment-marketplace", "Salma", "سلمى"],
+    ["meshwar", "Rana", "رنا"],
+    ["dukkanak", "Huda", "هدى"],
+  ]) {
+    const { overview } = projects.find((p) => p.slug === slug)!;
+    assert.ok(overview.en.includes(inEnglish), `${slug}: ${inEnglish} is missing`);
+    assert.ok(overview.ar.includes(inArabic), `${slug}: ${inArabic} is missing`);
+  }
+});
+
+test("Nothing says that GitHub deploys a project: it checks every change, and the owner starts the deployment", () => {
+  const mishwar = projects.find((p) => p.slug === "meshwar");
+  assert.doesNotMatch(
+    JSON.stringify([mishwar, focusAreas]),
+    /dokku|continuous(ly)? deploy|deploy(ed|ing) (to|through)|نشر (تلقائي|مستمر|آلي)/i
+  );
+  assert.doesNotMatch(JSON.stringify([enDictionary.projects, arDictionary.projects]), /CI\/CD|النشر الآلي/);
+  // Mishwar's Caddyfile starts PHP without workers.
+  assert.doesNotMatch(JSON.stringify(mishwar), /worker mode|نمط Worker/i);
+});
+
+test("No project claims more tests than GitHub counted, and both languages give the same number", () => {
+  // The last runs on 30 December 2026. The texts round down, so that they stay true when tests are added.
+  const counted: Record<string, number> = { dukkanak: 2684, meshwar: 1581, "apartment-marketplace": 802 };
+  const claimed = (lines: string[]) =>
+    lines.flatMap((line) => [...line.matchAll(/([\d,]+)\+ automated tests|أكثر من ([\d,]+) اختبار/g)].map((m) => Number((m[1] ?? m[2]).replace(",", ""))));
+
+  for (const [slug, tests] of Object.entries(counted)) {
+    const { verifiedHighlights } = projects.find((p) => p.slug === slug)!;
+    const [number] = claimed(verifiedHighlights.en);
+    assert.ok(number <= tests && number > tests * 0.9, `${slug} claims ${number} of ${tests}`);
+    assert.deepStrictEqual(claimed(verifiedHighlights.ar), [number], slug);
+  }
 });
 
 test("The degree is a Bachelor of Engineering everywhere, as on the certificate", () => {

@@ -20,7 +20,7 @@ test("Task 2: Technical Focus contract and verified competencies", () => {
   assert.strictEqual(sanctumSkill.level, "familiar");
   assert.strictEqual(sanctumSkill.verifiedInProjects, undefined);
 
-  // 4. Apartment Maintenance must NOT claim RBAC
+  // 4. Siyana must NOT claim RBAC
   const apartmentProject = projects.find((p) => p.id === "apartment-marketplace");
   assert.ok(apartmentProject);
   const apartmentContent = JSON.stringify(apartmentProject);

@@ -154,7 +154,7 @@ export const enDictionary = {
     noProjectsFound: "No projects found matching this filter.",
     showAll: "Show All Projects",
     liveDemo: "Open the live app",
-    cicdPipeline: "CI/CD Pipeline",
+    checks: "Automated checks",
     signals: {
       lastCommit: "Last commit",
       ciPassing: "CI passing",

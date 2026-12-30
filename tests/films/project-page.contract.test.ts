@@ -80,6 +80,19 @@ test("A visitor who only reads the page downloads no film", async () => {
   await page.close();
 });
 
+test("On a laptop the upper part of the film is visible as soon as the page opens", async () => {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 789 });
+  for (const { slug: name } of withFilm) {
+    for (const locale of ["en", "ar"] as const) {
+      await page.goto(base + address(name, locale), { waitUntil: "load" });
+      const top = await page.$eval("#film video", (video) => video.getBoundingClientRect().top);
+      assert.ok(789 - top > 180, `${name}, ${locale}: the film starts at ${Math.round(top)}`);
+    }
+  }
+  await page.close();
+});
+
 test("The cover lies in the dark with a circle of light, which opens on the way to the film", async () => {
   const { page } = await visit("en", (p) => p.setViewport({ width: 1440, height: 789 }));
   const radius = () => page.$eval("#film .lamp", (lamp) => parseFloat(getComputedStyle(lamp).getPropertyValue("--r")));

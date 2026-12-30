@@ -4,7 +4,7 @@
   "order": 2,
   "homeOrder": 2,
   "team": false,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-30",
   "diagram": "mishwar",
   "cover": {
     "image": "/assets/projects/meshwar/cover/image.webp",
@@ -41,8 +41,8 @@
     "ar": "مشوار"
   },
   "tagline": {
-    "en": "Offline-first transit network & private trip charter platform designed for Gaza's connectivity conditions.",
-    "ar": "خطّط رحلتك في غزة حتى لو انقطع الإنترنت، واطلب رحلة خاصة حين يعود."
+    "en": "Rides in Gaza, even without internet.",
+    "ar": "مواصلات غزة، حتى بدون إنترنت."
   },
   "category": "flagship",
   "ownership": {
@@ -67,97 +67,111 @@
   "techStack": [
     "Laravel 13",
     "PHP 8.4",
+    "MySQL 8",
     "FrankenPHP / Caddy",
-    "MySQL",
-    "SQLite (Testing)",
     "Blade",
-    "Tailwind CSS",
     "Alpine.js",
+    "Tailwind CSS",
     "MapLibre GL JS",
     "Google OAuth / Socialite",
-    "GitHub Actions",
-    "Dokku"
+    "PHPUnit",
+    "Playwright",
+    "GitHub Actions"
   ],
   "keyFeatures": {
     "en": [
-      "Offline-first multi-leg trip planning using client-cached transit route graph data without requiring active internet connectivity once cached",
-      "Live transit corridor and active vehicle tracking displaying last-known GPS coordinates with human-readable GPS Data Freshness Indicators (e.g. 'Last location: Kuwait Roundabout, 3 mins ago')",
-      "Live connectivity boundary: real-time corridor tracking, driver quote bidding, and messaging synchronize when cellular connection is available",
-      "Private point-to-point charter trip requests with driver bidding and quote acceptance",
-      "Privacy-gated messaging system between riders and verified drivers",
-      "Role-specific vehicle classification: private cars, microbuses, and passenger trailers/carts ('Ajala)",
-      "Automated CI/CD pipeline running SQLite test suites on push and deploying to Dokku"
+      "Rides on your way, with their stops, the fare for your part of the road and the free seats",
+      "Booking without internet: \"Not sent yet\" on the phone, and then it sends itself",
+      "A trip planner that works offline, for a direct trip or one change",
+      "The car on the line, stop by stop, with GPS data freshness indicators such as \"3 minutes ago\"",
+      "The numbers of rider and driver appear only after the booking is confirmed",
+      "One tap adds a passenger who waves on the street, so everyone sees the right number of free seats",
+      "Private trips: the rider asks, drivers answer with a price, and both agree in the chat",
+      "Cars, microbuses and passenger trailers ('Ajala), just as they drive in Gaza",
+      "Live positions and other people's answers need the network, and the app says clearly when there is none"
     ],
     "ar": [
-      "تخطيط رحلات بأكثر من مرحلة دون إنترنت، بعد حفظ شبكة المسارات على الهاتف أول مرة",
-      "تتبّع المركبات على الخطوط، مع آخر موقع معروف وعمره بكلمات واضحة، مثل: «آخر موقع: دوار الكويت، منذ 3 دقائق»",
-      "ما يحتاج إلى الشبكة يعمل حين تتوفر: المواقع الحية، وعروض أسعار السائقين، والمراسلة",
-      "طلب رحلة خاصة من نقطة إلى أخرى: يعرض السائقون أسعارهم، ويختار الراكب ما يناسبه",
-      "مراسلة بين الراكب والسائق المعتمد تحمي خصوصية الطرفين",
-      "أنواع المركبات كما هي في الواقع: سيارات خاصة، وحافلات صغيرة، وعربات نقل ركاب (عجلة)",
-      "اختبارات آلية عبر SQLite مع كل تحديث للكود، ثم نشر تلقائي على Dokku"
+      "الرحلات التي على طريقك، مع محطاتها وأجرة الجزء الذي ستقطعه والمقاعد الشاغرة",
+      "حجز بلا إنترنت: «لم يُرسل بعد» على الهاتف، ثم يُرسَل وحده",
+      "مخطط رحلات يعمل دون إنترنت، لرحلة مباشرة أو بتبديل واحد",
+      "السيارة على الخط، محطة بعد محطة، مع عمر آخر موقع لها، مثل «منذ 3 دقائق»",
+      "رقم الراكب ورقم السائق لا يظهران إلا بعد تأكيد الحجز",
+      "ضغطة واحدة تسجّل راكباً أشار على الطريق، فيرى الجميع العدد الصحيح للمقاعد",
+      "رحلة خاصة: يطلبها الراكب، ويردّ السائقون بأسعارهم، ويتفق الطرفان في المحادثة",
+      "سيارات وحافلات صغيرة وعربات لنقل الركاب (عجلة)، كما هي على طرق غزة",
+      "المواقع الحية وردود الآخرين تحتاج إلى الشبكة، والتطبيق يقول بوضوح حين لا يوجد اتصال"
     ]
   },
   "verifiedHighlights": {
     "en": [
-      "End-to-end product engineering with automated continuous integration and active deployment",
-      "Client-side route graph search algorithm enabling functional multi-leg itinerary planning under complete cellular data loss",
-      "Visual honesty in telemetry: explicit elapsed-age indicators on last-known positions rather than speculative algorithmic arrival estimates",
-      "Deployment & testing infrastructure: FrankenPHP / Caddy application server on PHP 8.4, automated SQLite CI test suite on GitHub Actions, and Dokku deployment"
+      "Designed and built the whole product: the screens of rider and driver, the Laravel backend and the admin page",
+      "Wrote the outbox: bookings, messages, offers and ratings wait on the phone and are saved exactly once",
+      "1,500+ automated tests run on every pull request, and one of them cuts the internet on purpose",
+      "Packed the app into one container with FrankenPHP and PHP 8.4, which GitHub builds and starts in every check"
     ],
     "ar": [
-      "بناء المنتج كاملاً من البداية إلى النشر، مع اختبارات آلية ونشر مستمر",
-      "خوارزمية بحث تعمل على هاتف الراكب، فيجد مساره حتى حين ينقطع الإنترنت بالكامل",
-      "صدق في عرض المواقع: يرى الراكب عمر آخر موقع معروف، لا وقت وصول مبنياً على التخمين",
-      "بيئة التشغيل والاختبار: خادم FrankenPHP / Caddy على PHP 8.4، واختبارات SQLite عبر GitHub Actions، ونشر على Dokku"
+      "تصميم المنتج وبناؤه كاملاً: شاشات الراكب والسائق، والنظام الخلفي بـ Laravel، وصفحة الإدارة",
+      "صندوق الإرسال: الحجوزات والرسائل والعروض والتقييمات تنتظر على الهاتف، ثم تُحفظ مرة واحدة فقط",
+      "أكثر من 1,500 اختبار آلي مع كل Pull Request، وأحدها يقطع الإنترنت عن قصد",
+      "حاوية واحدة تشغّل التطبيق على FrankenPHP وPHP 8.4، ويبنيها GitHub ويشغّلها في كل فحص"
     ]
   },
   "architectureHighlights": {
     "en": [
-      "Offline Route Planning: In-memory route graph of Gaza transit corridors (Salah al-Din, Coastal Road) cached locally on client devices for zero-network itinerary searches",
-      "Live Location Data Flow: Synchronizes active vehicle coordinates when connected, paired with explicit elapsed-age indicators and route drift detection",
-      "Deployment & Testing Infrastructure: FrankenPHP application runner with worker mode, automated SQLite testing harness for CI, and continuous Dokku deployment"
+      "A booking that waits: The phone keeps every booking until the server has saved it, and sends it by itself when the connection returns. If the server's answer is lost and the booking arrives again, the server knows its mark and answers with the one it already has.",
+      "Planning without a server: The route graph of Gaza's lines is saved on the phone, so a direct trip, or one with a change, is found without internet.",
+      "The truth about a position: Riders see the last stop and its age in minutes. The system notices when a car leaves its route, and deletes the position when the trip ends."
     ],
     "ar": [
-      "تخطيط بلا إنترنت: شبكة خطوط غزة (صلاح الدين والرشيد) محفوظة على جهاز المستخدم، فيعمل البحث دون اتصال",
-      "مواقع حية بعمر واضح: تتزامن مواقع المركبات عند توفر الاتصال، مع بيان عمر كل موقع وكشف الخروج عن المسار",
-      "التشغيل والاختبار والنشر: خادم FrankenPHP بنمط Worker، واختبارات SQLite آلية، ونشر مستمر على Dokku"
+      "حجز ينتظر: يحفظ الهاتف كل حجز إلى أن يحفظه الخادم، ويرسله وحده حين يعود الاتصال. وإذا ضاع ردّ الخادم ووصل الحجز مرة ثانية، عرفه الخادم من علامته وردّ بالحجز الموجود عنده.",
+      "تخطيط بلا خادم: شبكة خطوط غزة محفوظة على الهاتف، فتُحسب الرحلة دون إنترنت، مباشرة كانت أو بتبديل واحد.",
+      "صدق في الموقع: يرى الراكب آخر محطة وعمر المعلومة بالدقائق. وينتبه النظام حين تخرج السيارة عن خطها، ويحذف الموقع حين تنتهي الرحلة."
     ]
   },
   "overview": {
-    "en": "Mishwar is an offline-resilient transit and private charter platform designed to address the severe communication and mobility disruptions in the Gaza Strip. Built with Laravel 13, PHP 8.4, and FrankenPHP, it allows passengers to plan multi-leg transit routes even during complete mobile network outages using client-cached route graphs, while providing real-time corridor tracking, private charter bidding, and privacy-gated messaging whenever network connectivity is restored.",
-    "ar": "مشوار منصة مواصلات ورحلات خاصة صُمّمت لغزة، حيث ينقطع الاتصال وتتعطل الطرق. يخطّط الراكب رحلته كاملة من هاتفه حتى دون شبكة، لأن خريطة الخطوط محفوظة عنده. وحين يعود الاتصال، تعود معه المواقع الحية وعروض السائقين والمراسلة. بُنيت بـ Laravel 13 وPHP 8.4 وFrankenPHP."
+    "en": "Rana lives in Deir al-Balah and works in Gaza City. Every day she waits by the road without knowing if a car is coming. With Mishwar she sees who is going her way, and the driver sees who is waiting. If the internet cuts out, her booking waits on the phone and sends itself, once, when it comes back. The route graph is saved on her phone too, so she can plan a trip with no connection at all.",
+    "ar": "رنا تسكن في دير البلح وتعمل في مدينة غزة. تقف كل يوم على الشارع ولا تعرف إن كانت هناك سيارة قادمة. مع مشوار ترى من يمرّ في طريقها، ويرى السائق من ينتظره. وإذا انقطع الإنترنت، ينتظر حجزها على هاتفها، ثم يُرسَل وحده مرة واحدة حين يعود الاتصال. وشبكة الخطوط محفوظة على هاتفها أيضاً، فتخطّط رحلتها دون أي اتصال."
   },
   "problem": {
-    "en": "In low-connectivity and post-conflict environments, mobile networks are frequently disrupted or congested. Traditional ride-hailing apps fail completely when servers cannot be continuously reached, leaving passengers unable to plan journeys and transit drivers unable to coordinate routes or vehicle availability.",
-    "ar": "تتوقف تطبيقات النقل المعتادة تماماً حين لا تصل إلى الخادم. وفي غزة، حيث تنقطع الشبكة وتزدحم كثيراً، يبقى الراكب بلا طريقة لتخطيط رحلته، والسائق بلا طريقة لتنسيق خطّه."
+    "en": "In Gaza the connection drops again and again. An app that has to ask a server at every step stops working at the moment a ride is hardest to find: the trip cannot be planned, the booking is lost, and an arrival time is only a guess.",
+    "ar": "في غزة ينقطع الاتصال مرة بعد مرة. والتطبيق الذي يسأل الخادم في كل خطوة يتوقف في أصعب لحظة: لا تُخطَّط الرحلة، ويضيع الحجز، ويصبح موعد الوصول مجرد تخمين."
   },
   "solution": {
-    "en": "An offline-first architecture pre-compiling transit corridors into structured client storage, enabling zero-network multi-leg journey planning. When cellular connectivity is restored, the system synchronizes live vehicle positions with human-readable elapsed-age indicators, verifies driver corridor alignment via route drift detection, and routes private charter requests through a privacy-gated bidding flow.",
-    "ar": "خطوط المواصلات محفوظة على الهاتف، فتُخطَّط الرحلة دون إنترنت. وعند عودة الاتصال، تتزامن مواقع المركبات مع بيان عمرها، ويُكشف خروج السائق عن خطّه، وتمر طلبات الرحلات الخاصة عبر عروض أسعار تحمي خصوصية الراكب."
+    "en": "The trip planner runs on the phone, and whatever a rider sends stays there until the server has saved it. Every booking carries its own mark, so one that is sent twice is still one booking. When there is a connection, Rana sees the last stop where the car was and how many minutes ago, never a promised arrival time. Phone numbers appear only after the booking is confirmed, and the driver's last position is deleted when the trip ends.",
+    "ar": "مخطط الرحلات يعمل على الهاتف نفسه، وكل ما يرسله الراكب يبقى عليه إلى أن يحفظه الخادم. ولكل حجز علامة خاصة به، فإذا أُرسل مرتين بقي حجزاً واحداً. وحين يتوفر الاتصال، ترى رنا آخر محطة كانت فيها السيارة وقبل كم دقيقة، دون وعد بموعد وصول. ولا تظهر أرقام الهواتف إلا بعد تأكيد الحجز، ويُحذف آخر موقع للسائق حين تنتهي الرحلة."
   },
   "challenges": {
     "en": [
-      "Designing deterministic graph search algorithms suitable for execution in lightweight client-side JavaScript under limited device specifications",
-      "Communicating GPS latency transparently to riders without displaying misleading vehicle positions or speculative arrival estimates",
-      "Maintaining strict user data privacy between charter requesters and prospective drivers prior to booking confirmation"
+      "Carrying a booking through a broken connection: never lost, and never made twice",
+      "A trip search that is light enough for a modest phone and gives the same answer every time",
+      "Showing how old a position is, without a false picture or a guessed arrival time"
     ],
     "ar": [
-      "خوارزمية بحث تعطي النتيجة نفسها كل مرة، وخفيفة بما يكفي لتعمل على هاتف متواضع",
-      "إخبار الراكب بتأخر بيانات الموقع بوضوح، دون مواقع مضللة أو أوقات وصول مبنية على التخمين",
-      "حماية بيانات الراكب والسائق عن بعضهما إلى أن يتأكد الحجز"
+      "حفظ الحجز حين ينقطع الاتصال: لا يضيع، ولا يتكرر",
+      "بحث عن الرحلات يناسب هاتفاً متواضعاً، ويعطي النتيجة نفسها كل مرة",
+      "بيان عمر الموقع دون صورة مضللة، ودون تخمين لموعد الوصول"
     ]
   },
   "lessonsLearned": {
     "en": [
-      "Offline resilience must be designed at the core data layer rather than retrofitted as an afterthought on top of standard REST endpoints",
-      "Visual honesty regarding data freshness (explicit elapsed age) establishes greater user trust than optimistic approximations in unstable network conditions",
-      "Separating offline route search from online features (bidding and messaging) establishes clear user expectations and system boundaries"
+      "Working offline has to start in the data, because it cannot be added later on top of ordinary API calls",
+      "Telling people how old a piece of information is earns more trust than a hopeful guess",
+      "When it is clear what works offline and what needs the network, people know what to expect"
     ],
     "ar": [
       "العمل دون اتصال يُصمَّم من طبقة البيانات منذ البداية، ولا يُضاف لاحقاً فوق واجهات API عادية",
       "قول الحقيقة عن عمر المعلومة يكسب ثقة المستخدم أكثر من تقدير متفائل",
       "حين تفصل بوضوح بين ما يعمل دون اتصال وما يحتاج إلى الشبكة، يعرف المستخدم ماذا يتوقع"
+    ]
+  },
+  "disclaimers": {
+    "en": [
+      "Rana and Sami are examples, not real users.",
+      "The app itself is in Arabic."
+    ],
+    "ar": [
+      "رنا وسامي مثالان للتوضيح، وليسا مستخدمين حقيقيين.",
+      "واجهة التطبيق بالعربية فقط."
     ]
   }
 }

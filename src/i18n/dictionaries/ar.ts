@@ -156,7 +156,7 @@ export const arDictionary: Dictionary = {
     noProjectsFound: "لا توجد مشاريع في هذا التصنيف.",
     showAll: "اعرض كل المشاريع",
     liveDemo: "جرّب التطبيق",
-    cicdPipeline: "النشر الآلي (CI/CD)",
+    checks: "الفحوص الآلية",
     signals: {
       lastCommit: "آخر تحديث للكود",
       ciPassing: "الاختبارات الآلية ناجحة",

@@ -67,7 +67,7 @@ export function CaseStudyHeader({ project, fromParam, signals, onWatch }: CaseSt
               )}
               {hasFilm(project) && <WatchLink project={project} onWatch={onWatch} />}
               {github && <TextLink href={github}>{t.projects.code}</TextLink>}
-              {cicd && <TextLink href={cicd}>{t.projects.cicdPipeline}</TextLink>}
+              {cicd && <TextLink href={cicd}>{t.projects.checks}</TextLink>}
               {!github && <p className="text-sand">{t.projects.repoPrivate}</p>}
             </div>
           </div>

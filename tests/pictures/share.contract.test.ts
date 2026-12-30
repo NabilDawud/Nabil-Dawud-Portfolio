@@ -13,8 +13,8 @@ const seen = (text: string, rtl: boolean) =>
   visualOrder(pieces(text, rtl), rtl).map((part) => (part.gap ? " " : "") + part.text).join("");
 
 test("Words are placed in the order a reader of the language sees them", () => {
-  assert.strictEqual(seen("Apartment Maintenance", false), "Apartment Maintenance");
-  assert.strictEqual(seen("سوق صيانة الشقق", true), "الشقق صيانة سوق");
+  assert.strictEqual(seen("University Issues", false), "University Issues");
+  assert.strictEqual(seen("نظام قضايا الطلبة", true), "الطلبة قضايا نظام");
   assert.strictEqual(seen("نظام Masar ERP للمنظمات", true), "للمنظمات Masar ERP نظام");
   assert.strictEqual(seen("مبني بـLaravel", true), "Laravelبـ مبني");
   assert.strictEqual(seen("The دكّانك shop", false), "The دكّانك shop");

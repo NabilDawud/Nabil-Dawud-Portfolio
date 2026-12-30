@@ -4,7 +4,7 @@
   "order": 1,
   "homeOrder": 1,
   "team": false,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-30",
   "diagram": "storefront",
   "cover": {
     "image": "/assets/projects/dukkanak/cover/image.webp",
@@ -42,8 +42,8 @@
     "ar": "دكّانك"
   },
   "tagline": {
-    "en": "An online storefront for every small shop in Gaza.",
-    "ar": "متجر إلكتروني مستقل لكل محل صغير ومشروع منزلي في غزة."
+    "en": "An online store for every small business in Gaza.",
+    "ar": "متجر إلكتروني لكل مشروع صغير في غزة."
   },
   "category": "flagship",
   "ownership": {
@@ -62,80 +62,89 @@
   "techStack": [
     "Laravel 13",
     "PHP 8.4",
+    "PostgreSQL 17",
     "React 19",
     "TypeScript",
     "Inertia.js",
-    "PostgreSQL 17",
     "Tailwind CSS",
     "Laravel Reverb",
     "Pest",
+    "Vitest",
     "GitHub Actions"
   ],
   "keyFeatures": {
     "en": [
-      "Public store directory with search, categories and sorting",
-      "One cart per store, kept when a guest signs in",
-      "Checkout by bank transfer with receipt upload",
-      "Products with one attribute, such as size or flavour, each with its own price and stock",
-      "Sales dashboard, private order notes and live notifications",
-      "Append-only audit log of sensitive actions"
+      "A public directory of stores with search, categories and sorting, where the administration approves every store before it appears",
+      "A cart without an account, one for each store, kept when the guest signs in",
+      "Payment by transfer to the store's own account, with the receipt inside the order",
+      "A rejected receipt comes with its reason, and with 30 minutes to send a new one",
+      "Products with one choice, such as size or flavour, each with its own price and stock",
+      "6 editable role templates for staff, and custom roles",
+      "Three ways to deliver: free, for a fee, or arranged by the customer",
+      "Sales page, private notes on an order, and live notifications through Laravel Reverb",
+      "An audit log of sensitive actions that can only grow, never change",
+      "Queues, sessions and data all on PostgreSQL, so one server is enough"
     ],
     "ar": [
-      "دليل عام للمتاجر مع البحث والتصنيفات والترتيب",
-      "سلة لكل متجر تبقى محفوظة عند تسجيل دخول الزائر",
-      "إتمام الطلب بالتحويل البنكي مع رفع الإيصال",
-      "منتجات بخاصية واحدة كالحجم أو النكهة، لكل خيار سعره ومخزونه",
-      "لوحة مبيعات وملاحظات خاصة على الطلب وإشعارات فورية",
-      "سجل تدقيق للإجراءات الحساسة لا يقبل التعديل"
+      "دليل عام للمتاجر مع البحث والتصنيفات والترتيب، والإدارة توافق على كل متجر قبل أن يظهر",
+      "سلة دون حساب، واحدة لكل متجر، وتبقى كما هي حين يسجّل الزائر دخوله",
+      "الدفع بالتحويل إلى حساب المتجر نفسه، والإيصال داخل الطلب",
+      "الإيصال المرفوض يصل معه السبب، و30 دقيقة لإرسال غيره",
+      "منتجات بخيار واحد كالحجم أو النكهة، لكل خيار سعره ومخزونه",
+      "6 قوالب أدوار للموظفين قابلة للتعديل، وأدوار مخصصة",
+      "ثلاث طرق للتوصيل: مجاناً، أو بأجرة، أو يرتّبه الزبون بنفسه",
+      "صفحة مبيعات، وملاحظات خاصة على الطلب، وإشعارات فورية عبر Laravel Reverb",
+      "سجل للإجراءات الحساسة يُضاف إليه ولا يُعدَّل",
+      "الطوابير والجلسات والبيانات كلها على PostgreSQL، فيكفي خادم واحد"
     ]
   },
   "verifiedHighlights": {
     "en": [
-      "Designed and built the whole platform: customer storefronts, merchant dashboard and platform admin",
-      "Staff accounts with 6 editable role templates and custom roles, limited to one store",
-      "Private bank-transfer receipts, shown only to people who are allowed to see them",
-      "1,880+ automated tests that run in CI"
+      "Designed and built the whole platform: the stores, the merchant's dashboard and the administration",
+      "Staff roles that show each person only their part: Yazan delivers, so he sees the address and the phone number, but not the receipts",
+      "Receipts are private files that open only for people who have the permission",
+      "2,600+ automated tests that run in CI, one of them for exactly that last piece"
     ],
     "ar": [
-      "تصميم المنصة وبناؤها بالكامل: واجهات المتاجر، ولوحة التاجر، وإدارة المنصة",
-      "حسابات للموظفين مع 6 قوالب أدوار قابلة للتعديل وأدوار مخصصة، ضمن متجر واحد فقط",
-      "إيصالات تحويل خاصة لا يراها إلا المخوّلون بذلك",
-      "أكثر من 1,880 اختباراً آلياً تعمل ضمن CI"
+      "تصميم المنصة وبناؤها كاملة: المتاجر، ولوحة التاجر، وإدارة المنصة",
+      "أدوار للموظفين، يرى بها كل واحد ما يخصّه فقط: يزن يوصل الطلبات، فيرى العنوان والرقم ولا يرى الإيصالات",
+      "الإيصالات ملفات خاصة، لا يفتحها إلا من لديه صلاحية",
+      "أكثر من 2,600 اختبار آلي تعمل ضمن CI، وأحدها لآخر قطعة بالذات"
     ]
   },
   "architectureHighlights": {
     "en": [
-      "One application, clear parts: A modular monolith split into Store, Catalog, Cart, Order, Payment and Identity, so orders and stock can share one database transaction",
-      "Money without rounding: Prices are stored as whole agorot, never as decimals, and copied onto the order when it is placed",
-      "Built for one server: Queues, sessions and data all run on PostgreSQL, with live notifications through Laravel Reverb"
+      "The last piece: Placing an order locks the piece in PostgreSQL. A second order at the same moment waits for the first, and then finds that the piece is gone.",
+      "One application, clear parts: Store, catalogue, cart, order, payment and identity are separate modules of one Laravel application, so an order and its stock share one database transaction.",
+      "Money without rounding: Prices are stored as whole agorot, never as decimals, and copied onto the order when it is placed."
     ],
     "ar": [
-      "تطبيق واحد بأجزاء واضحة: تطبيق متكامل مقسّم إلى المتجر والكتالوج والسلة والطلب والدفع والهوية، ليشترك الطلب والمخزون في معاملة واحدة",
-      "أموال بلا أخطاء تقريب: تُحفظ الأسعار بالأغورة كأعداد صحيحة، وتُنسخ إلى الطلب لحظة إنشائه",
-      "مصمم ليعمل على خادم واحد: الطوابير والجلسات والبيانات كلها على PostgreSQL، مع إشعارات فورية عبر Laravel Reverb"
+      "آخر قطعة: إنشاء الطلب يقفل القطعة في PostgreSQL. وإذا جاء طلب ثانٍ في اللحظة نفسها، انتظر حتى ينتهي الأول، ثم وجد أن القطعة بيعت.",
+      "تطبيق واحد بأجزاء واضحة: المتجر والمنتجات والسلة والطلب والدفع والهوية وحدات منفصلة في تطبيق Laravel واحد، فيشترك الطلب ومخزونه في معاملة واحدة.",
+      "أموال بلا أخطاء تقريب: تُحفظ الأسعار بالأغورة كأعداد صحيحة، وتُنسخ إلى الطلب لحظة إنشائه."
     ]
   },
   "overview": {
-    "en": "Dukkanak gives each merchant their own Arabic-first storefront, one place to manage products and orders, and a clear way to check bank-transfer receipts. Every cart and every order belongs to exactly one store. The platform never handles money: customers pay the store directly, and the store confirms that the payment arrived.",
-    "ar": "تمنح دكّانك كل تاجر متجراً مستقلاً بالعربية أولاً، ومكاناً واحداً لإدارة المنتجات والطلبات، وطريقة واضحة للتحقق من إيصالات التحويل البنكي. كل سلة وكل طلب يخصّان متجراً واحداً فقط. المنصة لا تتعامل مع الأموال أبداً: يدفع العميل للمتجر مباشرة، والمتجر يؤكد وصول الدفعة."
+    "en": "Huda sews embroidered bags and sells them through messages. One bag is left, two customers want it, and she is still searching her chats to see who paid. Dukkanak gives her a store of her own, with a price on every piece and one place for orders and receipts. Customers pay straight into her bank account, so Dukkanak never holds a shekel. And the last piece is sold only once.",
+    "ar": "هدى تطرّز الشنط وتبيعها عبر الرسائل. بقيت عندها شنطة واحدة، وتريدها زبونتان، وهي ما زالت تبحث في المحادثات عمّن دفعت. تعطيها دكّانك متجراً باسمها، فيه سعر كل قطعة، ومكان واحد للطلبات والإيصالات. تحوّل الزبونة المبلغ إلى حساب هدى مباشرة، فلا تمسك دكّانك شيكلاً واحداً. وآخر قطعة تُباع مرة واحدة فقط."
   },
   "problem": {
-    "en": "Small sellers in Gaza run their business through Facebook, Instagram and WhatsApp. Prices get asked again and again, orders and transfer screenshots get lost in chat threads, and stock is counted by hand. New shops are hard to find beyond their followers.",
-    "ar": "يدير أصحاب المحلات الصغيرة في غزة أعمالهم عبر فيسبوك وإنستغرام وواتساب. تتكرر الأسئلة عن الأسعار، وتضيع الطلبات وصور التحويلات بين المحادثات، ويُحسب المخزون يدوياً، ويصعب العثور على المتاجر الجديدة خارج دائرة متابعيها."
+    "en": "Small sellers in Gaza sell through Facebook, Instagram and WhatsApp. The same prices are asked again and again, orders and transfer pictures get lost in the chats, and stock is counted by hand. So when two customers want Huda's last bag, it is hard to say who paid. And new shops are hard to find beyond their followers.",
+    "ar": "أصحاب المشاريع الصغيرة في غزة يبيعون عبر فيسبوك وإنستغرام وواتساب. تتكرر الأسئلة عن الأسعار، وتضيع الطلبات وصور التحويلات بين المحادثات، ويُحسب المخزون يدوياً. فإذا أرادت زبونتان آخر شنطة عند هدى، صعب عليها أن تعرف من دفعت. ويصعب العثور على المتاجر الجديدة خارج دائرة متابعيها."
   },
   "solution": {
-    "en": "A Laravel application where each store has its own address, catalogue, staff and orders. The order, its payment, its stock and its refund are tracked separately, so one never has to be guessed from another. Stock is reserved in a PostgreSQL transaction when the order is placed.",
-    "ar": "تطبيق Laravel لكل متجر فيه عنوانه وكتالوجه وموظفوه وطلباته. تُتابَع حالة الطلب والدفع والمخزون والاسترداد كلٌّ على حدة، فلا تُستنتج حالة من أخرى. ويُحجز المخزون داخل معاملة PostgreSQL لحظة إنشاء الطلب."
+    "en": "Every store has its own address, products, staff and orders. Maryam fills her cart without an account, transfers the money to Huda's bank account and uploads the receipt. The moment she places the order, the bag is taken out of stock, so Aya's cart tells her it is gone. Huda looks at her bank account and only then confirms the payment. If a receipt is wrong, she rejects it with a reason, and the customer has 30 minutes to send a new one. Order, payment, stock and refund are tracked separately, so one never has to be guessed from another.",
+    "ar": "لكل متجر عنوانه ومنتجاته وموظفوه وطلباته. تملأ مريم سلتها دون حساب، ثم تحوّل المبلغ إلى حساب هدى وترفع الإيصال. ولحظة تأكيد الطلب تخرج الشنطة من المخزون، فتقول سلة آية إنها لم تعد متوفرة. تنظر هدى في حسابها بالبنك، وبعدها فقط تؤكد وصول المبلغ. وإذا كان في الإيصال خطأ، ترفضه وتكتب السبب، ومع الزبونة 30 دقيقة لترسل غيره. الطلب والدفع والمخزون والاسترداد يُتابَع كل منها وحده، فلا تُستنتج حالة من أخرى."
   },
   "challenges": {
     "en": [
-      "Never selling the last item twice when two customers check out at the same moment",
+      "Never selling the last piece twice when two customers order at the same moment",
       "Putting stock back exactly once, whether an order is cancelled, rejected or returned",
       "Keeping every store's orders and receipts invisible to every other store"
     ],
     "ar": [
-      "عدم بيع آخر قطعة مرتين عندما يشتري عميلان في اللحظة نفسها",
-      "إعادة المخزون مرة واحدة فقط سواء أُلغي الطلب أو رُفض أو أُرجع",
+      "عدم بيع آخر قطعة مرتين حين يطلبها زبونان في اللحظة نفسها",
+      "إعادة المخزون مرة واحدة فقط، سواء أُلغي الطلب أو رُفض أو أُرجع",
       "إبقاء طلبات كل متجر وإيصالاته غير مرئية لأي متجر آخر"
     ]
   },
@@ -145,10 +154,12 @@
   },
   "disclaimers": {
     "en": [
-      "The code is in a private repository, so there is no GitHub link. The live link opens a preview version."
+      "The code is in a private repository, so there is no GitHub link. The live link opens a preview version.",
+      "Huda, Maryam, Aya and Yazan are examples, not real users."
     ],
     "ar": [
-      "الكود في مستودع خاص، لذلك لا يوجد رابط GitHub. رابط المتجر يفتح نسخة تجريبية."
+      "الكود في مستودع خاص، لذلك لا يوجد رابط GitHub. رابط المتجر يفتح نسخة تجريبية.",
+      "هدى ومريم وآية ويزن أمثلة للتوضيح، وليسوا مستخدمين حقيقيين."
     ]
   }
 }
