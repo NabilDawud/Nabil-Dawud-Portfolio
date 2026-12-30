@@ -48,3 +48,17 @@ test("A film is a file, not a page of the site", () => {
   assert.strictEqual(isPage.test("/films/dukkanak/en.mp4"), false);
   assert.strictEqual(isPage.test("/filmstar"), true, "only the folder is left out");
 });
+
+const BUILT = path.join(process.cwd(), ".next", "server");
+
+// A server function on Vercel may hold 250 MB, which a few videos would fill.
+test("No server function carries the videos", { skip: !fs.existsSync(BUILT) && "needs npm run build" }, () => {
+  // Beside each page and route, the build lists the files it needs to run.
+  const lists = fs.readdirSync(BUILT, { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".nft.json"));
+  assert.ok(lists.length > 0, "the build wrote no lists of files");
+  const carriers = lists.filter((name) => {
+    const { files } = JSON.parse(fs.readFileSync(path.join(BUILT, name), "utf8")) as { files: string[] };
+    return files.some((file) => file.includes("public/films/"));
+  });
+  assert.deepStrictEqual(carriers, []);
+});

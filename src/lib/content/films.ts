@@ -1,8 +1,8 @@
 /**
  * Server-only: checks that a project's video files are there.
  *
- * Only the build may call this. A page that reads public/films would make
- * Vercel pack the videos into that page's server function.
+ * Only the build may call this. Without the comments below, the build would
+ * pack all videos into the server function of the route that calls it.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +20,7 @@ export const FILM_FILES = ["en", "ar"].flatMap((locale) => [
 /** Stops the build with a readable message when a video is named but missing. */
 export function assertFilms(
   projects: Project[] = getAllProjects(),
-  publicDir = path.join(process.cwd(), "public")
+  publicDir = path.join(/*turbopackIgnore: true*/ process.cwd(), "public")
 ): void {
   for (const { slug, film } of projects) {
     if (!film) continue;
