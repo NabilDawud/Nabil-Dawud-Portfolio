@@ -13,7 +13,7 @@
 ## Global constraints
 
 - Branch `feat/project-videos`. Commit by path. `next.config.ts` has the owner's open change: never commit or revert it. Nothing is merged by the builder.
-- `/home/nabil/agent-workspace/{mishwar,apartment-maintenance-marketplace,Dukkanak,portfolio-videos}` are only read.
+- The folders of the three apps and of the videos are only read.
 - Pages load nothing from other sites. No YouTube player, no tracking, nothing new stored in the browser.
 - No film or loop is downloaded before the visitor presses play or the light opens on a card.
 - Every text exists in English and Arabic. The Arabic follows "Arabic voice" in `docs/content-guide.md`. Mishwar never says that a road is safe.
