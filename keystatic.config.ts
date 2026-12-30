@@ -65,6 +65,28 @@ function screenshot(label: string, description: string) {
   );
 }
 
+const FILLED_IN = "Filled in by npm run film. Leave it as it is.";
+
+/** The files are too large for the dashboard, so only the links are added here. */
+const film = fields.object(
+  {
+    youtube: fields.object(
+      { en: fields.url({ label: "English video" }), ar: fields.url({ label: "Arabic video" }) },
+      { label: "On YouTube", description: "Leave empty to hide the link.", layout: [6, 6] }
+    ),
+    seconds: fields.object(
+      { en: fields.integer({ label: "English" }), ar: fields.integer({ label: "Arabic" }) },
+      { label: "Length in seconds", description: FILLED_IN, layout: [6, 6] }
+    ),
+    date: fields.date({ label: "Day the video was added", description: FILLED_IN }),
+    version: fields.text({ label: "Version of the files", description: FILLED_IN }),
+  },
+  {
+    label: "Video",
+    description: "A new video is prepared on your computer first; docs/content-guide.md shows how. Then add its YouTube links here.",
+  }
+);
+
 const projects = collection({
   label: "Projects",
   slugField: "slug",
@@ -113,6 +135,7 @@ const projects = collection({
     }),
     cover: screenshot("Wide picture", "A real screen of the project, about 1240 × 730. The gold version is made for you."),
     phone: screenshot("Phone picture", "A real phone screen of the project, about 780 × 1690."),
+    film,
     title: localized("Title"),
     tagline: localized("Tagline", { multiline: true }),
     category: fields.select({

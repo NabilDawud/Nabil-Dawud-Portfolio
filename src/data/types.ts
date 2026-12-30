@@ -42,6 +42,20 @@ export interface ProjectPicture {
   light?: { x: number; y: number };
 }
 
+/**
+ * A project's video. The files are in public/films/<slug>/ and are made by
+ * `npm run film`, which also fills in everything here except the links.
+ */
+export interface ProjectFilm {
+  youtube: Partial<Localized>;
+  /** Length of each language's video. */
+  seconds: Localized<number>;
+  /** The day the files were made, YYYY-MM-DD. */
+  date: string;
+  /** Changes when the files change, so nobody gets an old one from a cache. */
+  version: string;
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -79,7 +93,12 @@ export interface Project {
   cover?: ProjectPicture;
   /** Phone screenshot. */
   phone?: ProjectPicture;
+  /** Video in both languages, with a silent loop for the card. Needs a `cover`. */
+  film?: ProjectFilm;
 }
+
+/** A project whose video is ready (see `hasFilm` in src/lib/films.ts). */
+export type FilmProject = Project & { film: ProjectFilm; cover: ProjectPicture };
 
 export type SkillLevel = "core" | "familiar" | "workflow";
 

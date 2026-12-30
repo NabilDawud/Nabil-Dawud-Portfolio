@@ -40,6 +40,8 @@ const SLUG_RE = /^[a-z0-9-]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
 const MAILTO_RE = /mailto:/i;
+const YOUTUBE_RE = /^https:\/\/(?:youtu\.be|(?:www\.)?youtube\.com)\/\S+$/;
+const VERSION_RE = /^[0-9a-f]{8}$/;
 const PICTURE_RE = /^\/assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|avif)$/i;
 
 const PROJECT_KEYS = new Set([
@@ -47,9 +49,11 @@ const PROJECT_KEYS = new Set([
   "featured", "status", "links", "techStack", "keyFeatures", "verifiedHighlights",
   "architectureHighlights", "overview", "problem", "solution", "challenges",
   "lessonsLearned", "disclaimers", "published", "order", "homeOrder", "team",
-  "updatedAt", "diagram", "cover", "phone",
+  "updatedAt", "diagram", "cover", "phone", "film",
 ]);
 const LINK_KEYS = ["liveDemo", "github", "cicd"] as const;
+const FILM_KEYS = ["youtube", "seconds", "date", "version"];
+const LOCALES = ["en", "ar"] as const;
 
 type Rec = Record<string, unknown>;
 
@@ -151,6 +155,34 @@ class Checker {
   }
 }
 
+function checkFilm(c: Checker, film: unknown, hasCover: boolean) {
+  if (film === undefined) return;
+  if (!isRecord(film)) return c.add("film must be an object");
+  for (const key of Object.keys(film)) {
+    if (!FILM_KEYS.includes(key)) c.add(`unknown field "film.${key}"`);
+  }
+  if (!film.version) return c.add('film has no files yet: run "npm run film -- <slug> <folder>"');
+
+  const youtube = isRecord(film.youtube) ? film.youtube : {};
+  const seconds = isRecord(film.seconds) ? film.seconds : {};
+  for (const locale of LOCALES) {
+    const link = youtube[locale];
+    if (link !== undefined && !(typeof link === "string" && YOUTUBE_RE.test(link))) {
+      c.add(`film.youtube.${locale} must be a https link to YouTube`);
+    }
+    if (!Number.isInteger(seconds[locale]) || (seconds[locale] as number) < 1) {
+      c.add(`film.seconds.${locale} must be a whole number above 0`);
+    }
+  }
+  if (typeof film.date !== "string" || !DATE_RE.test(film.date)) {
+    c.add("film.date must be a YYYY-MM-DD date");
+  }
+  if (typeof film.version !== "string" || !VERSION_RE.test(film.version)) {
+    c.add("film.version must be the 8 characters npm run film writes");
+  }
+  if (!hasCover) c.add("film needs a wide picture to stand in");
+}
+
 export function validateProject(raw: unknown, file: string): Project {
   if (!isRecord(raw)) throw new ContentValidationError(file, ["project must be an object"]);
 
@@ -227,6 +259,8 @@ export function validateProject(raw: unknown, file: string): Project {
   if (raw.diagram === "storefront" && !(raw.cover && raw.phone)) {
     c.add('diagram "storefront" needs a wide picture and a phone picture');
   }
+
+  checkFilm(c, raw.film, raw.cover !== undefined);
 
   c.noTodos(raw, "");
 
