@@ -1,6 +1,7 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert";
 import puppeteer, { type Browser, type HTTPRequest, type Page } from "puppeteer-core";
+import { personalBrand } from "@/data/personal";
 import { arDictionary, enDictionary } from "@/i18n";
 import { getAllProjects } from "@/lib/content/projects";
 import { resolveChromePath } from "../support/browser-env.mjs";
@@ -76,6 +77,24 @@ test("The project filter follows the address, back and forward, and is kept by t
   await shows(allLabel, all.length);
   await page.close();
 });
+
+for (const [path, dictionary] of [
+  ["/projects", enDictionary],
+  ["/ar/projects", arDictionary],
+] as const) {
+  test(`${path}: the phone menu shows every profile, and nothing sticks out of a narrow screen`, async () => {
+    const page = await open(path);
+    await page.setViewport({ width: 320, height: 568 });
+    await page.click(`header button[aria-label="${dictionary.nav.openMenu}"]`);
+    const items = await page.$$eval('[role="dialog"] a, [role="dialog"] button', (all) =>
+      all.map((item) => ({ href: item.getAttribute("href") ?? "", left: item.getBoundingClientRect().left, right: item.getBoundingClientRect().right }))
+    );
+    const profiles = Object.values(personalBrand.socials);
+    assert.deepStrictEqual(items.map(({ href }) => href).filter((href) => profiles.includes(href)), profiles);
+    assert.deepStrictEqual(items.filter(({ left, right }) => left < 0 || right > 320), []);
+    await page.close();
+  });
+}
 
 test("After a reload in the middle of a page, the bar at the top still covers the text", async () => {
   const page = await open("/projects");

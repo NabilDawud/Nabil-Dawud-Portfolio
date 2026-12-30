@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import sharp from "sharp";
 import { getAllProjects } from "@/lib/content/projects";
+import { hasFilm } from "@/lib/films";
 import { sharePicture } from "@/lib/pictures/share";
 import { drawLine, fitTitle, pieces, visualOrder } from "@/lib/pictures/text";
 
@@ -48,6 +49,30 @@ test("A project without any picture still gets one to share", async () => {
   const bare = { ...projects[0], cover: undefined, phone: undefined, diagram: null };
   const { width, height, format } = await sharp(await sharePicture(bare, "ar")).metadata();
   assert.deepStrictEqual({ width, height, format }, { width: 1200, height: 630, format: "jpeg" });
+});
+
+/** How far two pictures differ in one place, from 0 to 255. Places are given for English; Arabic is the mirror image. */
+async function difference(a: Buffer, b: Buffer, locale: "en" | "ar", [x, y, width, height]: number[]): Promise<number> {
+  const place = { left: locale === "ar" ? 1200 - x - width : x, top: y, width, height };
+  const [one, two] = await Promise.all([a, b].map((picture) => sharp(picture).extract(place).raw().toBuffer()));
+  return one.reduce((sum, value, i) => sum + Math.abs(value - two[i]), 0) / one.length;
+}
+
+test("A project with a video is shared with its whole cover and a play sign, and the foot of the cover stays free", async () => {
+  const project = projects.find((p) => hasFilm(p) && p.phone);
+  assert.ok(project, "this test needs a project with a video and a phone picture");
+  const { phone, ...withoutPhone } = project;
+  assert.ok(phone && (await sharePicture(project, "en")).equals(await sharePicture(withoutPhone, "en")), "no phone in front of the cover");
+  for (const locale of ["en", "ar"] as const) {
+    const [film, justCover]: Buffer[] = await Promise.all([
+      sharePicture(project, locale),
+      sharePicture({ ...withoutPhone, film: undefined }, locale),
+    ]);
+    assert.ok((await difference(film, justCover, locale, [840, 290, 64, 56])) > 40, "the play sign is in the middle");
+    // The map of Mishwar names OpenStreetMap there.
+    assert.ok((await difference(film, justCover, locale, [590, 424, 564, 62])) < 2, "the foot of the cover is free");
+    assert.ok((await difference(film, justCover, locale, [72, 330, 470, 200])) > 2, "the words name the video");
+  }
 });
 
 test("Every project link shows its own picture, in each language", async () => {

@@ -10,7 +10,7 @@ Site content lives in JSON files under `content/`. They are validated every time
 | `content/certifications.json` | `{ items }`, each with an optional scan | `src/data/certifications.ts` |
 | `content/profile.json` | The portrait and its description | `src/data/profile.ts` |
 | `src/data/education.ts` | Degree and Tawjihi highlight (still TypeScript) | |
-| `src/data/personal.ts` | Name, title, headline, socials, `cvConfig` (still TypeScript) | |
+| `src/data/personal.ts` | Name, title, headline, links to GitHub, LinkedIn and YouTube, `cvConfig` (still TypeScript) | |
 | `src/data/types.ts` | Schemas for all of the above | |
 
 Validation rules are in `src/lib/content/validate.ts`. Interface text (button labels, section headings, form copy) is in `src/i18n/dictionaries/en.ts` and `ar.ts`, typed by `src/i18n/types.ts`. Both files must have the same keys.
@@ -94,12 +94,13 @@ To have the case study drafted as well, ask Claude Code to "add this project: <r
    | --- | --- |
    | `published` | `false` keeps it out of every page, the directory, the sitemap and the static build (the URL returns 404) |
    | `order` | Position in the directory and in prev/next navigation (ascending) |
-   | `homeOrder` | Place in the home page grid, two projects in a row. `1` and `2` are the largest. Leave it out (or empty in the dashboard) to keep it off the home page. No two published projects may share a number |
+   | `homeOrder` | Place in the home page grid, two projects in a row. `1` and `2` come first and have the largest names. Leave it out (or empty in the dashboard) to keep it off the home page. No two published projects may share a number |
    | `featured` | Kept in the data, but the current design does not show it |
    | `team` | Adds "with a team" after your role on the project's tile. Set it when you built the project within a team |
    | `updatedAt` | `YYYY-MM-DD`, used as the sitemap's `lastModified` |
    | `cover`, `phone` | A wide and a phone screenshot, both optional (see "Pictures" below). In the wide picture, `light` (`x` and `y`, percent from the left and top) is where the circle of light starts; leave it out for the middle |
-   | `diagram` | `"none"` shows the project's pictures; this is right for almost every project. The others are drawn in code: `"mishwar"` (a seat booked with the internet off, with a map), `"storefront"` (shop front, with an order to run; needs a phone picture) and `"approvals"` (approval route with a stamp). For a new one, see "A new drawing or demo" below |
+   | `film` | The project's video, optional. It is prepared with one command, then only the two YouTube links are added in the dashboard (see "Videos" below) |
+   | `diagram` | `"none"` is right for almost every project. `"mishwar"` (a seat booked with the internet off, with a map) and `"storefront"` (shop front, with an order to run; needs a phone picture) add a demo to the project page; the project still shows its own pictures. `"approvals"` (approval route with a stamp) is a drawing in place of pictures. For a new one, see "A new demo or drawing" below |
 
 4. Add the project's ID to `verifiedInProjects` on each skill it proves in `content/skills.json` (a test checks that these references exist). Every skill is listed on the About page, the first group largest. Fill in `nameAr` only when a skill's name is a phrase; product names such as Laravel stay as they are.
 5. Category: one of `flagship`, `backend-api`, `fullstack`, `academic`. A new category needs `ProjectCategory` in `types.ts`, `ALLOWED_CATEGORIES` in `src/data/projects-helpers.ts`, the validator list, and filter labels in both dictionaries.
@@ -115,8 +116,8 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 | Picture | Where | What to upload |
 | --- | --- | --- |
 | Portrait | Profile → Portrait | PNG or WebP with a **transparent background**, about 1150 × 1050, face in the upper middle (center at about 49% across and 27% of the width down) |
-| Project, wide | Projects → Wide picture | A real screen, about 1240 × 730 |
-| Project, phone | Projects → Phone picture | A real phone screen, about 780 × 1690 |
+| Project, wide | Projects → Wide picture | A real screen, about 1240 × 730. A project with a video gets it from the video (see "Videos" below) |
+| Project, phone | Projects → Phone picture | A real phone screen, about 780 × 1690, with demo data. A project with a video shows it only on its own page |
 | Certificate | Profile → Certifications | A scan or photo, landscape (7:5 fits the cards exactly). The first four in the list are on the home page, all are on the About page. **Checking page** adds a "Verify with the issuer" link; open it first and make sure it shows no private details |
 | Degree, Tawjihi | Files in `public/assets/education/`, named in `src/data/education.ts` | Scans with private details covered: the birth date on the degree; the birth date, ID number, student number and codes on the Tawjihi. The degree's verification code is visible on purpose. Not in the dashboard |
 
@@ -124,16 +125,50 @@ Change pictures in the dashboard. Each upload is saved with the content and appe
 - **Limits:** PNG, JPG, WebP or AVIF, 4 MB at most. `next build` stops with the file name if a picture is missing or too large; on Vercel the previous deploy stays live.
 - **Description:** one sentence in both languages for people who can't see the picture. A certificate uses its title.
 - **Arabic screens:** if the app has an Arabic version, add it as "Picture for the Arabic site". Without one, the Arabic site shows the first picture.
-- **Shared links:** each project page has its own picture for WhatsApp, LinkedIn and others, in both languages, made from its name and pictures (`src/lib/pictures/share.ts`). A project without pictures shows its name and the light. WhatsApp and LinkedIn keep the old picture of a link they already know for some days.
+- **Shared links:** each project page has its own picture for WhatsApp, LinkedIn and others, in both languages, made from its name and pictures (`src/lib/pictures/share.ts`). A project with a video shows its whole wide picture with a play sign, and how long the video is. A project without pictures shows its name and the light. WhatsApp and LinkedIn keep the old picture of a link they already know for some days.
 - **Replacing a picture:** the new one shows up right after the deploy. Every picture has a version in its address that changes with the files (`src/lib/pictures/version.ts`). In components, use `Picture` from `src/components/ui/Picture.tsx`, not `next/image`. On your own computer, start `npm run dev` again to see a replaced picture.
 - **Made for you:** the gold version of a project picture, the portrait drawn with words, and its shadow are made during the build (`src/lib/pictures/`), so one upload is enough. The words are ready-made sheets in `src/assets/portrait/`.
 
-## A new drawing or demo
+## Videos
+
+A project can have a video in Arabic and English. Visitors watch it here or on YouTube, whichever they like. A short silent part of it plays inside the light on the home page and the projects page.
+
+### Adding a video
+
+1. Finish the video first, in both languages, and upload both to YouTube. The files stay in the history of this repository, 50 to 70 MB for each run of the command, so don't use it for a draft.
+2. Run the command with the project's address on the site and the folder of the finished video. It takes some minutes:
+
+   ```bash
+   npm run film -- dukkanak ../portfolio-videos/projects/dukkanak
+   ```
+
+3. In the dashboard, open the project. Under **Video**, paste the two YouTube links. Under **Wide picture**, describe the new picture in both languages and choose where the light falls first. Save.
+4. Look at the project's card and page in both languages. Then commit `content/projects/<slug>.json`, `public/films/<slug>/` and `public/assets/projects/<slug>/`.
+
+The folder of the video has these files. The names start with the name of the folder:
+
+| File | What it is |
+| --- | --- |
+| `dukkanak.mp4`, `dukkanak-en.mp4` | The video, in Arabic and in English |
+| `dukkanak-loop.mp4`, `dukkanak-loop-en.mp4` | About 10 silent seconds that start again without a visible jump |
+| `covers/cover-ar.webp`, `covers/cover-en.webp` | The wide picture, 1240 × 730. Leave out the English one if the app itself is only in Arabic |
+
+From them the command makes six files in `public/films/<slug>/`: for each language a full one, a small one for phones and slow connections, and the silent one. It also puts the wide picture in its place and writes the length and the day into the project's file. If something is missing or comes out wrong, it says so and changes nothing. It uses the ffmpeg of the videos folder; `FFMPEG_PATH` names another one.
+
+### Good to know
+
+- **A new version of a video:** run the command again. Visitors get the new one at once.
+- **Changing only a YouTube link:** dashboard → Save. A language without a link shows no "Watch on YouTube", and the video still plays here.
+- **Private details:** the videos are public, like the pictures. Demo data only, and no phone numbers.
+- **What visitors download:** nothing before they press play, except the silent part (under 1 MB) of the cards they look at. It stays off for visitors who save data or turned movement off, and everyone can stop it with the button on the picture.
+- **A missing file stops the build** with its name, as with pictures. On Vercel the previous deploy stays live.
+- **If the files ever get too large for GitHub or Vercel** (GitHub refuses a single file over 100 MB): put the folder `public/films` in a public store such as Vercel Blob, change the address in `filmUrl()` (`src/lib/films.ts`), and allow that address as `media-src` in `src/lib/security-headers.ts`.
+
+## A new demo or drawing
 
 1. Add the name to `ProjectDiagram` in `src/data/types.ts`, `PROJECT_DIAGRAMS` in `src/lib/content/validate.ts`, and the options of `diagram` in `keystatic.config.ts`.
-2. Add a scene to `SCENES` in `src/components/projects/art/ProjectArt.tsx`. It is drawn twice, in the dark (`night`) and in the light (`day`). Its `.at-…` class in `src/app/light.css` says where the light starts.
-3. Add the words on its tile to `projects.cues` in both dictionaries.
-4. Optional: a demo for the project page, in `src/components/projects/demos/`, registered in `DEMOS` in `CaseStudyView.tsx`. A demo must follow the real rules of the project.
+2. **A demo** for the project page goes in `src/components/projects/demos/` and is registered in `DEMOS` in `CaseStudyView.tsx`. It must follow the real rules of the project: write them in a file of their own with a test, like `booking-machine.ts` and `order-machine.ts`. The words go in both dictionaries, under `projects`.
+3. **A drawing** is only for a project that has no screens to show. It is a scene in `src/components/projects/art/ProjectArt.tsx`, drawn twice: in the dark (`night`) and in the light (`day`). Its `.at-…` class in `src/app/light.css` says where the light starts.
 
 ## Editing other content
 

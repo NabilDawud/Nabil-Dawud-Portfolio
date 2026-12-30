@@ -12,6 +12,7 @@ import { personalBrand } from "@/data/personal";
 import type { Locale, Project } from "@/data/types";
 import { arDictionary, enDictionary } from "@/i18n";
 import { readPicture } from "@/lib/content/pictures";
+import { filmLength, hasFilm } from "@/lib/films";
 import { commaDash } from "@/lib/utils";
 import { goldPicture } from "./night";
 import { drawLine, fitTitle } from "./text";
@@ -84,8 +85,8 @@ interface Screen {
   box: Box;
 }
 
-/** What stands on the wall: the cover, the phone, or both. */
-async function screensOf({ cover, phone }: Project, locale: Locale): Promise<Screen[]> {
+/** What stands on the wall: the cover, the phone, or both. The cover of a video stands alone, so that all of it is seen. */
+async function screensOf({ cover, phone, film }: Project, locale: Locale): Promise<Screen[]> {
   const place = async (picture: NonNullable<Project["cover"]>, box: Omit<Box, "h"> & { h?: number }): Promise<Screen> => {
     const src = (locale === "ar" && picture.imageAr) || picture.image;
     const { width = 1, height = 1 } = await sharp(readPicture(src)).metadata();
@@ -93,7 +94,7 @@ async function screensOf({ cover, phone }: Project, locale: Locale): Promise<Scr
     const h = box.h ?? Math.round(((box.w - frame) * height) / width) + frame;
     return { src, box: { ...box, h, x: locale === "ar" ? W - box.x - box.w : box.x } };
   };
-  if (cover && phone) {
+  if (cover && phone && !film) {
     return Promise.all([
       place(cover, { x: 610, y: 84, w: 470, h: 600, r: 16 }),
       place(phone, { x: 940, y: 190, w: 228, r: 34, body: 7 }),
@@ -114,6 +115,14 @@ function stamp({ x, y }: { x: number; y: number }, locale: Locale): string {
       <path d="M${-r * 0.2} ${-r * 0.36}l${r * 0.14} ${r * 0.14} ${r * 0.28} ${-r * 0.3}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
       <path transform="translate(${-title.width / 2} ${r * 0.24})" fill="${COLOR.stamp}" stroke="none" d="${title.shape}"/>
       <path d="M${-r * 0.34} ${r * 0.5}h${r * 0.68}" stroke-width="3"/>
+    </g>`;
+}
+
+/** The play sign of the site's own player (WatchLink), larger, because shared pictures are shown small. */
+function playSign({ x, y }: { x: number; y: number }): string {
+  return `<g transform="translate(${x} ${y})">
+      <circle r="67" fill="#000" opacity=".3"/><circle r="54" fill="${COLOR.champagne}"/>
+      <path transform="scale(1.9) translate(-10.3 -12)" fill="${COLOR.obsidian}" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
     </g>`;
 }
 
@@ -177,18 +186,21 @@ async function scene(mode: Mode, screens: Screen[], light: typeof LIGHT, lamp: t
   return sharp(await wall(mode, light, lamp)).composite(layers).removeAlpha().png().toBuffer();
 }
 
-/** The ND mark, the project's name and the owner's name. */
+/** The ND mark, the project's name, the owner's name, and that there is a video. */
 function words(project: Project, locale: Locale): string {
   const rtl = locale === "ar";
   const { lines, size, leading } = fitTitle(project.title[locale], locale, { width: TEXT_WIDTH, height: 270, max: rtl ? 104 : 96 });
   const owner = drawLine(`${personalBrand.name[locale]}${rtl ? "، " : ", "}${commaDash(personalBrand.title[locale], locale).split(/[,،]/)[0]}`, locale, "text", 27);
+  const watch = hasFilm(project)
+    ? drawLine(`${(rtl ? arDictionary : enDictionary).projects.film.watch} · ${filmLength(project.film.seconds[locale])}`, locale, "display", 28)
+    : null;
   const step = size * leading;
   const markHeight = 62;
   // Arabic letters reach further above and below their line.
-  const gaps = { mark: 34, owner: rtl ? 26 + size * 0.36 : 30 };
+  const gaps = { mark: 34, owner: rtl ? 26 + size * 0.36 : 30, watch: watch ? 60 : 0 };
   // Letters stand on their line, so the first one is a capital's height below the top.
   const rise = size * (rtl ? 0.98 : 0.74);
-  const height = markHeight + gaps.mark + rise + step * (lines.length - 1) + gaps.owner + 27;
+  const height = markHeight + gaps.mark + rise + step * (lines.length - 1) + gaps.owner + 27 + gaps.watch;
   const top = (H - height) / 2;
   const at = (width: number) => (rtl ? W - EDGE - width : EDGE);
 
@@ -197,6 +209,7 @@ function words(project: Project, locale: Locale): string {
   const mark = icon.match(/<g id="mark">[\s\S]*?<\/g>/)?.[0] ?? "";
   const markWidth = markHeight * 1.2;
   const first = top + markHeight + gaps.mark + rise;
+  const ownerLine = first + step * (lines.length - 1) + gaps.owner + 24;
   const [from, to] = rtl ? [W - EDGE, W - EDGE - TEXT_WIDTH] : [EDGE, EDGE + TEXT_WIDTH];
 
   return `<defs>${defs}</defs>
@@ -211,7 +224,8 @@ function words(project: Project, locale: Locale): string {
           <path transform="translate(${x} ${first + step * i})" fill="url(#metal${i})" d="${shape}"/>`;
       })
       .join("")}
-    <path transform="translate(${at(owner.width)} ${first + step * (lines.length - 1) + gaps.owner + 24})" fill="${COLOR.ivory}" d="${owner.shape}"/>`;
+    <path transform="translate(${at(owner.width)} ${ownerLine})" fill="${COLOR.ivory}" d="${owner.shape}"/>
+    ${watch ? `<path transform="translate(${at(watch.width)} ${ownerLine + gaps.watch})" fill="${COLOR.bright}" d="${watch.shape}"/>` : ""}`;
 }
 
 export async function sharePicture(project: Project, locale: Locale): Promise<Buffer> {
@@ -223,7 +237,11 @@ export async function sharePicture(project: Project, locale: Locale): Promise<Bu
       <stop offset="${1 - 7 / light.r}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient></defs><circle cx="${light.x}" cy="${light.y}" r="${light.r}" fill="url(#c)"/>`);
   const lit = await sharp(day).ensureAlpha().composite([{ input: circle, blend: "dest-in" }]).png().toBuffer();
-  const drawing = screens.length === 0 && project.diagram === "approvals" ? stamp(light, locale) : "";
+  const drawing = hasFilm(project)
+    ? playSign(light)
+    : screens.length === 0 && project.diagram === "approvals"
+      ? stamp(light, locale)
+      : "";
   return sharp(night)
     .composite([{ input: lit }, { input: canvas(drawing + words(project, locale)) }])
     .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })

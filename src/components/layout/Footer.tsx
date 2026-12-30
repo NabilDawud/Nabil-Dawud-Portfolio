@@ -11,7 +11,7 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-border-subtle pb-8 pt-6">
-      <Container className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[15px] text-sand">
+      <Container className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] min-[360px]:gap-x-8 text-sand">
         <p className="me-auto max-md:basis-full">
           &copy; {new Date().getFullYear()} {l(personalBrand.name)}. {t.footer.rights}
         </p>
@@ -23,6 +23,9 @@ export function Footer() {
         </TextLink>
         <TextLink href={personalBrand.socials.linkedin} className="text-sand">
           LinkedIn
+        </TextLink>
+        <TextLink href={personalBrand.socials.youtube} className="text-sand">
+          YouTube
         </TextLink>
       </Container>
     </footer>

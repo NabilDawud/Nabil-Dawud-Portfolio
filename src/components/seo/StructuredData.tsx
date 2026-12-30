@@ -29,10 +29,7 @@ export function StructuredData({ locale }: StructuredDataProps) {
       : personalBrand.bioPreview.en,
     url: baseUrl,
     image: `${baseUrl}${profile.portrait.image}`,
-    sameAs: [
-      personalBrand.socials.github,
-      personalBrand.socials.linkedin,
-    ],
+    sameAs: Object.values(personalBrand.socials),
     address: {
       "@type": "PostalAddress",
       addressLocality: "Gaza",

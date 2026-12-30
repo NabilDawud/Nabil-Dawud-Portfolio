@@ -14,6 +14,7 @@ export interface PersonalBrand {
   socials: {
     github: string;
     linkedin: string;
+    youtube: string;
   };
 }
 
@@ -68,5 +69,6 @@ export const personalBrand: PersonalBrand = {
   socials: {
     github: "https://github.com/NabilDawud",
     linkedin: "https://linkedin.com/in/nabil-dawud",
+    youtube: "https://www.youtube.com/@nabil-dawud",
   },
 };

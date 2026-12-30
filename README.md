@@ -39,6 +39,7 @@ The site renders without any environment variables. Only the two email routes (`
 | `npm run build` / `npm start` | Production build / serve |
 | `npm run lint` | ESLint (`eslint-config-next`) |
 | `npm run project:new -- <repo-url>` | Create a draft project from a public GitHub repository |
+| `npm run film -- <slug> <folder>` | Put a finished video on a project's page and card (see the content guide) |
 | `npm test` | All `tests/**/*.contract.test.ts` |
 | `npx tsc --noEmit` | Type check |
 
@@ -68,6 +69,7 @@ All are server-side only. See `.env.example` for the full comments.
 ```text
 content/                 # Site content as JSON: projects/<slug>.json, skills, journey, certifications
 keystatic.config.ts      # Dashboard schema for content/
+public/films/            # Videos of the projects, made by npm run film
 src/
   app/
     [locale]/            # en and ar pages: home, about, contact, projects, projects/[slug]
@@ -87,13 +89,14 @@ src/
     home/ about/ contact/ projects/ cv/   # Page sections
     light/               # The light: hero stage, beam, floor light, dust (styles in app/light.css)
     projects/art/        # Drawings of the project tiles, picked by the content field `diagram`
-    projects/demos/      # Demos on the project pages (order, network switch)
+    projects/demos/      # Demos on the project pages (selling the last bag, booking a seat with the internet off)
+    films/               # Videos: the silent loop on a card, the window, the player
     layout/              # SiteDocument (the HTML around every page), Navbar, MobileNav, Footer, LanguageSwitcher, PageHeader
     ui/                  # Button, Badge, Container, SectionHeading, TextLink
     seo/                 # JSON-LD structured data
   lib/                   # seo, fonts, navigation, validators, rate limiter, client IP extraction, security headers
   lib/github/            # Live project signals: last commit, CI, languages, demo check (daily ISR)
-scripts/                 # project:new (GitHub repository to draft project)
+scripts/                 # project:new (GitHub repository to draft project), film (finished video to web files)
 tests/                   # Contract tests grouped by area; site/ goes through the pages in a browser
 docs/                    # Handoff report, content guide, superpowers plans/specs
 ```
@@ -125,7 +128,7 @@ Vercel is the target. Set every variable above in the project settings, with `TR
 
 | Doc | Contents |
 | --- | --- |
-| [docs/content-guide.md](docs/content-guide.md) | How to add or edit projects and other content |
+| [docs/content-guide.md](docs/content-guide.md) | How to add or edit projects, videos and other content |
 | [docs/milestone-8-handoff-report.md](docs/milestone-8-handoff-report.md) | v1.0 release report: architecture, security model, launch checklist, known limits |
 | [docs/superpowers/](docs/superpowers/) | Plans, specs and evidence matrices for each milestone (history of how the site was built) |
 | `CLAUDE.md` / `AGENTS.md` | Instructions for coding agents |
