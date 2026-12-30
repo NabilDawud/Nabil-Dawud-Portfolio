@@ -75,6 +75,8 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   const message = useRef<HTMLDivElement>(null);
   /** Where the film was given up, in seconds: trying again goes on from there, also after a try that came too early. */
   const brokeAt = useRef(0);
+  /** Where the film stands since it waits. */
+  const standsAt = useRef(0);
   const [shown, setShown] = useState<Locale>(locale);
   const [state, setState] = useState<FilmState>("idle");
   const [waiting, setWaiting] = useState<Waiting>("no");
@@ -103,18 +105,26 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
     unload(film);
   };
 
+  const stand = () => {
+    standsAt.current = video.current?.currentTime ?? 0;
+  };
+  /** The film should play now. If its pictures are there, it moves before anybody can read that it waits. */
+  const wait = () => {
+    stand();
+    if (!video.current?.paused) patience.wait(fail);
+  };
+
   const play = (language: Locale) => {
     const film = video.current;
     if (!film) return;
     if (state !== "failed" || language !== shown) brokeAt.current = 0;
     // The time is in the address, because Safari does not take one before it knows the film.
     film.src = filmUrl(project, language, filmSize()) + (brokeAt.current ? `#t=${brokeAt.current}` : "");
-    // Some browsers don't say that they wait for the first pictures.
     patience.clear();
-    patience.wait(fail);
     // Refused: the visitor can press the browser's own play button. Replaced by the next film: that one plays.
     // A real failure is an error event.
     film.play().catch(() => film.paused && patience.rest());
+    wait();
     setShown(language);
     setState("loading");
     // Only as far as needed: a film that can be seen completely does not move.
@@ -140,10 +150,16 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
   const keepFocus = () => {
     if (message.current?.contains(document.activeElement)) video.current?.focus({ preventScroll: true });
   };
-  const onPlaying = () => {
+  /**
+   * Only its time tells that a film plays. When Safari runs out of pictures, it
+   * says "waiting" and at once "playing", and then the film stands still.
+   */
+  const onTimeUpdate = () => {
+    const film = video.current;
+    if (!film || film.readyState < 2 || Math.abs(film.currentTime - standsAt.current) < 0.1) return;
     keepFocus();
     patience.clear();
-    setState("started");
+    setState((now) => (now === "loading" ? "started" : now));
   };
   const onPause = () => {
     keepFocus();
@@ -166,9 +182,12 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
           preload="none"
           tabIndex={isRunning ? 0 : -1}
           aria-label={l(project.title)}
-          onLoadedData={() => setState("started")}
-          onWaiting={() => patience.wait(fail)}
-          onPlaying={onPlaying}
+          // Trying again begins in the middle, which is not playing.
+          onLoadedData={stand}
+          onPlay={wait}
+          onSeeking={wait}
+          onWaiting={wait}
+          onTimeUpdate={onTimeUpdate}
           onPause={onPause}
           onEnded={() => stop("ended")}
           onError={fail}
@@ -185,7 +204,7 @@ export function FilmPlayer({ project, children, extra, frameClassName, className
         >
           {waiting !== "no" && (
             // Not for a film that only takes a breath.
-            <div className="flex flex-col items-center rounded-xl bg-obsidian/90 px-4 text-center text-[15px] text-ivory transition-opacity delay-300 duration-300 sm:text-base starting:opacity-0">
+            <div className="flex flex-col items-center rounded-xl bg-obsidian/90 px-4 text-center text-[15px] text-ivory transition-opacity delay-500 duration-300 sm:text-base starting:opacity-0">
               <p className="flex items-center gap-2.5 py-2">
                 <Loader2 aria-hidden="true" className="size-5 shrink-0 animate-spin text-champagne-bright" />
                 {waiting === "slow" ? words.slow : words.loading}

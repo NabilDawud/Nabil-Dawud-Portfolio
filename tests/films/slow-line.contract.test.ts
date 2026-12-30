@@ -152,6 +152,45 @@ test("A film that gets stuck in the middle goes on from there, by itself or afte
   assert.ok((await left()) > 15 && (await left()) < 31, `${await left()} seconds are left`);
 });
 
+test("A browser that says that the film plays, while it stands still, is not believed", async () => {
+  // Safari does that each time a film runs out of pictures on a slow line, and says nothing more.
+  await visit();
+  line.kbps = FINE;
+  await press(page, watchLink());
+  await plays(page, file("en"));
+  line.kbps = STUCK;
+  await jumpTo(page, 60);
+  await says(words.loading);
+  await page.$eval("dialog video", (video) => void video.dispatchEvent(new Event("playing")));
+  await wait(300);
+  assert.notStrictEqual(await message(), "", "the message is gone, and the film stands");
+  await says(words.slow);
+  await failure();
+});
+
+test("A browser that says late or never that the film waits is not needed", async () => {
+  // Safari says it 4 to 8 seconds after a jump.
+  const prepare = (page: Page) =>
+    page.evaluateOnNewDocument(() => window.addEventListener("waiting", (event) => event.stopImmediatePropagation(), true));
+  await visit("/", { prepare });
+  line.kbps = FINE;
+  await press(page, watchLink());
+  await plays(page, file("en"));
+  await saysNothing();
+  line.kbps = STUCK;
+  await jumpTo(page, 60);
+  await says(words.loading);
+  // Or the film is ready to play after the pause.
+  line.kbps = 1;
+  await page.$eval("dialog video", (video) => video.pause());
+  await saysNothing();
+  await page.$eval("dialog video", (video) => void video.play());
+  await says(words.slow);
+  line.kbps = FINE;
+  await saysNothing();
+  await plays(page, file("en"));
+});
+
 test("A film that the visitor pauses is not given up", async () => {
   await visit();
   line.kbps = STUCK;

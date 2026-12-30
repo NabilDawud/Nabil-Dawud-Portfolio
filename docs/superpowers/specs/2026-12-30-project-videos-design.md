@@ -101,6 +101,7 @@ Points 1 to 7 are what the owner approved. Lines that start with **My call** wer
 - The film leaves full screen at the end, so that the two buttons are seen.
 - When a film cannot be loaded, the page says so at once, points to YouTube and offers to try again.
 - While a film waits for its next pictures, it says that it is loading. After 15 seconds it says that the internet is slow and points to YouTube, but goes on loading. After 60 seconds the download ends and the visitor can try again; Safari never reports a lost connection by itself. Only waiting counts: not a pause, and it starts again from zero when the film plays.
+- Whether a film plays is read from its own time, not from the browser's events: when Safari runs out of pictures on a slow line, it says "waiting", at once "playing", and then stands still without a word. After a jump it says "waiting" 4 to 8 seconds late. After giving up, Safari still finishes the small piece that it is reading (about 0.2 MB after a jump); nothing a page does stops that.
 - Trying again goes on where the film stopped. What was downloaded is used again if the browser kept it.
 - When a film opens in the window, a card that is still downloading its loop stops, so that the film has the whole line.
 
