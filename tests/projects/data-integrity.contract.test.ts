@@ -6,6 +6,7 @@ import { education } from "@/data/education";
 import { certifications } from "@/data/certifications";
 import { journeyEntries } from "@/data/journey";
 import { focusAreas } from "@/data/focus";
+import { skillGroups } from "@/data/skills";
 import { enDictionary } from "@/i18n/dictionaries/en";
 import { arDictionary } from "@/i18n/dictionaries/ar";
 
@@ -123,6 +124,10 @@ test("Nothing says that GitHub deploys a project: it checks every change, and th
     /dokku|continuous(ly)? deploy|deploy(ed|ing) (to|through)|نشر (تلقائي|مستمر|آلي)/i
   );
   assert.doesNotMatch(JSON.stringify([enDictionary.projects, arDictionary.projects]), /CI\/CD|النشر الآلي/);
+  assert.doesNotMatch(
+    JSON.stringify(skillGroups.map(({ description }) => description)),
+    /automat\w* deploy|CI\/CD|النشر الآلي/i
+  );
   // Mishwar's Caddyfile starts PHP without workers.
   assert.doesNotMatch(JSON.stringify(mishwar), /worker mode|نمط Worker/i);
 });

@@ -223,8 +223,8 @@
         "ar": "الأدوات والنشر"
       },
       "description": {
-        "en": "Version control, automated deployment, and testing tools.",
-        "ar": "إدارة الإصدارات، والنشر الآلي (CI/CD)، وأدوات الاختبار."
+        "en": "Version control, automated checks, deployment, and testing tools.",
+        "ar": "إدارة الإصدارات، والفحوص الآلية، والنشر، وأدوات الاختبار."
       },
       "skills": [
         {
