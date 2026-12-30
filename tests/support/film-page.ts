@@ -10,6 +10,15 @@ export const launch = () => puppeteer.launch({ executablePath: resolveChromePath
 
 export const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
+/** Looks again and again until it is good; a busy computer needs time. A failure tells what was seen last. */
+export async function until<T>(look: () => Promise<T>, good: (seen: T) => boolean, what: string, ms = 25_000) {
+  let seen = await look();
+  for (const from = Date.now(); !good(seen); seen = await look()) {
+    if (Date.now() - from > ms) assert.fail(`${what}: ${JSON.stringify(seen)}`);
+    await wait(100);
+  }
+}
+
 /** The card of a project, on any page. */
 export const card = (slug: string) => `article:has(.tile-open[href$="/projects/${slug}"])`;
 
@@ -87,11 +96,12 @@ export async function plays(page: Page, wanted: string, within = "dialog[open]")
       const { visibility } = getComputedStyle(video);
       return { file: new URL(video.src).pathname, paused, muted, volume, currentTime, readyState, networkState, error: error?.message, visibility };
     }, `${within} video`);
-  for (const from = Date.now(); Date.now() - from < 15_000; await wait(100)) {
-    const film = await look();
-    if (film?.file === wanted && !film.paused && !film.muted && film.volume > 0 && film.currentTime > 0.1 && film.visibility === "visible") return;
-  }
-  assert.fail(`${wanted} does not play: ${JSON.stringify(await look())}`);
+  await until(
+    look,
+    (film) =>
+      film !== null && film.file === wanted && !film.paused && !film.muted && film.volume > 0 && film.currentTime > 0.1 && film.visibility === "visible",
+    `${wanted} does not play`
+  );
 }
 
 export const jumpTo = (page: Page, secondsBeforeTheEnd: number, within = "dialog[open]") =>

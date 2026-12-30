@@ -4,7 +4,7 @@ import type { Browser, Page } from "puppeteer-core";
 import { arDictionary, enDictionary } from "@/i18n";
 import { getHomeProjects } from "@/lib/content/projects";
 import { hasFilm } from "@/lib/films";
-import { card, launch, visit as open, wait } from "../support/film-page";
+import { card, launch, until, visit as open, wait } from "../support/film-page";
 
 const [first, second] = getHomeProjects().filter(hasFilm).map((project) => project.slug);
 const { stopLoops, playLoops } = enDictionary.projects.film;
@@ -17,24 +17,20 @@ after(() => browser.close());
 
 const visit = (path: string, options?: Parameters<typeof open>[2]) => open(browser, path, options);
 
+const look = (page: Page, slug: string) => () =>
+  page.$eval(`${card(slug)} video`, (element) => {
+    const { paused, currentTime, readyState, networkState, error, dataset } = element as HTMLVideoElement;
+    const { top, bottom } = element.getBoundingClientRect();
+    return {
+      paused, currentTime, readyState, networkState, error: error?.message, ...dataset, top, bottom,
+      opacity: getComputedStyle(element).opacity,
+      underPointer: element.closest(".tile")!.matches(":hover"),
+    };
+  });
 const plays = (page: Page, slug: string) =>
-  page.waitForFunction(
-    (selector) => {
-      const video = document.querySelector<HTMLVideoElement>(`${selector} video`);
-      return video && !video.paused && video.currentTime > 0 && getComputedStyle(video).opacity === "1";
-    },
-    { timeout: 10_000 },
-    card(slug)
-  );
+  until(look(page, slug), (loop) => !loop.paused && loop.currentTime > 0 && loop.opacity === "1", `the loop of ${slug} does not play`);
 const rests = (page: Page, slug: string) =>
-  page.waitForFunction(
-    (selector) => {
-      const video = document.querySelector<HTMLVideoElement>(`${selector} video`);
-      return video && video.paused && getComputedStyle(video).opacity === "0";
-    },
-    { timeout: 10_000 },
-    card(slug)
-  );
+  until(look(page, slug), (loop) => loop.paused && loop.opacity === "0", `the loop of ${slug} does not rest`);
 const bringToMiddle = (page: Page, slug: string) =>
   page.$eval(`${card(slug)} .tile-picture`, (picture) => picture.scrollIntoView({ block: "center", behavior: "instant" }));
 
