@@ -367,11 +367,8 @@
   container-type: inline-size;
   pointer-events: none;
   opacity: 0.5;
-  animation: glow 1.2s ease-out backwards;
-}
-
-.beam-fade {
   mask-image: linear-gradient(to top, transparent 0, #000 220px);
+  animation: glow 1.2s ease-out backwards;
 }
 
 .beam > div {

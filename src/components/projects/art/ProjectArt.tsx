@@ -15,6 +15,8 @@ interface SceneProps {
   mode: Mode;
   /** `sizes` of the wide picture. */
   sizes: string;
+  /** Load it at once: it is seen as soon as the page opens. */
+  eager?: boolean;
 }
 
 /** The screen to show for a language; `own` when it was made for that language. */
@@ -23,7 +25,12 @@ export function screenFor(picture: ProjectPicture, locale: "en" | "ar") {
   return { src: own ? (picture.imageAr as string) : picture.image, own };
 }
 
-function Screen({ picture, mode, sizes, className }: { picture: ProjectPicture; mode: Mode; sizes: string; className?: string }) {
+interface ScreenProps extends Omit<SceneProps, "project"> {
+  picture: ProjectPicture;
+  className?: string;
+}
+
+function Screen({ picture, mode, sizes, eager, className }: ScreenProps) {
   const { l, locale } = useLanguage();
   const { src } = screenFor(picture, locale);
   const night = mode === "night";
@@ -33,6 +40,7 @@ function Screen({ picture, mode, sizes, className }: { picture: ProjectPicture; 
       alt={night ? "" : l(picture.alt)}
       fill
       sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
       draggable={false}
       className={cn("object-cover object-top", className)}
     />
@@ -62,10 +70,18 @@ function ApprovalScene({ mode }: SceneProps) {
   );
 }
 
-function PictureScene({ project, mode, sizes }: SceneProps) {
+function PictureScene({ project, mode, sizes, eager }: SceneProps) {
   if (project.cover) {
     // A cover is cut like the film that plays over it: the same on both sides.
-    return <Screen picture={project.cover} mode={mode} sizes={sizes} className={hasFilm(project) ? "object-center" : undefined} />;
+    return (
+      <Screen
+        picture={project.cover}
+        mode={mode}
+        sizes={sizes}
+        eager={eager}
+        className={hasFilm(project) ? "object-center" : undefined}
+      />
+    );
   }
   if (!project.phone) return null;
   return (
@@ -83,9 +99,7 @@ export function hasArt(project: Project): boolean {
   return isDrawn(project) || Boolean(project.cover || project.phone);
 }
 
-interface ProjectArtProps {
-  project: Project;
-  sizes: string;
+interface ProjectArtProps extends Omit<SceneProps, "mode"> {
   /** Play the silent loop of the project's film in the light. */
   loop?: boolean;
   className?: string;
@@ -96,7 +110,7 @@ interface ProjectArtProps {
  * shows its real colours. What it draws comes from the content fields
  * `diagram`, `cover`, `phone` and `film`.
  */
-export function ProjectArt({ project, sizes, loop = false, className }: ProjectArtProps) {
+export function ProjectArt({ project, sizes, eager, loop = false, className }: ProjectArtProps) {
   const { locale } = useLanguage();
   if (!hasArt(project)) return null;
 
@@ -112,9 +126,9 @@ export function ProjectArt({ project, sizes, loop = false, className }: ProjectA
 
   return (
     <div className={cn("tile-picture w-full rounded-[14px] lg:rounded-[18px]", shape, className)} style={style}>
-      <Scene project={project} mode="night" sizes={sizes} />
+      <Scene project={project} mode="night" sizes={sizes} eager={eager} />
       <div className="lamp">
-        <Scene project={project} mode="day" sizes={sizes} />
+        <Scene project={project} mode="day" sizes={sizes} eager={eager} />
         {loop && hasFilm(project) && <FilmLoop project={project} />}
       </div>
     </div>

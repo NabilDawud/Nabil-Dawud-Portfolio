@@ -1,20 +1,23 @@
 "use client";
 
-import React from "react";
-import type { Project, ProjectDiagram } from "@/data/types";
+import React, { useRef } from "react";
+import type { FilmProject, Project, ProjectDiagram } from "@/data/types";
 import { useLanguage } from "@/i18n";
+import { hasFilm } from "@/lib/films";
 import type { ProjectSignals } from "@/lib/github/signals";
 import { cn } from "@/lib/utils";
+import { FilmPlayer, type FilmPlayerHandle } from "../films";
 import { Container } from "../ui/Container";
 import { CaseStudyHeader } from "./CaseStudyHeader";
 import { CaseStudyNav } from "./CaseStudyNav";
 import { LanguageBar } from "./ProjectSignals";
 import { Screens } from "./Screens";
-import { ProjectArt, hasArt } from "./art/ProjectArt";
+import { PhoneFrame } from "./art/PhoneFrame";
+import { ProjectArt, hasArt, screenFor } from "./art/ProjectArt";
 import { NetworkDemo } from "./demos/NetworkDemo";
 import { StorefrontDemo } from "./demos/StorefrontDemo";
 
-/** Demos picked by the content field `diagram`; other projects show their pictures. */
+/** Demos picked by the content field `diagram`. */
 const DEMOS: Partial<Record<ProjectDiagram, React.ComponentType<{ project: Project }>>> = {
   storefront: StorefrontDemo,
   mishwar: NetworkDemo,
@@ -34,6 +37,32 @@ interface CaseStudyViewProps {
 const HEADING = "font-display text-[25px] font-bold leading-[1.3] text-balance text-ivory lg:text-[32px]";
 const BIG_HEADING =
   "font-display text-[30px] font-bold leading-[1.2] tracking-[-0.02em] text-balance text-ivory lg:text-[46px] rtl:leading-[1.4] rtl:tracking-normal";
+
+/** The film, large, with its cover under the light until it starts. */
+function Film({ project, player }: { project: FilmProject; player: React.Ref<FilmPlayerHandle> }) {
+  const { t } = useLanguage();
+  return (
+    <section
+      id="film"
+      aria-label={t.projects.film.watch}
+      className="tile lamp-scroll mx-auto w-full max-w-[1280px] sm:px-5 md:px-10"
+    >
+      <FilmPlayer
+        ref={player}
+        project={project}
+        // All of it fits on a low screen, under the header of the site.
+        frameClassName="max-h-[calc(100svh-var(--header-h)-1.5rem)] scroll-mt-[calc(var(--header-h)+0.75rem)] scroll-mb-3"
+      >
+        <ProjectArt
+          project={project}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          eager
+          className="aspect-auto h-full rounded-none lg:rounded-none"
+        />
+      </FilmPlayer>
+    </section>
+  );
+}
 
 function Showcase({ project }: { project: Project }) {
   if (!hasArt(project)) return null;
@@ -79,7 +108,10 @@ function Aside({ id, title, children }: { id: string; title: string; children: R
 export function CaseStudyView({ project, adjacent, fromParam, signals }: CaseStudyViewProps) {
   const { t, l, locale } = useLanguage();
   const text = t.projects.caseStudy;
+  const player = useRef<FilmPlayerHandle>(null);
   const Demo = project.diagram ? DEMOS[project.diagram] : undefined;
+  // Without a film the phone is among the pictures, and a demo shows it itself.
+  const phone = hasFilm(project) && !Demo ? project.phone : undefined;
   const challenges = l(project.challenges);
   const lessons = l(project.lessonsLearned);
   const notes = project.disclaimers ? l(project.disclaimers) : [];
@@ -88,16 +120,38 @@ export function CaseStudyView({ project, adjacent, fromParam, signals }: CaseStu
 
   return (
     <article>
-      <CaseStudyHeader project={project} fromParam={fromParam} signals={signals} fadeLight={!Demo} />
-      {Demo ? <Demo project={project} /> : <Showcase project={project} />}
+      <CaseStudyHeader
+        project={project}
+        fromParam={fromParam}
+        signals={signals}
+        onWatch={() => player.current?.start()}
+      />
+      {hasFilm(project) ? <Film project={project} player={player} /> : <Showcase project={project} />}
 
-      <Container className="space-y-[68px] pt-[68px] lg:space-y-36 lg:pt-36">
+      <Container
+        className={cn(
+          "py-[68px] lg:py-36",
+          phone && "grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20"
+        )}
+      >
         <section aria-label={text.overviewTitle}>
           <p className="max-w-[980px] text-xl leading-[1.7] text-ivory lg:text-[26px] lg:leading-[1.55] rtl:lg:leading-[1.7]">
             {l(project.overview)}
           </p>
         </section>
+        {phone && (
+          <PhoneFrame
+            src={screenFor(phone, locale).src}
+            alt={l(phone.alt)}
+            sizes="280px"
+            className="mx-auto aspect-[238/486] w-[240px] lg:w-[280px]"
+          />
+        )}
+      </Container>
 
+      {Demo && <Demo project={project} />}
+
+      <Container className={cn("space-y-[68px] lg:space-y-36", Demo && "pt-[68px] lg:pt-36")}>
         <div className={cn("grid grid-cols-1 gap-12", !problemShown && "lg:grid-cols-2 lg:gap-20")}>
           {!problemShown && (
             <section aria-labelledby="problem-heading">

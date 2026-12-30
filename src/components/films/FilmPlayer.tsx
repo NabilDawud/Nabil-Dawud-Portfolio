@@ -8,6 +8,7 @@ import { filmSize, filmUrl } from "@/lib/films";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/Button";
 import { TextLink } from "../ui/TextLink";
+import { WatchLink } from "./WatchLink";
 
 export interface FilmPlayerHandle {
   /** Call it while a press is being handled, or the browser refuses the sound. */
@@ -20,11 +21,14 @@ interface FilmPlayerProps {
   children: React.ReactNode;
   /** More links in the row under the film. */
   extra?: React.ReactNode;
+  /** For the place of the film, which is as wide as the player and 16:9. */
+  frameClassName?: string;
   className?: string;
   ref?: React.Ref<FilmPlayerHandle>;
 }
 
-type FilmState = "idle" | "started" | "ended" | "failed";
+/** While a film is loading, its cover is still there. */
+type FilmState = "idle" | "loading" | "started" | "ended" | "failed";
 
 /** iPhones have their own full screen for videos. */
 type AppleVideo = HTMLVideoElement & { webkitDisplayingFullscreen?: boolean; webkitExitFullscreen?: () => void };
@@ -57,14 +61,17 @@ export function FilmEnd({ project, onAgain }: { project: FilmProject; onAgain: (
  * A film with its languages, its end and its YouTube link. Nothing is loaded
  * before start() is called. The controls are the browser's own.
  */
-export function FilmPlayer({ project, children, extra, className, ref }: FilmPlayerProps) {
+export function FilmPlayer({ project, children, extra, frameClassName, className, ref }: FilmPlayerProps) {
   const { t, l, locale } = useLanguage();
   const words = t.projects.film;
+  const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState<Locale>(locale);
   const [state, setState] = useState<FilmState>("idle");
   const youtube = project.film.youtube[shown];
+  const isRunning = state === "loading" || state === "started";
+  const isCovered = state !== "started" && state !== "ended";
 
   const play = (language: Locale) => {
     const film = video.current;
@@ -73,7 +80,9 @@ export function FilmPlayer({ project, children, extra, className, ref }: FilmPla
     // Refused or replaced by the next film: the controls are there, and a real failure is an error event.
     film.play().catch(() => {});
     setShown(language);
-    setState("started");
+    setState("loading");
+    // Only as far as needed: a film that can be seen completely does not move.
+    frame.current?.scrollIntoView({ block: "nearest" });
   };
   const start = () => {
     play(shown);
@@ -103,20 +112,24 @@ export function FilmPlayer({ project, children, extra, className, ref }: FilmPla
 
   return (
     <div className={className}>
-      <div className="relative aspect-video overflow-hidden bg-obsidian sm:rounded-2xl">
-        {/* A little smaller than the film, so that no edge of it is seen around the moving picture. */}
-        <div className="absolute inset-px">{children}</div>
+      {/* Not `overflow-hidden`: that would be a scroller of its own, and the light opens with the scrolling of the page. */}
+      <div ref={frame} className={cn("relative aspect-video w-full overflow-clip bg-obsidian sm:rounded-2xl", frameClassName)}>
+        <div className={cn("absolute inset-0 transition-[opacity,visibility] duration-500", !isCovered && "invisible opacity-0")}>
+          {children}
+        </div>
         <video
           ref={video}
-          controls={state === "started"}
+          controls={isRunning}
           playsInline
           preload="none"
-          tabIndex={state === "started" ? 0 : -1}
+          tabIndex={isRunning ? 0 : -1}
           aria-label={l(project.title)}
+          onLoadedData={() => setState("started")}
           onEnded={onEnded}
           onError={() => setState("failed")}
           className={cn("absolute inset-0 size-full", (state === "idle" || state === "failed") && "invisible")}
         />
+        {state === "idle" && <WatchLink project={project} onWatch={start} large />}
         {state === "ended" && (
           <div
             ref={end}
@@ -145,7 +158,7 @@ export function FilmPlayer({ project, children, extra, className, ref }: FilmPla
               type="button"
               lang={language}
               aria-pressed={language === shown}
-              onClick={() => (language !== shown || state !== "started") && play(language)}
+              onClick={() => (language !== shown || !isRunning) && play(language)}
               className="min-h-11 cursor-pointer px-3 text-[15px] text-sand underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors hover:text-ivory aria-pressed:text-ivory aria-pressed:decoration-champagne"
             >
               {localeNames[language].nativeName}

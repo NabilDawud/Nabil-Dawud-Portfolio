@@ -1,4 +1,5 @@
-import type { Locale, Localized, Project } from "@/data/types";
+import type { FilmProject, Locale, Localized, Project } from "@/data/types";
+import { filmUrl } from "@/lib/films";
 import { shareUrl } from "@/lib/pictures/urls";
 
 export const SITE_URL = "https://nabil-dawud.vercel.app";
@@ -39,4 +40,25 @@ export function projectShareImages(project: Project, locale: Locale) {
       type: "image/jpeg",
     },
   ];
+}
+
+/**
+ * The film of a project as search engines read it, so it can appear among
+ * videos: https://developers.google.com/search/docs/appearance/structured-data/video
+ */
+export function filmData(project: FilmProject, locale: Locale) {
+  const { cover, film, overview, tagline, title } = project;
+  const seconds = film.seconds[locale];
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `${title[locale]}: ${tagline[locale]}`,
+    description: overview[locale],
+    thumbnailUrl: SITE_URL + ((locale === "ar" && cover.imageAr) || cover.image),
+    uploadDate: `${film.date}T00:00:00+02:00`,
+    duration: `PT${Math.floor(seconds / 60)}M${seconds % 60}S`,
+    contentUrl: SITE_URL + filmUrl(project, locale, "full"),
+    inLanguage: locale,
+    creator: { "@id": `${SITE_URL}/#person` },
+  };
 }
