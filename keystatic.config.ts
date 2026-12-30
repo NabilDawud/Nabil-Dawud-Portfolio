@@ -128,7 +128,7 @@ const projects = collection({
       options: [
         { label: "None", value: "none" },
         { label: "A seat booked with the internet off (Mishwar)", value: "mishwar" },
-        { label: "Shop front with an order to run (needs both pictures)", value: "storefront" },
+        { label: "Shop front with an order to run (needs a phone picture)", value: "storefront" },
         { label: "Approval route with a stamp", value: "approvals" },
       ],
       defaultValue: "none",

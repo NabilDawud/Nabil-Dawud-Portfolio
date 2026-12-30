@@ -18,6 +18,14 @@
       "y": 51
     }
   },
+  "phone": {
+    "image": "/assets/projects/apartment-marketplace/phone/image.webp",
+    "imageAr": "/assets/projects/apartment-marketplace/phone/imageAr.webp",
+    "alt": {
+      "en": "Siyana on a phone: the work is finished, and Salma is asked whether the kitchen sink is fixed",
+      "ar": "صيانة على الهاتف: انتهى العمل، والتطبيق يسأل سلمى هل أُصلحت مغسلة المطبخ"
+    }
+  },
   "film": {
     "youtube": {
       "en": "https://youtu.be/aFxmmwReJrI",

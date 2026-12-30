@@ -186,7 +186,7 @@ export function BookingDemo({ project }: { project: Project }) {
               src={screenFor(project.phone, locale).src}
               alt={l(project.phone.alt)}
               sizes="316px"
-              className="mx-auto aspect-[286/600] w-[286px] lg:aspect-[316/665] lg:w-[316px]"
+              className="mx-auto w-[286px] lg:w-[316px]"
             />
             <div>
               <h2 id="phone-screen-heading" className={HEADING}>

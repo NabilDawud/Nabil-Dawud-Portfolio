@@ -20,9 +20,10 @@
   },
   "phone": {
     "image": "/assets/projects/dukkanak/phone/image.webp",
+    "imageAr": "/assets/projects/dukkanak/phone/imageAr.webp",
     "alt": {
-      "en": "The same store on a phone, in Arabic",
-      "ar": "المتجر نفسه على الهاتف"
+      "en": "The Star Bag in Huda's store on a phone: ₪120, handmade, only one with this pattern",
+      "ar": "شنطة النجمة في متجر هدى على الهاتف: 120 شيكلاً، شغل يدوي، وقطعة واحدة بهذه الرسمة"
     }
   },
   "film": {

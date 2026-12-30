@@ -256,8 +256,8 @@ export function validateProject(raw: unknown, file: string): Project {
     }
   }
 
-  if (raw.diagram === "storefront" && !(raw.cover && raw.phone)) {
-    c.add('diagram "storefront" needs a wide picture and a phone picture');
+  if (raw.diagram === "storefront" && !raw.phone) {
+    c.add('diagram "storefront" needs a phone picture');
   }
 
   checkFilm(c, raw.film, raw.cover !== undefined);

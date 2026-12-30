@@ -144,7 +144,7 @@ export function CaseStudyView({ project, adjacent, fromParam, signals }: CaseStu
             src={screenFor(phone, locale).src}
             alt={l(phone.alt)}
             sizes="280px"
-            className="mx-auto aspect-[238/486] w-[240px] lg:w-[280px]"
+            className="mx-auto w-[240px] lg:w-[280px]"
           />
         )}
       </Container>
