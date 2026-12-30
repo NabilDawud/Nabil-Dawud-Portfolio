@@ -20,8 +20,8 @@
   "phone": {
     "image": "/assets/projects/meshwar/phone/image.webp",
     "alt": {
-      "en": "Mishwar trip planner on a phone, showing two routes while offline",
-      "ar": "مخطط رحلات مشوار على الهاتف يعرض مسارين دون اتصال"
+      "en": "Mishwar on a phone with no internet: a booked seat waits at the top, marked as not sent yet",
+      "ar": "مشوار على هاتف بلا إنترنت: في الأعلى حجز مقعد ينتظر، ومكتوب أنه لم يُرسل بعد"
     }
   },
   "film": {

@@ -127,7 +127,7 @@ const projects = collection({
       description: "Drawings made in code for one kind of project. Choose None to show the pictures below.",
       options: [
         { label: "None", value: "none" },
-        { label: "Transit map with a network switch (Mishwar)", value: "mishwar" },
+        { label: "A seat booked with the internet off (Mishwar)", value: "mishwar" },
         { label: "Shop front with an order to run (needs both pictures)", value: "storefront" },
         { label: "Approval route with a stamp", value: "approvals" },
       ],

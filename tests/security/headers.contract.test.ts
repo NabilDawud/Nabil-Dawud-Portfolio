@@ -65,19 +65,25 @@ test("No page, form, demo or viewer is stopped by the policy", async () => {
       const broken = await page.$$eval("img", (images) => images.filter((i) => i.complete && i.naturalWidth === 0 && i.currentSrc).map((i) => i.currentSrc));
       assert.deepStrictEqual(broken, [], path);
     };
-    /** Clicks the first enabled button of the demo a few times. */
-    const play = (selector: string) =>
-      page.evaluate(async (inside) => {
+    /** Clicks the first button of a demo a few times. */
+    const play = (heading: string) =>
+      page.evaluate(async (id) => {
         for (let i = 0; i < 4; i++) {
-          document.querySelector<HTMLButtonElement>(`${inside} button:not([disabled])`)?.click();
+          document.querySelector<HTMLButtonElement>(`section[aria-labelledby="${id}"] button`)!.click();
           await new Promise((done) => setTimeout(done, 60));
         }
-      }, selector);
+      }, heading);
 
     for (const path of ["/", "/ar", "/projects", "/projects/masar", "/ar/no-such-page"]) await open(path);
-    for (const path of ["/projects/dukkanak", "/ar/projects/meshwar"]) {
+    for (const [path, demo] of [
+      ["/projects/dukkanak", "order-demo-heading"],
+      ["/ar/projects/meshwar", "booking-demo-heading"],
+    ]) {
       await open(path);
-      await play("main");
+      await play(demo);
+      // The film comes from the site itself, so the policy lets it in.
+      await page.evaluate(() => document.querySelector<HTMLButtonElement>("#film button")!.click());
+      await page.waitForFunction(() => document.querySelector<HTMLVideoElement>("#film video")!.readyState >= 2);
     }
 
     await open("/about");

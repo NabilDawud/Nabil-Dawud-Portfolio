@@ -20,7 +20,7 @@ export type ProjectVerificationStatus =
   | "provisional";
 
 /**
- * Special drawings and demos (see src/components/projects/art/registry.tsx).
+ * Special drawings (`ProjectArt.tsx`) and demos (`DEMOS` in `CaseStudyView.tsx`).
  * A project without one shows its pictures.
  */
 export type ProjectDiagram = "mishwar" | "storefront" | "approvals";

@@ -14,13 +14,13 @@ import { LanguageBar } from "./ProjectSignals";
 import { Screens } from "./Screens";
 import { PhoneFrame } from "./art/PhoneFrame";
 import { ProjectArt, hasArt, screenFor } from "./art/ProjectArt";
-import { NetworkDemo } from "./demos/NetworkDemo";
+import { BookingDemo } from "./demos/BookingDemo";
 import { StorefrontDemo } from "./demos/StorefrontDemo";
 
 /** Demos picked by the content field `diagram`. */
 const DEMOS: Partial<Record<ProjectDiagram, React.ComponentType<{ project: Project }>>> = {
   storefront: StorefrontDemo,
-  mishwar: NetworkDemo,
+  mishwar: BookingDemo,
 };
 
 interface CaseStudyViewProps {
