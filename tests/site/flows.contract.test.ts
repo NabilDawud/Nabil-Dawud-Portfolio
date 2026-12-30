@@ -77,6 +77,31 @@ test("The project filter follows the address, back and forward, and is kept by t
   await page.close();
 });
 
+test("After a reload in the middle of a page, the bar at the top still covers the text", async () => {
+  const page = await open("/projects");
+  await page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
+  await page.reload({ waitUntil: "load" });
+  await page.waitForFunction(() => scrollY > 500, { timeout: 5_000 });
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("header")!).backgroundColor !== "rgba(0, 0, 0, 0)", {
+    timeout: 5_000,
+  });
+  await page.close();
+});
+
+test("A link opens the next page at its top", async () => {
+  const page = await open("/projects");
+  // Smooth scrolling is off for visitors who turned movement off.
+  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+  const last = (await page.$$("main h2 a")).at(-1)!;
+  await last.scrollIntoView();
+  assert.ok((await page.evaluate(() => scrollY)) > 400);
+  await last.click();
+  await page.waitForSelector("main article h1");
+  await new Promise((done) => setTimeout(done, 1_000));
+  assert.strictEqual(await page.evaluate(() => scrollY), 0);
+  await page.close();
+});
+
 for (const [path, next] of [["/about", "ArrowRight"], ["/ar/about", "ArrowLeft"]] as const) {
   test(`${path}: the certificate viewer works with the keyboard alone`, async () => {
     const page = await open(path);

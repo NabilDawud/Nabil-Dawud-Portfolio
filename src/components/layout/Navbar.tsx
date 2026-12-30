@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -13,22 +13,19 @@ import { Container } from "../ui/Container";
 import { cn } from "@/lib/utils";
 import { isCurrentPath, localizePath } from "@/lib/navigation";
 
+function onScroll(notify: () => void) {
+  window.addEventListener("scroll", notify, { passive: true });
+  return () => window.removeEventListener("scroll", notify);
+}
+
 export function Navbar() {
   const { t, locale } = useLanguage();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cvModalOpen, setCvModalOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  // Read from the page itself: after a reload it opens in the middle, without a scroll.
+  const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > 20, () => false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     const handleOpenCV = () => setCvModalOpen(true);

@@ -13,7 +13,8 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
   }
 
   return (
-    <html lang={locale} dir={getDirection(locale)} className="h-full antialiased">
+    // The data attribute lets Next open a new page at its top, without the smooth scrolling of globals.css.
+    <html lang={locale} dir={getDirection(locale)} data-scroll-behavior="smooth" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-obsidian text-ivory selection:bg-champagne/30 selection:text-ivory">
         <StructuredData locale={locale} />
         <LanguageProvider initialLocale={locale}>
