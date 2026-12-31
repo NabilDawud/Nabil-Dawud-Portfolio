@@ -160,9 +160,10 @@ export function MobileNav({
           >
             {t.nav.requestCv}
           </Button>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-3 min-[360px]:gap-x-5">
             <TextLink href={personalBrand.socials.github}>GitHub</TextLink>
             <TextLink href={personalBrand.socials.linkedin}>LinkedIn</TextLink>
+            <TextLink href={personalBrand.socials.youtube}>YouTube</TextLink>
             <LanguageSwitcher className="-me-3 ms-auto" />
           </div>
         </div>

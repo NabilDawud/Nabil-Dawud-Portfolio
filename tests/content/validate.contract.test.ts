@@ -160,13 +160,13 @@ test("Pictures need an address under /assets and a description in both languages
   assert.throws(() => validateProfile({}, "profile.json"), /portrait/);
 });
 
-test("The light position is a percentage, and a storefront needs both pictures", () => {
+test("The light position is a percentage, and a storefront needs a phone picture", () => {
   const alt = { en: "A screen", ar: "شاشة" };
   const picture = { image: "/assets/projects/x/cover/image.webp", alt };
   assert.doesNotThrow(() => validateProject(validProject({ cover: { ...picture, light: { x: 0, y: 100 } } }), "a.json"));
   expectInvalid(validProject({ cover: { ...picture, light: { x: 101, y: 5 } } }), /cover\.light/);
   expectInvalid(validProject({ diagram: "storefront", cover: picture }), /storefront/);
-  assert.doesNotThrow(() => validateProject(validProject({ diagram: "storefront", cover: picture, phone: picture }), "a.json"));
+  assert.doesNotThrow(() => validateProject(validProject({ diagram: "storefront", phone: picture }), "a.json"));
 });
 
 test("validateCertifications: groups need complete certificates", () => {

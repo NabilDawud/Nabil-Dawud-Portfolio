@@ -24,12 +24,13 @@ export function ContactSidebar() {
         <h2 className={HEADING}>{t.contact.profilesTitle}</h2>
         <p className="mt-2 leading-[1.7] text-sand">
           {en
-            ? "See the code I publish on GitHub, or connect with me on LinkedIn."
-            : "شاهد الكود الذي أنشره على GitHub، أو تواصل معي على LinkedIn."}
+            ? "See the code I publish on GitHub, connect with me on LinkedIn, or watch the videos of my projects on YouTube."
+            : "شاهد الكود الذي أنشره على GitHub، أو تواصل معي على LinkedIn، أو شاهد فيديوهات مشاريعي على YouTube."}
         </p>
         <div className="mt-2 flex flex-wrap gap-x-7">
           <TextLink href={personalBrand.socials.github}>GitHub</TextLink>
           <TextLink href={personalBrand.socials.linkedin}>LinkedIn</TextLink>
+          <TextLink href={personalBrand.socials.youtube}>YouTube</TextLink>
         </div>
       </div>
 

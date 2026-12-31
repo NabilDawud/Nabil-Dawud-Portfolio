@@ -12,25 +12,27 @@ import { enDictionary, arDictionary } from "@/i18n";
 
 const run = (...actions: OrderAction[]) => actions.reduce(applyAction, START);
 
-test("A normal order takes one box and completes", () => {
+test("A normal order takes the only bag and completes", () => {
+  assert.strictEqual(SHELF_SIZE, 1);
+  assert.strictEqual(run("place").shelf, 0);
   const done = run("place", "accept", "ship", "deliver", "confirm");
   assert.strictEqual(done.order, "Completed");
   assert.strictEqual(done.payment, "Paid");
-  assert.strictEqual(done.shelf, SHELF_SIZE - 1);
+  assert.strictEqual(done.shelf, 0);
   assert.deepStrictEqual(nextActions(done), []);
 });
 
-test("A rejected receipt puts the box back, and a new receipt takes it again", () => {
-  assert.strictEqual(run("place", "reject").shelf, SHELF_SIZE);
-  assert.strictEqual(run("place", "reject", "resend").shelf, SHELF_SIZE - 1);
+test("A rejected receipt puts the bag back, and a new receipt takes it again", () => {
+  assert.strictEqual(run("place", "reject").shelf, 1);
+  assert.strictEqual(run("place", "reject", "resend").shelf, 0);
   assert.deepStrictEqual(nextActions(run("place", "reject", "expire")), []);
 });
 
-test("A box that comes back counts as stock only after somebody checks it", () => {
+test("A bag that comes back counts as stock only after somebody checks it", () => {
   const back = run("place", "accept", "ship", "refuse");
-  assert.strictEqual(back.shelf, SHELF_SIZE - 1);
-  assert.strictEqual(applyAction(back, "good").shelf, SHELF_SIZE);
-  assert.strictEqual(applyAction(back, "bad").shelf, SHELF_SIZE - 1);
+  assert.strictEqual(back.shelf, 0);
+  assert.strictEqual(applyAction(back, "good").shelf, 1);
+  assert.strictEqual(applyAction(back, "bad").shelf, 0);
 });
 
 test("A step that is not allowed changes nothing", () => {
@@ -48,7 +50,7 @@ test("Every reachable state keeps the shelf honest and has texts in both languag
     if (seen.has(key)) continue;
     seen.add(key);
     const away = state.stock === "Reserved" || state.stock === "AwaitingReturn" || state.stock === "NotRestockable";
-    assert.strictEqual(state.shelf, away ? SHELF_SIZE - 1 : SHELF_SIZE, key);
+    assert.strictEqual(state.shelf, away ? 0 : 1, key);
     for (const { orderDemo: t } of [enDictionary.projects, arDictionary.projects]) {
       assert.ok(t.notes[state.last], `note for ${state.last}`);
       for (const value of [state.order, state.payment, state.stock, state.refund]) {

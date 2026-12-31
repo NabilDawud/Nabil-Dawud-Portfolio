@@ -40,19 +40,13 @@
   --color-metal: #AD9C71;
   --color-edge: #6B6655;
 
-  /* Project drawings: paper, ink and sea in the light */
+  /* Project drawings: paper and ink in the light */
   --color-paper: #F1EADB;
   --color-paper-light: #FBF7EA;
-  --color-paper-map: #EFE7D0;
   --color-paper-line: #B9AE95;
-  --color-paper-road: #8A7440;
-  --color-paper-note: #6A5F42;
   --color-ink: #1D1824;
   --color-ink-soft: #5A5263;
   --color-stamp: #5B3F9B;
-  --color-sea: #9FD0CA;
-  --color-sea-edge: #6FB3AB;
-  --color-sea-deep: #1E8279;
   --color-awning: #2A2620;
   --color-awning-night: #4A4230;
   --color-awning-dark: #1A1813;
@@ -108,6 +102,15 @@ body {
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 3px solid var(--color-teal);
   outline-offset: 3px;
+}
+
+/* The page behind an open window stays where it is, also when its scrollbar goes. */
+html:has(dialog[open]) {
+  scrollbar-gutter: stable;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
 }
 
 ::selection {

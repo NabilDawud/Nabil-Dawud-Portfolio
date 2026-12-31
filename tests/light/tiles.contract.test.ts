@@ -29,7 +29,7 @@ test("A tile links to its project in the visitor's language", () => {
 });
 
 test("The dark half of a tile is silent for screen readers and the lit half is described", () => {
-  for (const project of projects.filter((p) => p.cover && !p.diagram)) {
+  for (const project of projects.filter((p) => p.cover && p.diagram !== "approvals")) {
     const html = tile(project);
     const alts = [...html.matchAll(/<img[^>]*alt="([^"]*)"/g)].map((match) => match[1]);
     assert.deepStrictEqual(alts.map((alt) => alt.length > 0), [false, true], project.slug);

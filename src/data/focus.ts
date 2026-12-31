@@ -21,8 +21,8 @@ export const focusAreas: FocusArea[] = [
     id: "backend",
     title: { en: "Backend Architecture & REST APIs", ar: "الأنظمة الخلفية وواجهات API" },
     description: {
-      en: "Structured APIs, request validation, and separate service layers in modern Laravel, tested and deployed through GitHub Actions.",
-      ar: "واجهات برمجية منظّمة، وتحقّق من كل طلب، وطبقات واضحة في Laravel، مع اختبارات ونشر آلي عبر GitHub Actions.",
+      en: "Structured APIs, request validation, and separate service layers in modern Laravel, tested on every change through GitHub Actions.",
+      ar: "واجهات برمجية منظّمة، وتحقّق من كل طلب، وطبقات واضحة في Laravel، مع اختبارات آلية لكل تعديل عبر GitHub Actions.",
     },
     skills: ["REST APIs", "Laravel", "GitHub Actions (CI/CD)"],
   },
@@ -48,8 +48,8 @@ export const focusAreas: FocusArea[] = [
     id: "offline",
     title: { en: "Offline-First & Resilient Systems", ar: "أنظمة تعمل دون اتصال" },
     description: {
-      en: "Route planning on a cached graph without internet, with clear GPS freshness.",
-      ar: "ينقطع الإنترنت ويبقى تخطيط الرحلة يعمل من شبكة محفوظة على الهاتف، مع عمر واضح لكل موقع GPS.",
+      en: "Trips planned on a graph saved on the phone, and bookings that wait there and send themselves when the internet returns.",
+      ar: "ينقطع الإنترنت، فيبقى تخطيط الرحلة يعمل من شبكة محفوظة على الهاتف، وينتظر الحجز هناك حتى يُرسَل وحده حين يعود الاتصال.",
     },
     skills: [],
     projects: ["meshwar"],

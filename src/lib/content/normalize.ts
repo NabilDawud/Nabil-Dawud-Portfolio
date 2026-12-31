@@ -83,6 +83,10 @@ function normalizeCertification(raw: Rec): Rec {
 const SKILL_GROUP: Shape = { text: ["title", "description"] };
 const AI_TOOL: Shape = { text: ["category", "description"], lists: ["tasks"] };
 
+/** Keystatic saves an empty field as `null` or ""; the site expects no key. */
+const filled = (obj: Rec): Rec =>
+  Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null && v !== ""));
+
 /** Drop a picture nobody uploaded; otherwise complete its description. */
 function normalizePicture(v: unknown): unknown {
   if (!isRecord(v)) return v ?? undefined;
@@ -94,20 +98,33 @@ function normalizePicture(v: unknown): unknown {
   return out;
 }
 
+/** Drop a film nobody prepared; otherwise leave out only its empty parts. */
+function normalizeFilm(v: unknown): unknown {
+  if (!isRecord(v)) return v ?? undefined;
+  const { youtube = {}, seconds = {}, ...rest } = filled(v);
+  const out: Rec = {
+    youtube: isRecord(youtube) ? filled(youtube) : youtube,
+    seconds: isRecord(seconds) ? filled(seconds) : seconds,
+    ...rest,
+  };
+  const isEmpty = Object.values(out).every((part) => isRecord(part) && Object.keys(part).length === 0);
+  return isEmpty ? undefined : out;
+}
+
 export function normalizeProject(raw: unknown): unknown {
   if (!isRecord(raw)) return raw;
   const out = normalizeRecord(raw, PROJECT);
 
   if (out.id === undefined && typeof out.slug === "string") out.id = out.slug;
-  if (isRecord(out.links)) {
-    out.links = Object.fromEntries(
-      Object.entries(out.links).filter(([, v]) => v !== null && v !== "")
-    );
-  }
-  for (const key of ["cover", "phone"]) {
-    const picture = normalizePicture(out[key]);
-    if (picture === undefined) delete out[key];
-    else out[key] = picture;
+  if (isRecord(out.links)) out.links = filled(out.links);
+  for (const [key, normalize] of [
+    ["cover", normalizePicture],
+    ["phone", normalizePicture],
+    ["film", normalizeFilm],
+  ] as const) {
+    const value = normalize(out[key]);
+    if (value === undefined) delete out[key];
+    else out[key] = value;
   }
   if (out.diagram === "none") out.diagram = null;
   if (out.homeOrder === undefined) out.homeOrder = null;

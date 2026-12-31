@@ -1,7 +1,8 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { personalBrand } from "@/data/personal";
-import { projectShareImages, SITE_URL } from "@/lib/seo";
+import { hasFilm } from "@/lib/films";
+import { filmData, projectShareImages, SITE_URL } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   getAllProjects,
@@ -76,7 +77,7 @@ export async function generateMetadata({
 }
 
 export default async function ProjectCaseStudyPage({ params }: PageProps) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const project = getProjectBySlug(slug);
 
   if (!project) {
@@ -88,6 +89,14 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
   return (
     <main className="w-full flex-1">
+      {hasFilm(project) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(filmData(project, locale === "ar" ? "ar" : "en")).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       {/* The fallback is the full case study, so it is in the server HTML;
           the browser swaps in the version that reads ?from= for back links. */}
       <Suspense

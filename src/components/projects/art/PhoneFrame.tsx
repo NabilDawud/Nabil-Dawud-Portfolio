@@ -9,7 +9,7 @@ interface PhoneFrameProps {
   className?: string;
 }
 
-/** A phone screenshot inside a thin phone body. Width and height come from `className`. */
+/** A phone screenshot inside a thin phone body. Give the width; without a height it is as tall as the picture. */
 export function PhoneFrame({ src, alt, sizes, className }: PhoneFrameProps) {
   return (
     <div

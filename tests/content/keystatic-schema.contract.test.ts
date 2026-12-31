@@ -27,7 +27,7 @@ test("Dashboard schema covers every project field", () => {
   for (const p of loaded) Object.keys(p).forEach((k) => projectKeys.add(k));
   projectKeys.delete("id"); // derived from slug
   // Optional keys some projects omit (disclaimers) still need a schema field
-  for (const key of ["disclaimers", "cover", "phone"]) projectKeys.add(key);
+  for (const key of ["disclaimers", "cover", "phone", "film"]) projectKeys.add(key);
   assert.deepStrictEqual(schemaKeys, [...projectKeys].sort());
 });
 

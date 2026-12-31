@@ -37,7 +37,7 @@ export interface OrderState {
   payment: PaymentStatus | null;
   stock: StockStatus | null;
   refund: RefundStatus | null;
-  /** Boxes on the shelf. */
+  /** Bags on the shelf. */
   shelf: number;
   /** The step that led here; picks the explanation text. */
   last: OrderAction | "start";
@@ -47,7 +47,8 @@ export interface OrderState {
   reached: number;
 }
 
-export const SHELF_SIZE = 5;
+/** Huda has one bag left. */
+export const SHELF_SIZE = 1;
 
 /** The path of an order when nothing goes wrong. */
 export const ORDER_PATH: OrderStatus[] = ["PendingReview", "Processing", "Shipped", "Delivered", "Completed"];

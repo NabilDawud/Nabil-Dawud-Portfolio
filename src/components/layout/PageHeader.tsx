@@ -18,7 +18,7 @@ interface PageHeaderProps {
 export function PageHeader({ id, title, subtitle, short = false, children }: PageHeaderProps) {
   return (
     <header className="page-head relative overflow-clip pb-12 lg:pb-16">
-      <Beam fade />
+      <Beam />
       <Container className="relative">
         <h1
           id={id}

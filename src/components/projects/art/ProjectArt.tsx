@@ -1,12 +1,12 @@
 import React from "react";
+import { FilmLoop } from "@/components/films/FilmLoop";
 import { Picture } from "@/components/ui/Picture";
 import type { Project, ProjectPicture } from "@/data/types";
 import { useLanguage } from "@/i18n";
+import { hasFilm } from "@/lib/films";
 import { nightUrl } from "@/lib/pictures/urls";
 import { cn } from "@/lib/utils";
 import { ApprovalRoute } from "./ApprovalRoute";
-import { Awning } from "./Awning";
-import { TransitMap } from "./TransitMap";
 
 type Mode = "night" | "day";
 
@@ -15,6 +15,8 @@ interface SceneProps {
   mode: Mode;
   /** `sizes` of the wide picture. */
   sizes: string;
+  /** Load it at once: it is seen as soon as the page opens. */
+  eager?: boolean;
 }
 
 /** The screen to show for a language; `own` when it was made for that language. */
@@ -23,7 +25,12 @@ export function screenFor(picture: ProjectPicture, locale: "en" | "ar") {
   return { src: own ? (picture.imageAr as string) : picture.image, own };
 }
 
-function Screen({ picture, mode, sizes, className }: { picture: ProjectPicture; mode: Mode; sizes: string; className?: string }) {
+interface ScreenProps extends Omit<SceneProps, "project"> {
+  picture: ProjectPicture;
+  className?: string;
+}
+
+function Screen({ picture, mode, sizes, eager, className }: ScreenProps) {
   const { l, locale } = useLanguage();
   const { src } = screenFor(picture, locale);
   const night = mode === "night";
@@ -33,6 +40,7 @@ function Screen({ picture, mode, sizes, className }: { picture: ProjectPicture; 
       alt={night ? "" : l(picture.alt)}
       fill
       sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
       draggable={false}
       className={cn("object-cover object-top", className)}
     />
@@ -53,35 +61,6 @@ function Phone({ picture, mode, className }: { picture: ProjectPicture; mode: Mo
   );
 }
 
-function StorefrontScene({ project, mode, sizes }: SceneProps) {
-  const { cover, phone } = project;
-  if (!cover || !phone) return null;
-  return (
-    <div
-      className={cn(
-        "absolute inset-0",
-        mode === "night" ? "art-night bg-obsidian" : "bg-linear-to-b from-shop to-awning"
-      )}
-    >
-      <div className="absolute start-[6%] top-[18px] h-full w-[62%] overflow-hidden rounded-b-xl wide:top-[30px]">
-        <Screen picture={cover} mode={mode} sizes={sizes} />
-      </div>
-      <Phone picture={phone} mode={mode} className="end-[6%] top-[62px] w-[25%] wide:top-[104px]" />
-      <Awning />
-    </div>
-  );
-}
-
-function MapScene({ mode }: SceneProps) {
-  return (
-    <div className={cn("absolute inset-0 overflow-hidden", mode === "day" && "bg-paper-map")}>
-      <div className="absolute inset-x-1.5 bottom-0 top-[18px]">
-        <TransitMap mode={mode} />
-      </div>
-    </div>
-  );
-}
-
 function ApprovalScene({ mode }: SceneProps) {
   return (
     <div className={cn("absolute inset-0 overflow-hidden", mode === "day" && "bg-paper")}>
@@ -91,8 +70,19 @@ function ApprovalScene({ mode }: SceneProps) {
   );
 }
 
-function PictureScene({ project, mode, sizes }: SceneProps) {
-  if (project.cover) return <Screen picture={project.cover} mode={mode} sizes={sizes} />;
+function PictureScene({ project, mode, sizes, eager }: SceneProps) {
+  if (project.cover) {
+    // A cover is cut like the film that plays over it: the same on both sides.
+    return (
+      <Screen
+        picture={project.cover}
+        mode={mode}
+        sizes={sizes}
+        eager={eager}
+        className={hasFilm(project) ? "object-center" : undefined}
+      />
+    );
+  }
   if (!project.phone) return null;
   return (
     <div className={cn("absolute inset-0", mode === "night" ? "bg-graphite-card" : "bg-paper")}>
@@ -101,35 +91,33 @@ function PictureScene({ project, mode, sizes }: SceneProps) {
   );
 }
 
-const SCENES = {
-  storefront: { Scene: StorefrontScene, at: "at-storefront", shape: "aspect-[350/262] wide:aspect-[680/420]" },
-  mishwar: { Scene: MapScene, at: "at-mishwar", shape: "aspect-[350/320] wide:aspect-[680/420]" },
-  approvals: { Scene: ApprovalScene, at: "at-approvals", shape: "aspect-[350/300] wide:aspect-[679/344]" },
-  picture: { Scene: PictureScene, at: "", shape: "aspect-[350/215] wide:aspect-[680/400]" },
-} as const;
+/** The one drawing made in code; every other project shows its own pictures. */
+const isDrawn = (project: Project) => project.diagram === "approvals";
 
 /** Does this project have anything to show? */
 export function hasArt(project: Project): boolean {
-  return Boolean(project.diagram || project.cover || project.phone);
+  return isDrawn(project) || Boolean(project.cover || project.phone);
 }
 
-interface ProjectArtProps {
-  project: Project;
-  sizes: string;
+interface ProjectArtProps extends Omit<SceneProps, "mode"> {
+  /** Play the silent loop of the project's film in the light. */
+  loop?: boolean;
   className?: string;
 }
 
 /**
  * The picture of a project in the dark, with a circle of light on it that
  * shows its real colours. What it draws comes from the content fields
- * `diagram`, `cover` and `phone`.
+ * `diagram`, `cover`, `phone` and `film`.
  */
-export function ProjectArt({ project, sizes, className }: ProjectArtProps) {
+export function ProjectArt({ project, sizes, eager, loop = false, className }: ProjectArtProps) {
   const { locale } = useLanguage();
   if (!hasArt(project)) return null;
 
-  const { Scene, at, shape } = SCENES[project.diagram ?? "picture"];
-  const light = project.diagram ? undefined : project.cover?.light;
+  const drawn = isDrawn(project);
+  const Scene = drawn ? ApprovalScene : PictureScene;
+  const shape = drawn ? "at-approvals aspect-[350/300] wide:aspect-[679/344]" : "aspect-[1240/730]";
+  const light = drawn ? undefined : project.cover?.light;
   // An Arabic screen is mirrored, so its light is mirrored too.
   const mirrored = project.cover ? screenFor(project.cover, locale).own : false;
   const style = light
@@ -137,10 +125,11 @@ export function ProjectArt({ project, sizes, className }: ProjectArtProps) {
     : undefined;
 
   return (
-    <div className={cn("tile-picture w-full rounded-[14px] lg:rounded-[18px]", shape, at, className)} style={style}>
-      <Scene project={project} mode="night" sizes={sizes} />
+    <div className={cn("tile-picture w-full rounded-[14px] lg:rounded-[18px]", shape, className)} style={style}>
+      <Scene project={project} mode="night" sizes={sizes} eager={eager} />
       <div className="lamp">
-        <Scene project={project} mode="day" sizes={sizes} />
+        <Scene project={project} mode="day" sizes={sizes} eager={eager} />
+        {loop && hasFilm(project) && <FilmLoop project={project} />}
       </div>
     </div>
   );

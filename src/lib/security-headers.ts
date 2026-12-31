@@ -62,5 +62,10 @@ export function securityHeaders() {
     // Later rules win over earlier ones.
     { source: "/keystatic/:path*", headers: csp(DASHBOARD_POLICY) },
     { source: "/api/keystatic/:path*", headers: csp(DASHBOARD_POLICY) },
+    {
+      // A new version of a video has a new address (src/lib/films.ts).
+      source: "/films/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
   ];
 }

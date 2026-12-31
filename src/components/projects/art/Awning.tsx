@@ -1,10 +1,9 @@
 import React from "react";
-import { cn } from "@/lib/utils";
 
 /** The striped shop awning (see .awning in light.css). */
-export function Awning({ wide = false }: { wide?: boolean }) {
+export function Awning() {
   return (
-    <div aria-hidden="true" className={cn("awning", wide && "awning-wide")}>
+    <div aria-hidden="true" className="awning">
       <div />
     </div>
   );

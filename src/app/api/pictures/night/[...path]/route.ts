@@ -1,3 +1,4 @@
+import { assertFilms } from "@/lib/content/films";
 import { assertPictures, listPictures, listProjectPictures, readPicture } from "@/lib/content/pictures";
 import { goldPicture } from "@/lib/pictures/night";
 
@@ -6,7 +7,9 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // Runs during every build, so a missing file stops it before anything is live.
   assertPictures(listPictures());
+  assertFilms();
   return listProjectPictures().map(({ src }) => ({ path: src.split("/").filter(Boolean) }));
 }
 

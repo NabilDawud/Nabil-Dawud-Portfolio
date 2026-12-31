@@ -36,6 +36,10 @@ test("No page claims what no project shows", () => {
   assertNowhere(/encrypted inbox|Private Transmission|intermediary logging|مباشر مشفر|مباشر ومشفر/i, "Messages arrive by ordinary email");
 });
 
+test("The repair app has one name everywhere: Siyana", () => {
+  assertNowhere(/Apartment Maintenance Marketplace|سوق صيانة/, "The app is called Siyana, and only its address keeps the old name");
+});
+
 test("A joined letter such as بـ or الـ never sits alone at the end of a line", async () => {
   const { keepJoined } = await import("@/lib/utils");
   assert.strictEqual(keepJoined("أنظمة بـ Laravel"), "أنظمة بـ\u00a0Laravel");

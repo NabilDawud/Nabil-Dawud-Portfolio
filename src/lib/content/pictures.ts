@@ -14,9 +14,10 @@ import { ContentValidationError } from "./validate";
 
 export const MAX_PICTURE_BYTES = 4 * 1024 * 1024;
 const PICTURE_TYPES = [".png", ".jpg", ".jpeg", ".webp", ".avif"];
-// The comments below stop the build from bundling the whole project with the
-// routes that import this file: they only read pictures during the build.
-const PUBLIC_DIR = path.join(process.cwd(), "public");
+// The comments below stop the build from bundling the whole project, or all of
+// public with its videos, with the routes that import this file: they only read
+// pictures during the build.
+const PUBLIC_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "public");
 
 export interface ContentPicture {
   /** Content file that names the picture, for error messages. */

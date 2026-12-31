@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "project:new": "tsx scripts/project-new.ts",
+    "film": "tsx scripts/film.ts",
     "brand:pictures": "tsx scripts/brand-pictures.ts",
+    "brand:words": "tsx scripts/portrait-words.ts",
     "test": "tsx --test tests/**/*.contract.test.ts"
   },
   "dependencies": {

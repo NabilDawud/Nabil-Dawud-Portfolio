@@ -15,9 +15,12 @@ interface SelectedWorkSectionProps {
   projects: Project[];
 }
 
-/** Widths of the two tiles in a row; the pattern repeats after three rows. */
+/**
+ * Widths of the two tiles in a row; the pattern repeats after three rows. The
+ * first rows are halves, because a narrower tile would cut the words in a film.
+ */
 const ROWS = [
-  ["lg:col-span-7", "lg:col-span-5"],
+  ["lg:col-span-6", "lg:col-span-6"],
   ["lg:col-span-6", "lg:col-span-6"],
   ["lg:col-span-5", "lg:col-span-7"],
 ];
