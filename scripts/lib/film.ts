@@ -34,6 +34,18 @@ export interface PreparedFilm {
 const VERSIONS = [
   { size: "", from: "film", height: 1080, args: ["-crf", "23", "-c:a", "aac", "-b:a", "128k"] },
   { size: "-small", from: "film", height: 720, args: ["-crf", "25", "-c:a", "aac", "-b:a", "96k"] },
+  // For a line of 400 kbit/s, so with a strict limit: picture and sound together stay under 350, and a busy scene may
+  // borrow no more than such a line brings while the film gets ready.
+  // One channel saves half of the sound. `pan` takes the middle of both sides; `-ac 1` would add them up, too loud.
+  {
+    size: "-tiny",
+    from: "film",
+    height: 480,
+    args: [
+      ...["-crf", "26", "-maxrate", "300k", "-bufsize", "900k"],
+      ...["-af", "pan=mono|c0=0.5*FL+0.5*FR", "-c:a", "aac", "-b:a", "48k"],
+    ],
+  },
   { size: "-loop", from: "loop", height: 720, args: ["-crf", "27", "-an"] },
 ] as const;
 

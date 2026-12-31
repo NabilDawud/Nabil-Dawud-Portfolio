@@ -6,8 +6,8 @@
  */
 import type { FilmProject, Locale, Project } from "@/data/types";
 
-/** `small` is for phones and slow connections, `loop` is the silent one on cards. */
-export type FilmSize = "full" | "small" | "loop";
+/** `small` is for phones, `tiny` for slow connections, `loop` is the silent one on cards. */
+export type FilmSize = "full" | "small" | "tiny" | "loop";
 
 export function hasFilm(project: Project): project is FilmProject {
   return Boolean(project.film && project.cover);
@@ -32,13 +32,15 @@ export function savesData(): boolean {
 }
 
 /**
- * Browser only: phones get the small file, whichever way they are held, and so
- * do slow connections. A small laptop screen with enlarged text is not a phone,
- * so the screen alone won't do.
+ * Browser only: slow connections and visitors who save data get the tiny file,
+ * which plays without stops where the small one can't. Other phones get the
+ * small one, whichever way they are held. A small laptop screen with enlarged
+ * text is not a phone, so the screen alone won't do.
  */
 export function filmSize(): FilmSize {
+  if (savesData() || connection()?.effectiveType === "3g") return "tiny";
   const isPhone = window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700;
-  return isPhone || savesData() || connection()?.effectiveType === "3g" ? "small" : "full";
+  return isPhone ? "small" : "full";
 }
 
 /** Browser only: ends the download too, which goes on when a video is only paused or taken off the page. */

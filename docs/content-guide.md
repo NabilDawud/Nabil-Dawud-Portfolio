@@ -135,7 +135,7 @@ A project can have a video in Arabic and English. Visitors watch it here or on Y
 
 ### Adding a video
 
-1. Finish the video first, in both languages, and upload both to YouTube. The files stay in the history of this repository, 50 to 70 MB for each run of the command, so don't use it for a draft.
+1. Finish the video first, in both languages, and upload both to YouTube. The files stay in the history of this repository, 55 to 80 MB for each run of the command, so don't use it for a draft.
 2. Run the command with the project's address on the site and the folder of the finished video. It takes some minutes:
 
    ```bash
@@ -153,7 +153,7 @@ The folder of the video has these files. The names start with the name of the fo
 | `dukkanak-loop.mp4`, `dukkanak-loop-en.mp4` | About 10 silent seconds that start again without a visible jump |
 | `covers/cover-ar.webp`, `covers/cover-en.webp` | The wide picture, 1240 × 730. Leave out the English one if the app itself is only in Arabic |
 
-From them the command makes six files in `public/films/<slug>/`: for each language a full one, a small one for phones and slow connections, and the silent one. It also puts the wide picture in its place and writes the length and the day into the project's file. If something is missing or comes out wrong, it says so and changes nothing. It uses the ffmpeg of the videos folder; `FFMPEG_PATH` names another one.
+From them the command makes eight files in `public/films/<slug>/`: for each language a full one, a small one for phones, a tiny one for slow internet (3g and slower) and for visitors who save data, and the silent one. It also puts the wide picture in its place and writes the length and the day into the project's file. If something is missing or comes out wrong, it says so and changes nothing. It uses the ffmpeg of the videos folder; `FFMPEG_PATH` names another one.
 
 ### Good to know
 
